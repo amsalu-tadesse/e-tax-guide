@@ -21,7 +21,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Ethiopic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--brand)}
 button{font:inherit;cursor:pointer}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
 
 /* Header */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 
 /* Hero */
-.hero{background:radial-gradient(1200px 400px at 10% -10%,rgba(144,190,240,.22),transparent 60%),radial-gradient(900px 400px at 100% 0,rgba(242,183,5,.12),transparent 60%),linear-gradient(135deg,#2a5b94,#3a6fae 55%,#4a7db8);color:#fff;padding:52px 0 56px;position:relative;overflow:hidden;width:calc(100% - 40px);max-width:1140px;margin:24px auto 0;border-radius:24px;box-shadow:0 18px 40px rgba(42,91,148,.18)}
+.hero{background:radial-gradient(1200px 400px at 10% -10%,rgba(144,190,240,.22),transparent 60%),radial-gradient(900px 400px at 100% 0,rgba(242,183,5,.12),transparent 60%),linear-gradient(135deg,#2a5b94,#3a6fae 55%,#4a7db8);color:#fff;padding:52px 0 56px;position:relative;overflow:hidden;width:calc(100% - 40px);max-width:1240px;margin:24px auto 0;border-radius:24px;box-shadow:0 18px 40px rgba(42,91,148,.18)}
 .hero>.wrap{padding:0 clamp(20px,3.2vw,40px)}
 .hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
 .hero p{max-width:720px;color:#e6eef8;font-size:clamp(15px,1.8vw,18px);margin:0}
@@ -198,7 +198,8 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
   .step .lbl{display:none}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .sector{min-height:110px;padding:12px}
-  .hero{padding:32px 0 36px;margin-top:12px;border-radius:18px}
+  .wrap{padding:0 16px}
+  .hero{padding:32px 0 36px;margin-top:12px;border-radius:18px;width:calc(100% - 32px)}
   main{margin-top:20px}
   .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hero-stats div{min-width:0;padding:10px 12px}
@@ -281,6 +282,12 @@ a.btn{text-decoration:none}
 .tax-h .chev{margin-left:0}
 .tax-h:hover .ic{transform:scale(1.06)}
 .tax-h .ic{transition:transform .2s}
+.tax-num{flex-shrink:0;min-width:28px;height:28px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#eef2f7;color:#475569;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;transition:.2s}
+.tax.open .tax-num{background:var(--ink);color:#fff}
+.count-pill{display:inline-flex;align-items:center;margin-left:10px;padding:3px 12px;border-radius:999px;background:var(--blue-soft);color:#1d4ed8;border:1px solid #c9dafc;font-size:13px;font-weight:700;vertical-align:middle;letter-spacing:0}
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.list-head h3{margin:0;font-size:17px}
+.list-head span{font-size:13px;color:var(--muted)}
 
 /* Calculators: tabbed */
 .calc-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;background:#f1f4f9;border-radius:14px;margin-bottom:16px;scrollbar-width:none}
@@ -335,6 +342,7 @@ a.btn{text-decoration:none}
  .jump{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;width:100%}
  .jump button{flex:0 0 auto}
  .tax-h .ic{width:36px;height:36px;font-size:17px}
+ .tax-num{min-width:24px;height:24px;font-size:12px}
  .tax-h{padding:14px}
  .tile span{line-height:1.3;display:block}
  .check-card h3{flex-wrap:wrap}
@@ -486,11 +494,12 @@ a.btn{text-decoration:none}
 
   <!-- Step 3 -->
   <div id="p3" hidden>
-    <h2>Your federal tax obligations</h2>
+    <h2>Your federal tax obligations <span class="count-pill" id="taxCount"></span></h2>
     <p class="lead">Open each tax to see its <b>period</b>, <b>calculation</b>, <b>due date</b>, <b>where to pay</b>, and <b>what happens if you don't comply</b>.</p>
     <div class="profile" id="profile"></div>
     <div id="sectorNotes"></div>
     <div id="dash"></div>
+    <div class="list-head"><h3>Tax-by-tax details</h3><span id="taxCountSub"></span></div>
     <div id="taxList"></div>
     <div class="actions"><button class="btn btn-ghost" onclick="go(2)">← Edit profile</button><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="go(1)">Start over</button><button class="btn btn-primary" onclick="window.print()">🖨 Print / Save PDF</button></div></div>
   </div>
@@ -992,9 +1001,11 @@ function buildResults(){
 
   buildDash(list);
   const tabs=[['period','📅 Tax period'],['calc','🧮 How to calculate'],['when','⏰ When to pay'],['where','📍 Where to pay'],['late','⚠️ If not paid on time'],['docs','📂 Documentation & other issues']];
+  document.getElementById('taxCount').textContent=`${list.length} tax${list.length===1?'':'es'}`;
+  document.getElementById('taxCountSub').textContent=`${list.length} item${list.length===1?'':'s'} · tap one to open`;
   document.getElementById('taxList').innerHTML=list.map((k,i)=>{const t=TAX[k];return `
    <div class="tax ${i===0?'open':''}" id="tx_${k}">
-    <button class="tax-h" onclick="this.parentElement.classList.toggle('open')"><span class="ic">${t.ic}</span><span><b>${t.name}</b><small>${t.am} · ${t.sub}</small></span><span class="meta"><span class="chip ${FREQ[k][0]}">${FREQ[k][1]}</span><span class="chev">▾</span></span></button>
+    <button class="tax-h" onclick="this.parentElement.classList.toggle('open')"><span class="tax-num" aria-label="Tax ${i+1} of ${list.length}">${i+1}</span><span class="ic">${t.ic}</span><span><b>${t.name}</b><small>${t.am} · ${t.sub}</small></span><span class="meta"><span class="chip ${FREQ[k][0]}">${FREQ[k][1]}</span><span class="chev">▾</span></span></button>
     <div class="tax-b">
       <div class="tabs">${tabs.map((tb,j)=>`<button class="${j===0?'on':''}" onclick="tab('${k}',${j})">${tb[1]}</button>`).join('')}</div>
       ${tabs.map((tb,j)=>`<div class="tab-c ${j===0?'on':''}" data-title="${tb[1]}">${(t[tb[0]]||WHERE)+(tb[0]==='calc'&&EX[k]?EX[k]:'')}</div>`).join('')}
