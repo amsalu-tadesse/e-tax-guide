@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethiopian Federal e-Tax Declaration Guide</title>
+<meta name="theme-color" content="#3a6fae">
+<meta name="description" content="Step-by-step guide for Ethiopian federal taxpayers: tax types by ESIC sector, tax periods, calculations, due dates, where to pay and penalties.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f5f7fb;--card:#fff;--ink:#14213d;--muted:#5b6478;--line:#e3e8f1;
@@ -31,17 +35,18 @@ button{font:inherit;cursor:pointer}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 
 /* Hero */
-.hero{background:radial-gradient(1200px 400px at 10% -10%,rgba(14,159,102,.25),transparent 60%),radial-gradient(900px 400px at 100% 0,rgba(242,183,5,.22),transparent 60%),linear-gradient(135deg,#06402a,#0a7d4f 55%,#0b6e46);color:#fff;padding:56px 0 88px;position:relative;overflow:hidden}
+.hero{background:radial-gradient(1200px 400px at 10% -10%,rgba(144,190,240,.22),transparent 60%),radial-gradient(900px 400px at 100% 0,rgba(242,183,5,.12),transparent 60%),linear-gradient(135deg,#2a5b94,#3a6fae 55%,#4a7db8);color:#fff;padding:52px 0 56px;position:relative;overflow:hidden;width:calc(100% - 40px);max-width:1140px;margin:24px auto 0;border-radius:24px;box-shadow:0 18px 40px rgba(42,91,148,.18)}
+.hero>.wrap{padding:0 clamp(20px,3.2vw,40px)}
 .hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
-.hero p{max-width:720px;color:#d9f3e6;font-size:clamp(15px,1.8vw,18px);margin:0}
+.hero p{max-width:720px;color:#e6eef8;font-size:clamp(15px,1.8vw,18px);margin:0}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .hero-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .hero-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 16px;min-width:150px}
 .hero-stats b{display:block;font-size:20px}
-.hero-stats span{font-size:12.5px;color:#cdeedd}
+.hero-stats span{font-size:12.5px;color:#dde7f3}
 
 /* Cards / sections */
-main{margin-top:-56px;position:relative}
+main{margin-top:28px;position:relative}
 .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:28px;margin-bottom:28px}
 .panel h2{margin:0 0 6px;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em}
 .panel .lead{color:var(--muted);margin:0 0 22px}
@@ -71,6 +76,11 @@ section{scroll-margin-top:80px}
 .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .field label.t{display:block;font-weight:700;margin-bottom:8px;font-size:14.5px}
 .field .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.auto-tag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--blue-soft);color:#1d4ed8;border:1px solid #c9dafc;vertical-align:middle}
+.auto-tag[hidden]{display:none}
+.tt-why{margin-top:8px;padding:10px 12px;border-radius:10px;background:#f4f8fe;border:1px solid #dbe6f7;font-size:12.5px;color:#334155;line-height:1.5}
+.tt-why:empty{display:none}
+.tt-why b{color:var(--ink)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg input{display:none}
 .seg label{padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;font-size:14px;background:#fff;transition:.15s}
@@ -188,7 +198,8 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
   .step .lbl{display:none}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .sector{min-height:110px;padding:12px}
-  .hero{padding:40px 0 80px}
+  .hero{padding:32px 0 36px;margin-top:12px;border-radius:18px}
+  main{margin-top:20px}
   .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hero-stats div{min-width:0;padding:10px 12px}
   .hero-stats b{font-size:17px}
@@ -199,9 +210,142 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
   .tax-b,.tab-c{display:block!important}.tax{break-inside:avoid}
   .tab-c::before{content:attr(data-title);display:block;font-weight:800;margin-top:10px}
 }
+
+/* ===== Polish layer ===== */
+body{font-family:"Inter","Noto Sans Ethiopic","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-feature-settings:"cv11","ss01";background:
+ radial-gradient(1000px 500px at 100% 0,rgba(10,125,79,.05),transparent 60%),var(--bg)}
+::selection{background:#c9efdc}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--brand),var(--gold),var(--red));transition:width .1s}
+.topbar{box-shadow:0 1px 0 rgba(20,33,61,.04)}
+.nav a{transition:background .15s,color .15s}
+.btn{transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(10,125,79,.3)}
+.btn-light{background:#fff;color:var(--brand)}
+a.btn{text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:660px}
+.hero-stats div{min-width:0;padding:11px 13px}
+.hero-stats b{font-size:17px;line-height:1.25;overflow-wrap:break-word}
+.hero-stats span{font-size:12px}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+:focus-visible{outline:3px solid rgba(10,125,79,.35);outline-offset:2px;border-radius:8px}
+
+/* Hero */
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,183,5,.10),transparent 65%);pointer-events:none}
+.preview{background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.25);transform:rotate(1.2deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(1.2deg) translateY(-8px)}}
+.pv-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8a5a00;background:#fff3d6;border:1px solid #f3dc8a;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.preview .pv-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.preview .pv-ic{width:38px;height:38px;border-radius:11px;background:var(--brand-soft);display:grid;place-items:center;font-size:19px}
+.preview .pv-top b{display:block;font-size:14px}.preview .pv-top small{color:var(--muted);font-size:12px}
+.pv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:13.5px;font-weight:600}
+.pv-row span:first-child{display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip.m{background:#e8f0fe;color:#1d4ed8}.chip.a{background:#fff3d6;color:#8a5a00}.chip.q{background:#f3e8ff;color:#7e22ce}.chip.t{background:#eef2f7;color:#475569}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.panel{border-radius:20px}
+
+/* Steps clickable */
+.step{cursor:default;transition:.2s}
+.step.done{cursor:pointer}
+.step.done:hover{background:#e3f4eb}
+
+/* Results dashboard */
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:4px 0 18px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+.tile.m::before{background:#3b82f6}.tile.a::before{background:var(--gold)}.tile.q::before{background:#a855f7}
+.tile b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.tile span{font-size:12.5px;color:var(--muted);font-weight:600}
+.check-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px;background:linear-gradient(180deg,#fff,#fbfcfe)}
+.check-card h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tl-col{border-radius:12px;background:#f7f9fc;padding:12px 14px}
+.tl-col h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tl-item{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:7px 0}
+.tl-item i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--brand);flex-shrink:0;margin-top:7px}
+.tl-item small{display:block;color:var(--muted);font-size:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.jump{display:flex;gap:6px;flex-wrap:wrap}
+.jump button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink);transition:.15s}
+.jump button:hover{border-color:#9fd8bb;background:var(--brand-soft)}
+.linkbtn{background:none;border:none;color:var(--brand);font-weight:700;font-size:13.5px;padding:6px}
+.tax{transition:box-shadow .2s,border-color .2s}
+.tax:hover{border-color:#cfd8e6}
+.tax.open{box-shadow:var(--shadow);border-color:#cfe5d8}
+.tax-h{gap:14px}
+.tax-h .meta{margin-left:auto;display:flex;align-items:center;gap:10px}
+.tax-h .chev{margin-left:0}
+.tax-h:hover .ic{transform:scale(1.06)}
+.tax-h .ic{transition:transform .2s}
+
+/* Calculators: tabbed */
+.calc-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;background:#f1f4f9;border-radius:14px;margin-bottom:16px;scrollbar-width:none}
+.calc-tabs button{flex:1;white-space:nowrap;border:none;background:transparent;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;color:var(--muted);transition:.15s}
+.calc-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.12)}
+.calc-grid{display:block}
+.calc{display:none;padding:24px;border-radius:18px}
+.calc.on{display:grid;grid-template-columns:1.1fr 1fr;column-gap:32px;row-gap:0;animation:fade .25s}
+.calc.on>*{grid-column:1}
+.calc.on>.out{grid-column:2;grid-row:1 / span 30;align-self:start;margin-top:0}
+.calc h3{font-size:19px}
+.calc input,.calc select{transition:border-color .15s,box-shadow .15s}
+.out{background:linear-gradient(160deg,#14213d,#1f3a5f);border-radius:16px;padding:20px;box-shadow:0 14px 30px rgba(20,33,61,.18)}
+.out .big{font-size:30px;margin:2px 0 8px}
+.out .ln{border-top:1px solid rgba(255,255,255,.08);padding:6px 0}
+
+/* Calendar colour coding */
+.cal-item{transition:transform .15s,box-shadow .2s;border-top:4px solid var(--brand)}
+.cal-item:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.cal-item.m{border-top-color:#3b82f6}.cal-item.m .when{color:#1d4ed8}
+.cal-item.q{border-top-color:#a855f7}.cal-item.q .when{color:#7e22ce}
+.cal-item.a{border-top-color:var(--gold)}.cal-item.a .when{color:#8a5a00}
+.cal-item.t{border-top-color:#94a3b8}.cal-item.t .when{color:#475569}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 16px}
+
+/* Reveal + back to top */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+.totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:18px;box-shadow:0 10px 24px rgba(20,33,61,.3);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--brand)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Footer */
+.foot{background:#0d1b2a;color:#b8c4d6;margin-top:20px;padding:40px 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.foot h4{color:#fff;margin:0 0 10px;font-size:14px}
+.foot a{color:#b8c4d6;text-decoration:none;display:block;margin:6px 0;font-size:13.5px}
+.foot a:hover{color:#fff}
+.foot p{font-size:13.5px;margin:0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:26px;padding-top:16px;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ .hero-grid{grid-template-columns:1fr}.preview{display:none}
+ .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dash{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:1fr}
+ .calc.on{display:block}.calc.on>.out{margin-top:16px}
+ .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ .tax-h .meta .chip{display:none}
+ .jump{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;width:100%}
+ .jump button{flex:0 0 auto}
+ .tax-h .ic{width:36px;height:36px;font-size:17px}
+ .tax-h{padding:14px}
+ .tile span{line-height:1.3;display:block}
+ .check-card h3{flex-wrap:wrap}
+ .tile b{font-size:22px}
+ .calc-tabs button{flex:0 0 auto}
+}
+@media print{#progress,.totop,.foot,.dash,.check-card,.toolbar{display:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
 <header class="topbar">
   <div class="wrap">
@@ -219,16 +363,32 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 </header>
 
 <div class="hero" id="top">
-  <div class="wrap">
-    <span class="pill">🇪🇹 For taxpayers registered with the Ministry of Revenues · Laws in force as of November 2026</span>
-    <h1>Your step-by-step guide to federal tax declarations</h1>
-    <p>For <b>federal taxpayers</b>: companies, federal public enterprises, federal bodies, NGOs and international organizations. Pick your sector and answer a few questions. The guide then shows which taxes apply to you, the tax period, how to calculate each one, when and where to pay, and what happens if you're late.</p>
-    <p style="margin-top:6px;font-size:15px;opacity:.9">የፌደራል ግብር ከፋዮች የታክስ ማስታወቂያ እና ክፍያ መመሪያ</p>
-    <div class="hero-stats">
-      <div><b>15%</b><span>VAT standard rate</span></div>
-      <div><b>ETB 2M</b><span>VAT registration threshold</span></div>
-      <div><b>30%</b><span>Corporate income tax</span></div>
-      <div><b>Hamle 1 – Sene 30</b><span>Ethiopian fiscal (tax) year</span></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">🇪🇹 For taxpayers registered with the Ministry of Revenues · Laws in force as of November 2026</span>
+      <h1>Your step-by-step guide to federal tax declarations</h1>
+      <p>For <b>federal taxpayers</b>: companies, federal public enterprises, federal bodies, NGOs and international organizations. Pick your sector and answer a few questions. The guide then shows which taxes apply, the tax period, how to calculate each one, when and where to pay, and what happens if you're late.</p>
+      <p style="margin-top:6px;font-size:15px;opacity:.9">የፌደራል ግብር ከፋዮች የታክስ ማስታወቂያ እና ክፍያ መመሪያ</p>
+      <div class="hero-cta">
+        <a class="btn btn-light" href="#guide">Find my tax obligations →</a>
+        <a class="btn btn-outline" href="#calculators">🧮 Open calculators</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>15%</b><span>VAT standard rate</span></div>
+        <div><b>ETB 2M</b><span>VAT registration threshold</span></div>
+        <div><b>30%</b><span>Corporate income tax</span></div>
+        <div><b>Hamle&nbsp;1&nbsp;– Sene&nbsp;30</b><span>Ethiopian fiscal year</span></div>
+      </div>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="pv-tag">Sample result · what you'll get</div>
+      <div class="pv-top"><span class="pv-ic">💻</span><span><b>Example: a software company (ESIC 86)</b><small>Federal · Category A · VAT-registered</small></span></div>
+      <div class="pv-row"><span>🏢 Business income tax</span><span class="chip a">Annual · Tikimt 30</span></div>
+      <div class="pv-row"><span>🧾 VAT 15%</span><span class="chip m">Monthly</span></div>
+      <div class="pv-row"><span>👥 Employment income tax</span><span class="chip m">Monthly</span></div>
+      <div class="pv-row"><span>✂️ 3% withholding</span><span class="chip m">Monthly</span></div>
+      <div class="pv-row"><span>📅 Advance instalments</span><span class="chip q">Quarterly</span></div>
+      <div style="font-size:12px;color:#5b6478;margin-top:10px;text-align:center">Your own sector gives your own list ↓</div>
     </div>
   </div>
 </div>
@@ -237,6 +397,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 
 <!-- ================= WHO IS FEDERAL ================= -->
 <section id="who" class="panel">
+  <span class="eyebrow">Step 0 · Eligibility</span>
   <h2>Are you a federal taxpayer?</h2>
   <p class="lead">Under the FDRE Constitution (Arts. 96–98), taxing powers are split between the federal government and the regions. This guide covers <b>only taxpayers administered by the federal Ministry of Revenues (MoR)</b>.</p>
   <div class="who-grid">
@@ -260,8 +421,8 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 <!-- ================= GUIDE ================= -->
 <section id="guide" class="panel">
   <div class="steps">
-    <div class="step on" id="st1"><span class="n">1</span><span class="lbl">Choose sector</span></div>
-    <div class="step" id="st2"><span class="n">2</span><span class="lbl">Your business profile</span></div>
+    <div class="step on" id="st1" onclick="if(this.classList.contains('done'))go(1)"><span class="n">1</span><span class="lbl">Choose sector</span></div>
+    <div class="step" id="st2" onclick="if(this.classList.contains('done'))go(2)"><span class="n">2</span><span class="lbl">Your business profile</span></div>
     <div class="step" id="st3"><span class="n">3</span><span class="lbl">Your tax obligations</span></div>
   </div>
 
@@ -284,8 +445,8 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
     <p class="lead">These answers set your taxpayer category and which taxes apply to you.</p>
     <div class="form-grid">
       <div class="field">
-        <label class="t">Type of federal taxpayer</label>
-        <select id="ttype">
+        <label class="t" for="ttype">Type of federal taxpayer <span class="auto-tag" id="ttAuto" hidden>✨ Auto-filled from your sector</span></label>
+        <select id="ttype" onchange="ttChanged()">
           <option value="co">Company (Share Co., PLC, one-person PLC, partnership)</option>
           <option value="pe">Federal public enterprise</option>
           <option value="gov">Federal government body / agency</option>
@@ -293,6 +454,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
           <option value="nr">Non-resident (permanent establishment / digital services)</option>
         </select>
         <div class="hint">All of these are "bodies", which are always <b>Category A</b> regardless of turnover (Proc. 1395/2025). Sole proprietors are administered regionally (see "Who is federal?").</div>
+        <div class="tt-why" id="ttWhy"></div>
       </div>
       <div class="field">
         <label class="t">Annual taxable turnover</label>
@@ -315,6 +477,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
         <label class="check"><input type="checkbox" id="c_exp"><span>We export goods or services<small>Exports are zero-rated for VAT</small></span></label>
         <label class="check"><input type="checkbox" id="c_vatvol"><span>We registered for VAT voluntarily<small>Tick this if you're VAT-registered with turnover below ETB 2M</small></span></label>
         <label class="check"><input type="checkbox" id="c_prof"><span>We provide professional services<small>Legal, accounting, consulting, architecture, medical, etc.</small></span></label>
+        <label class="check"><input type="checkbox" id="c_stamp"><span>We sign leases, take secured loans or register property<small>Extra stamp duty: lease 0.5%, security deed 1%, title 2%</small></span></label>
         <label class="check"><input type="checkbox" id="c_inc"><span>We have an investment incentive<small>Income tax holiday or customs exemption (Reg. 586/2026)</small></span></label>
       </div>
     </div>
@@ -327,6 +490,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
     <p class="lead">Open each tax to see its <b>period</b>, <b>calculation</b>, <b>due date</b>, <b>where to pay</b>, and <b>what happens if you don't comply</b>.</p>
     <div class="profile" id="profile"></div>
     <div id="sectorNotes"></div>
+    <div id="dash"></div>
     <div id="taxList"></div>
     <div class="actions"><button class="btn btn-ghost" onclick="go(2)">← Edit profile</button><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" onclick="go(1)">Start over</button><button class="btn btn-primary" onclick="window.print()">🖨 Print / Save PDF</button></div></div>
   </div>
@@ -334,10 +498,18 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 
 <!-- ================= CALCULATORS ================= -->
 <section id="calculators" class="panel">
+  <span class="eyebrow">Tools</span>
   <h2>Tax calculators</h2>
   <p class="lead">Quick estimates based on the rates in force after Proclamation 1395/2025. Your official liability is what you declare on the e-Tax portal.</p>
+  <div class="calc-tabs" role="tablist">
+    <button class="on" onclick="ctab(0)">👥 Salary (PAYE)</button>
+    <button onclick="ctab(1)">🏢 Business income</button>
+    <button onclick="ctab(2)">🧾 VAT</button>
+    <button onclick="ctab(3)">🏠 Rental income</button>
+    <button onclick="ctab(4)">⏰ Late penalties</button>
+  </div>
   <div class="calc-grid">
-    <div class="calc">
+    <div class="calc on">
       <h3>👥 Employment income tax (Schedule A)</h3>
       <p class="s">Monthly PAYE that the employer withholds</p>
       <label>Gross monthly taxable salary (ETB)</label>
@@ -395,23 +567,27 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 
 <!-- ================= CALENDAR ================= -->
 <section id="calendar" class="panel">
+  <span class="eyebrow">Deadlines</span>
   <h2>Federal tax calendar</h2>
   <p class="lead">The Ethiopian fiscal year runs from <b>Hamle 1 to Sene 30</b> (about 8 July to 7 July). If a due date falls on a public holiday, check the e-Tax portal for the next working day.</p>
+  <div class="legend"><span class="chip m">● Monthly</span><span class="chip q">● Quarterly</span><span class="chip a">● Annual</span><span class="chip t">● Per transaction</span></div>
   <div class="cal">
-    <div class="cal-item"><div class="when">Monthly · within 30 days</div><h4>Employment income tax (PAYE)</h4><p>Withheld from salaries and paid within 30 days after the end of the month in which salaries were paid. Example: Meskerem payroll is due by Tikimt 30.</p></div>
-    <div class="cal-item"><div class="when">Monthly · within 30 days</div><h4>Withholding tax on payments</h4><p>The 3% withheld from suppliers is paid with the withholding declaration within 30 days after the month ends (Proc. 979/2016, Art. 97).</p></div>
-    <div class="cal-item"><div class="when">Monthly · last day of next month</div><h4>VAT return &amp; payment</h4><p>File one VAT return per accounting period (one month) by the last day of the following month, including nil returns (Proc. 1341/2024, Art. 58).</p></div>
-    <div class="cal-item"><div class="when">Monthly</div><h4>Excise tax (local producers)</h4><p>Declared and paid monthly for excisable goods produced in Ethiopia. On imports it's paid at customs clearance (Proc. 1186/2020).</p></div>
-    <div class="cal-item"><div class="when">Quarterly</div><h4>Advance (instalment) income tax</h4><p>Companies pay quarterly advances based on the previous year's tax (Proc. 1395/2025). Commentators disagree on the exact timing, so confirm it on the e-Tax portal.</p></div>
-    <div class="cal-item"><div class="when">Per transaction</div><h4>Schedule D income</h4><p>If tax wasn't withheld at source, declare within 2 months of the transaction (Proc. 979/2016, Art. 83(7)).</p></div>
-    <div class="cal-item"><div class="when">Annual · with the return</div><h4>Audited financial statements</h4><p>Bodies attach IFRS-based financial statements (audited where required by the Accounting and Auditing Board rules) to the annual return.</p></div>
-    <div class="cal-item"><div class="when">Annual · by Tikimt 30</div><h4>Annual business income tax return</h4><p>Due within 4 months after the tax year ends (Art. 83(4)(a)), with a balance sheet and profit and loss statement (audited where required).</p></div>
-    <div class="cal-item"><div class="when">At import</div><h4>Customs taxes</h4><p>Customs duty, excise, VAT, surtax and the 3% advance income tax on CIF value are paid to the Customs Commission before goods are released.</p></div>
+    <div class="cal-item m"><div class="when">Monthly · within 30 days</div><h4>Employment income tax (PAYE)</h4><p>Withheld from salaries and paid within 30 days after the end of the month in which salaries were paid. Example: Meskerem payroll is due by Tikimt 30.</p></div>
+    <div class="cal-item m"><div class="when">Monthly · within 30 days</div><h4>Withholding tax on payments</h4><p>The 3% withheld from suppliers is paid with the withholding declaration within 30 days after the month ends (Proc. 979/2016, Art. 97).</p></div>
+    <div class="cal-item m"><div class="when">Monthly · last day of next month</div><h4>VAT return &amp; payment</h4><p>File one VAT return per accounting period (one month) by the last day of the following month, including nil returns (Proc. 1341/2024, Art. 58).</p></div>
+    <div class="cal-item m"><div class="when">Monthly</div><h4>Excise tax (local producers)</h4><p>Declared and paid monthly for excisable goods produced in Ethiopia. On imports it's paid at customs clearance (Proc. 1186/2020).</p></div>
+    <div class="cal-item q"><div class="when">Quarterly</div><h4>Advance (instalment) income tax</h4><p>Companies pay quarterly advances based on the previous year's tax (Proc. 1395/2025). Commentators disagree on the exact timing, so confirm it on the e-Tax portal.</p></div>
+    <div class="cal-item t"><div class="when">Per transaction</div><h4>Schedule D income</h4><p>If tax wasn't withheld at source, declare within 2 months of the transaction (Proc. 979/2016, Art. 83(7)).</p></div>
+    <div class="cal-item a"><div class="when">Annual · with the return</div><h4>Audited financial statements</h4><p>Bodies attach IFRS-based financial statements (audited where required by the Accounting and Auditing Board rules) to the annual return.</p></div>
+    <div class="cal-item a"><div class="when">Annual · by Tikimt 30</div><h4>Annual business income tax return</h4><p>Due within 4 months after the tax year ends (Art. 83(4)(a)), with a balance sheet and profit and loss statement (audited where required).</p></div>
+    <div class="cal-item t"><div class="when">Per document · at signing</div><h4>Stamp duty</h4><p>Paid on employment contracts (1% of salary), leases (0.5%), security deeds (1%), property titles (2%) and company articles (ETB 350/100) before or at signing or registration (Proc. 110/1998).</p></div>
+    <div class="cal-item t"><div class="when">At import</div><h4>Customs taxes</h4><p>Customs duty, excise, VAT, surtax and the 3% advance income tax on CIF value are paid to the Customs Commission before goods are released.</p></div>
   </div>
 </section>
 
 <!-- ================= PENALTIES ================= -->
 <section id="penalties" class="panel">
+  <span class="eyebrow">Compliance</span>
   <h2>What if you don't comply?</h2>
   <p class="lead">Administrative penalties under the Federal Tax Administration Proclamation 983/2016 as amended by Proclamation 1434/2026, which took effect 30 July 2026. The amendment renumbered old Articles 61–139 as 72–156; both numbers are shown below. A penalty never replaces the tax itself, which is still owed (Art. 100).</p>
   <div class="pen-grid" id="penGrid"></div>
@@ -421,6 +597,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 
 <!-- ================= SOURCES ================= -->
 <section id="sources" class="panel">
+  <span class="eyebrow">References</span>
   <h2>Legal sources used in this guide</h2>
   <p class="lead">Official Federal Negarit Gazette texts, saved in the <code>resources/laws/</code> folder next to this page.</p>
   <div class="src">
@@ -430,6 +607,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
     <a href="resources/laws/pr_1341_2024.pdf" target="_blank"><span class="ic">📙</span><span><b>Value Added Tax Proclamation No. 1341/2024</b><small>15% rate, ETB 2M threshold, returns (Art. 58), exempt and zero-rated schedules</small></span></a>
     <a href="resources/laws/re_570_2025.pdf" target="_blank"><span class="ic">📙</span><span><b>VAT Regulation No. 570/2025</b><small>Detailed VAT implementation rules</small></span></a>
     <a href="resources/laws/pr_1186_2020.pdf" target="_blank"><span class="ic">📕</span><span><b>Excise Tax Proclamation No. 1186/2020</b><small>Plus amendment 1287/2023 (vehicles)</small></span></a>
+    <a href="resources/laws/pr_110_1998.pdf" target="_blank"><span class="ic">📜</span><span><b>Stamp Duty Proclamation No. 110/1998</b><small>Plus amendment 612/2008. Rates schedule, time of payment, effects of non-payment</small></span></a>
     <a href="resources/laws/pr_983_2016.pdf" target="_blank"><span class="ic">⚖️</span><span><b>Federal Tax Administration Proclamation No. 983/2016</b><small>Registration, records, interest, penalties (Amharic copy)</small></span></a>
     <a href="resources/laws/pr_1434_2026.pdf" target="_blank"><span class="ic">⚖️</span><span><b>Tax Administration (Amendment) Proclamation No. 1434/2026</b><small>Conciliation, ETB 100,000 invoice penalty, renumbering</small></span></a>
     <a href="resources/classification/ESIC.Rev.12007E.C.pdf" target="_blank"><span class="ic">🗂️</span><span><b>Ethiopian Standard Industrial Classification (ESIC), Rev. 1</b><small>Ministry of Trade business licensing categories (Amharic/English). Legal basis: ESIC Directive No. 17/2019</small></span></a>
@@ -440,7 +618,18 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
 </section>
 </main>
 
-<footer>Ethiopian Federal e-Tax Declaration Guide · Built from federal proclamations in force as of November 2026 · Covers federal (MoR-administered) taxpayers only · Not an official Ministry of Revenues publication</footer>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="logo" style="color:#fff;margin-bottom:10px"><span class="logo-mark">ብ</span><span>e-Tax Guide<small style="color:#8fa0b8">Federal Tax Declaration Guide</small></span></div>
+        <p>A plain-language guide to federal tax obligations in Ethiopia, built from the proclamations in force as of November 2026. It covers federal (MoR-administered) taxpayers only.</p></div>
+      <div><h4>Guide</h4><a href="#who">Who is federal?</a><a href="#guide">Find my obligations</a><a href="#calculators">Calculators</a><a href="#calendar">Tax calendar</a><a href="#penalties">Penalties</a></div>
+      <div><h4>Official</h4><a href="https://etax.mor.gov.et" target="_blank" rel="noopener">MoR e-Tax portal ↗</a><a href="https://www.mor.gov.et" target="_blank" rel="noopener">Ministry of Revenues ↗</a><a href="#sources">Laws &amp; ESIC classification</a></div>
+    </div>
+    <div class="foot-bottom"><span>Not an official Ministry of Revenues publication. Always confirm before filing.</span><span>Laws as of Nov 2026</span></div>
+  </div>
+</footer>
+<button class="totop" id="totop" aria-label="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
 /* ---------------- Common content ---------------- */
@@ -538,6 +727,25 @@ const TAX = {
   <tr><td>Interest on deposits</td><td>See Proc. 979/2016 Art. 56 as amended</td></tr></table></div><span class="ref">Proc. 979/2016 Schedule D; Proc. 1395/2025</span>`,
   when:`<ul><li>The payer withholds and remits within <b>30 days after month-end</b>.</li><li>Self-declared Schedule D income: within <b>2 months</b> of the transaction (Art. 83(7)).</li></ul>`,
   late:`<ul><li>Failing to withhold: 10% penalty plus personal liability of officers. <span class="ref">Art. 123</span></li></ul>${LATE_GENERIC}`,docs:DOCS_GENERIC},
+ STAMP:{ic:'📜',name:'Stamp Duty',am:'የቴምብር ቀረጥ',
+  sub:'Paid on documents when they are signed or registered',
+  period:`<p><b>No tax period and no periodic return.</b> Stamp duty is charged <b>per document (instrument)</b> and paid when the document is signed, registered or issued.</p><p>Common triggers for a company: registering or amending the memorandum and articles, every <b>employment contract</b>, office or warehouse <b>leases</b>, <b>loans secured</b> by mortgage or pledge, and <b>registering title</b> to property.</p><span class="ref">Stamp Duty Proc. 110/1998, amended by 612/2008</span>`,
+  calc:`<div class="tbl"><table><tr><th>Document</th><th>Basis</th><th>Rate</th></tr>
+  <tr><td>Memorandum &amp; articles of association (company)</td><td>flat</td><td>ETB 350 first time · ETB 100 each amendment</td></tr>
+  <tr><td>Memorandum &amp; articles (cooperative)</td><td>flat</td><td>ETB 35 · ETB 10</td></tr>
+  <tr><td>Contract of employment</td><td>salary</td><td>1% (paid by the employer)</td></tr>
+  <tr><td>Lease / sub-lease and transfer of a lease</td><td>value</td><td>0.5%</td></tr>
+  <tr><td>Security deed (mortgage, pledge)</td><td>value secured</td><td>1%</td></tr>
+  <tr><td>Bonds, warehouse bonds</td><td>value</td><td>1%</td></tr>
+  <tr><td>Registering title to property</td><td>value</td><td>2%</td></tr>
+  <tr><td>Collective agreement</td><td>flat</td><td>ETB 350 · ETB 100</td></tr>
+  <tr><td>Power of attorney</td><td>flat</td><td>ETB 35</td></tr>
+  <tr><td>Contracts, agreements &amp; memoranda thereof · notarial acts</td><td>flat</td><td>ETB 5</td></tr></table></div>
+  <p style="font-size:13px">Exempt: share certificates, and documents exempted by the Minister (Art. 11).</p><span class="ref">Schedule to Proc. 110/1998</span>`,
+  when:`<ul><li><b>Memorandum &amp; articles:</b> before or at registration.</li><li><b>Contracts, leases, security deeds:</b> before or at signature.</li><li><b>Title to property:</b> before or at issuance of the title.</li><li><b>Notarial acts, powers of attorney:</b> at issuance.</li></ul><span class="ref">Proc. 110/1998 Art. 7</span>`,
+  where:`<ul><li><b>Under ETB 50:</b> buy revenue stamps and affix them to the document, then cancel them so they can't be reused.</li><li><b>ETB 50 or more:</b> pay to the Ministry of Revenues (tax branch office or e-payment) as set by directive, and keep the receipt with the document.</li><li>The <b>Documents Authentication and Registration Service</b>, notaries, banks and land or property offices check that duty is paid before they register or authenticate a document.</li></ul>`,
+  late:`<ul><li><b>The document isn't valid as evidence:</b> an unstamped document can't be used, registered or authenticated by any court, notary or public office (Art. 10).</li><li><b>Stamping late costs double:</b> to have it accepted later you pay <b>2× the duty due, at least ETB 10</b>.</li><li><b>Forging, reusing or tampering with stamps</b> is a crime punishable with fines up to ETB 35,000 and rigorous imprisonment (Art. 12).</li><li>Penalties may be waived wholly or partly under directive (Art. 10 as added by 612/2008).</li></ul>`,
+  docs:`<ul><li>Keep stamped originals or payment receipts with each contract, lease, loan agreement and title deed.</li><li>For employment contracts, keep evidence of duty paid in each personnel file.</li><li>The authority may inspect registers and documents and <b>estimate the duty</b> if records aren't provided (Art. 8).</li></ul>${DOCS_GENERIC}`},
  DIG:{ic:'💻',name:'Digital Services & Content Creator Income',am:'የዲጂታል አገልግሎት ግብር',
   sub:'New rules from Proc. 1395/2025',
   period:`<p>Annual for business income. Platforms must report creators' earnings to the authority.</p>`,
@@ -590,6 +798,12 @@ const EX={
   ['Undistributed profit tax: 2,000,000 × 15%','300,000'],
   ['Total Schedule D tax to remit','ETB 450,000','tot']],
   'Remit the dividend tax within 30 days after the month of payment. A dividend paid to a resident company holding ≥12.5% of voting rights would be exempt.'),
+ STAMP:ex('Stamp duty for a growing company','During the year the company amends its articles, leases an office, takes a mortgage-secured loan and hires two staff.',[
+  ['Amendment of articles of association (flat)','100'],['Office lease: ETB 2,400,000 (2 years) × 0.5%','12,000'],
+  ['Mortgage securing a loan: ETB 10,000,000 × 1%','100,000'],['Employment contract: salary ETB 40,000 × 1%','400'],
+  ['Employment contract: salary ETB 15,000 × 1%','150'],['Supply contract with a client (flat)','5'],
+  ['Total stamp duty for the year','ETB 112,655','tot']],
+  'Each amount is paid when that document is signed or registered, not in an annual return. If the lease were left unstamped and needed in court later, the company would pay <b>2× = ETB 24,000</b>.'),
  DIG:ex('Digital service provider','Annual revenue from digital services in Ethiopia ETB 4,000,000. A foreign SaaS provider also sells ETB 1,000,000 of subscriptions to Ethiopian customers.',[
   ['Digital services tax: 4,000,000 × 5% (maximum rate)','200,000'],['Non-resident VAT on remote services: 1,000,000 × 15%','150,000'],
   ['Total (illustrative)','ETB 350,000','tot']],
@@ -678,6 +892,33 @@ const MAJORS=[
 ];
 const ALLDIV=MAJORS.flatMap(M=>M.div.map(d=>({...d,M})));
 
+/* Taxpayer type suggested from the ESIC division.
+   A business licence (and its ESIC code) is issued to commercial businesses, so "Company" is the
+   default. Where the same activity is commonly run by others, we say so and the user can switch. */
+const TT_ALT={
+ '41':['pe','state-owned electricity operators such as Ethiopian Electric Power or Ethiopian Electric Utility'],
+ '42':['pe','public water supply enterprises'],
+ '71':['pe','Ethiopian Railways Corporation and other state-owned transport enterprises'],
+ '72':['pe','Ethiopian Shipping & Logistics Services Enterprise'],
+ '73':['pe','Ethiopian Airlines'],
+ '75':['pe','Ethio Telecom or Ethiopian Postal Service'],
+ '81':['pe','state-owned banks such as the Commercial Bank or the Development Bank of Ethiopia'],
+ '82':['pe','Ethiopian Insurance Corporation'],
+ '87':['ngo','non-profit research institutes'],
+ '92':['ngo','schools and colleges run by NGOs, religious or charitable organizations'],
+ '93':['ngo','hospitals and clinics run by NGOs or charities']
+};
+const TT_NAME={co:'Company',pe:'Federal public enterprise',gov:'Federal government body / agency',ngo:'NGO / civil society / international organization',nr:'Non-resident'};
+function suggestType(d){
+  const alt=TT_ALT[d.c];
+  let why=`Businesses licensed under <b>ESIC ${d.c}</b> are normally registered as a <b>company</b> (Share Co., PLC, one-person PLC or partnership), so we picked that.`;
+  if(alt) why+=` If you are one of the ${alt[1]}, change it to <b>${TT_NAME[alt[0]]}</b>.`;
+  if(d.dig) why+=` A foreign company selling digital services into Ethiopia without a local branch should choose <b>Non-resident</b>.`;
+  return {tt:'co',why};
+}
+function ttChanged(){document.getElementById('ttAuto').hidden=true}
+
+const FREQ={STAMP:['t','Per document'],BIT:['a','Annual'],EIT:['m','Monthly'],WHT:['m','Monthly'],VAT:['m','Monthly'],IMP:['t','Per import'],EXC:['m','Monthly'],RENT:['a','Annual'],DIV:['t','Per payment'],DIG:['a','Annual']};
 let sel=null, curMajor=null;
 function renderSectors(){
   const q=document.getElementById('q').value.trim().toLowerCase();
@@ -705,6 +946,10 @@ function pick(c){
   document.getElementById('to2').disabled=false;
   document.getElementById('selInfo').innerHTML=`Selected: <b>ESIC ${d.c}</b> · ${d.n}`;
   ['exc','imp','rent','div','exp','prof'].forEach(k=>{document.getElementById('c_'+k).checked=!!d[k]});
+  const sg=suggestType(d);
+  document.getElementById('ttype').value=sg.tt;
+  document.getElementById('ttAuto').hidden=false;
+  document.getElementById('ttWhy').innerHTML=sg.why;
   renderSectors();
 }
 function go(n){
@@ -731,6 +976,7 @@ function buildResults(){
   if(ck('rent')) list.push('RENT');
   if(ck('div')||tt==='co') list.push('DIV');
   if(sel.dig||tt==='nr') list.push('DIG');
+  if(commercial||ck('stamp')||ck('emp')) list.push('STAMP');
   document.getElementById('profile').innerHTML=
    `<span class="badge">${sel.ic} ESIC ${sel.c} · ${sel.n}</span><span class="badge cat">Federal · ${commercial?'Category A':'Withholding agent'}</span>
     <span class="badge">${ttName}</span>
@@ -744,15 +990,50 @@ function buildResults(){
   notes+=`<div class="note"><b>First step for everyone:</b> get a <b>TIN</b> and register on the e-Tax portal. <b>Failing to register</b> costs 25% of the tax due for the unregistered period, or ETB 1,000 a month if no tax was due (Art. 101 → 118).</div>`;
   document.getElementById('sectorNotes').innerHTML=notes;
 
+  buildDash(list);
   const tabs=[['period','📅 Tax period'],['calc','🧮 How to calculate'],['when','⏰ When to pay'],['where','📍 Where to pay'],['late','⚠️ If not paid on time'],['docs','📂 Documentation & other issues']];
   document.getElementById('taxList').innerHTML=list.map((k,i)=>{const t=TAX[k];return `
    <div class="tax ${i===0?'open':''}" id="tx_${k}">
-    <button class="tax-h" onclick="this.parentElement.classList.toggle('open')"><span class="ic">${t.ic}</span><span><b>${t.name}</b><small>${t.am} · ${t.sub}</small></span><span class="chev">▾</span></button>
+    <button class="tax-h" onclick="this.parentElement.classList.toggle('open')"><span class="ic">${t.ic}</span><span><b>${t.name}</b><small>${t.am} · ${t.sub}</small></span><span class="meta"><span class="chip ${FREQ[k][0]}">${FREQ[k][1]}</span><span class="chev">▾</span></span></button>
     <div class="tax-b">
       <div class="tabs">${tabs.map((tb,j)=>`<button class="${j===0?'on':''}" onclick="tab('${k}',${j})">${tb[1]}</button>`).join('')}</div>
       ${tabs.map((tb,j)=>`<div class="tab-c ${j===0?'on':''}" data-title="${tb[1]}">${(t[tb[0]]||WHERE)+(tb[0]==='calc'&&EX[k]?EX[k]:'')}</div>`).join('')}
     </div></div>`}).join('');
 }
+
+function buildDash(list){
+  const short={STAMP:'Stamp duty',BIT:'Business income tax',EIT:'Employment income tax',WHT:'Withholding tax',VAT:'VAT',IMP:'Import advance tax',EXC:'Excise',RENT:'Rental income tax',DIV:'Dividends / Schedule D',DIG:'Digital services'};
+  const monthly=list.filter(k=>FREQ[k][0]==='m'), annual=list.filter(k=>FREQ[k][0]==='a');
+  const mItems=[];
+  if(list.includes('EIT')) mItems.push(['PAYE: declare & pay','within 30 days after month-end']);
+  if(list.includes('WHT')) mItems.push(['3% withholding: declare & pay','within 30 days after month-end']);
+  if(list.includes('DIV')) mItems.push(['Dividend / Schedule D withholding','within 30 days after the month of payment']);
+  if(list.includes('VAT')) mItems.push(['VAT return (even if nil)','by the last day of the following month']);
+  if(list.includes('EXC')) mItems.push(['Excise declaration','monthly, per the excise directive']);
+  const qItems=list.includes('BIT')?[['Advance income tax instalment','each quarter, based on last year\'s tax']]:[];
+  if(list.includes('IMP')) qItems.push(['3% advance tax on each import','at customs clearance']);
+  if(list.includes('STAMP')) qItems.push(['Stamp duty on contracts, leases, loans','when each document is signed or registered']);
+  const aItems=[];
+  if(list.includes('BIT')) aItems.push(['Annual income tax return + financial statements','by Tikimt 30']);
+  if(list.includes('RENT')) aItems.push(['Rental income (Schedule B) with annual return','by Tikimt 30']);
+  if(list.includes('DIG')) aItems.push(['Digital services income','with the annual return']);
+  aItems.push(['Keep records for at least 5 years','Art. 17']);
+  const col=(t,items)=>`<div class="tl-col"><h4>${t}</h4>${items.length?items.map(i=>`<div class="tl-item"><i></i><span>${i[0]}<small>${i[1]}</small></span></div>`).join(''):'<div class="tl-item"><span style="color:#5b6478">Nothing here</span></div>'}</div>`;
+  document.getElementById('dash').innerHTML=`
+   <div class="dash">
+     <div class="tile"><b>${list.length}</b><span>Federal tax types</span></div>
+     <div class="tile m"><b>${monthly.length}</b><span>Monthly obligations</span></div>
+     <div class="tile q"><b>${list.includes('BIT')?4:0}</b><span>Quarterly advances / year</span></div>
+     <div class="tile a"><b>${list.includes('BIT')?'Tikimt 30':'–'}</b><span>Annual return deadline</span></div>
+   </div>
+   <div class="check-card"><h3>🗓️ Your filing deadlines at a glance</h3>
+     <div class="tl">${col('Every month',mItems)}${col('Quarterly / per transaction',qItems)}${col('Every year',aItems)}</div></div>
+   <div class="toolbar"><div class="jump">${list.map(k=>`<button onclick="openTax('${k}')">${TAX[k].ic} ${short[k]}</button>`).join('')}</div>
+     <div><button class="linkbtn" onclick="allTax(true)">Expand all</button><button class="linkbtn" onclick="allTax(false)">Collapse all</button></div></div>`;
+}
+function openTax(k){const el=document.getElementById('tx_'+k);el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'start'})}
+function allTax(o){document.querySelectorAll('.tax').forEach(t=>t.classList.toggle('open',o))}
+function ctab(i){document.querySelectorAll('.calc-tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));document.querySelectorAll('.calc').forEach((c,j)=>c.classList.toggle('on',i===j))}
 function tab(k,j){
   const el=document.getElementById('tx_'+k);
   el.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===j));
@@ -772,6 +1053,7 @@ const PEN=[
  ['Not issuing a tax invoice','ETB 100,000 per invoice, which can\'t be waived (was ETB 50,000). Criminal liability after two administrative penalties in one tax period.','Art. 125 (Proc. 1434/2026)'],
  ['Understating tax','10% of the shortfall, then 30% for a second offence and 40% for a third or later. Not applied where the position was reasonable on an unclear law.','Art. 109 → 126'],
  ['Late new evidence','10% of the tax that would have been due had the evidence been presented at assessment.','New Art. 119(7) (2026)'],
+ ['Unstamped documents','Not admissible as evidence and can\'t be registered. Late stamping costs 2× the duty (at least ETB 10). Forging stamps is a crime.','Stamp Duty Proc. 110/1998 Arts. 10, 12'],
  ['Reassessment window','The authority can amend an assessment within 5 years, or within 10 years where tax fraud is proven.','Art. 28 (amended 2026)']
 ];
 document.getElementById('penGrid').innerHTML=PEN.map(p=>`<div class="pen"><h4>${p[0]}</h4><p>${p[1]}</p><div class="art">${p[2]}</div></div>`).join('');
@@ -799,7 +1081,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.
 document.querySelectorAll('main section').forEach(s=>io.observe(s));
 links.forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('show')));
 
-renderSectors();calcSal();calcC();calcV();calcR();calcL();
+renderSectors();calcSal();calcC();
+/* Scroll effects */
+const pb=document.getElementById('progress'),tt=document.getElementById('totop');
+addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';tt.classList.toggle('show',h.scrollTop>700)},{passive:true});
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('main section, .cal-item, .pen, .src a').forEach(el=>{el.classList.add('reveal');rv.observe(el)});
+calcV();calcR();calcL();
 </script>
 </body>
 </html>

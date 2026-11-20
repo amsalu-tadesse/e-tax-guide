@@ -15,3 +15,4 @@
 
 Sources: metaappz.com federal law collection (Federal Negarit Gazette scans) and lawethiopia.com.
 .txt files are pdftotext extractions for searching.
+| laws/pr_110_1998.pdf, pr_612_2008.pdf | Stamp Duty Proclamation and amendment | Rates schedule, payment timing (Art. 7), non-payment effects (Art. 10) |
