@@ -1,0 +1,4 @@
+data/auth.json
+data/backups/
+data/*.tmp
+node_modules/

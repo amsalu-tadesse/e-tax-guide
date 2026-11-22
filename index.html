@@ -374,20 +374,15 @@ a.btn{text-decoration:none}
 <div class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill">🇪🇹 For taxpayers registered with the Ministry of Revenues · Laws in force as of November 2026</span>
-      <h1>Your step-by-step guide to federal tax declarations</h1>
-      <p>For <b>federal taxpayers</b>: companies, federal public enterprises, federal bodies, NGOs and international organizations. Pick your sector and answer a few questions. The guide then shows which taxes apply, the tax period, how to calculate each one, when and where to pay, and what happens if you're late.</p>
-      <p style="margin-top:6px;font-size:15px;opacity:.9">የፌደራል ግብር ከፋዮች የታክስ ማስታወቂያ እና ክፍያ መመሪያ</p>
+      <span class="pill" id="heroPill">🇪🇹 For taxpayers registered with the Ministry of Revenues</span>
+      <h1 id="heroTitle">Your step-by-step guide to federal tax declarations</h1>
+      <p id="heroText"></p>
+      <p style="margin-top:6px;font-size:15px;opacity:.9" id="heroAmharic"></p>
       <div class="hero-cta">
         <a class="btn btn-light" href="#guide">Find my tax obligations →</a>
         <a class="btn btn-outline" href="#calculators">🧮 Open calculators</a>
       </div>
-      <div class="hero-stats">
-        <div><b>15%</b><span>VAT standard rate</span></div>
-        <div><b>ETB 2M</b><span>VAT registration threshold</span></div>
-        <div><b>30%</b><span>Corporate income tax</span></div>
-        <div><b>Hamle&nbsp;1&nbsp;– Sene&nbsp;30</b><span>Ethiopian fiscal year</span></div>
-      </div>
+      <div class="hero-stats" id="heroStats"></div>
     </div>
     <div class="preview" aria-hidden="true">
       <div class="pv-tag">Sample result · what you'll get</div>
@@ -440,7 +435,7 @@ a.btn{text-decoration:none}
     <h2>What sector is your business in?</h2>
     <p class="lead">Sectors follow the official <b>Ethiopian Standard Industrial Classification (ESIC, Rev. 1)</b> of the Ministry of Trade, the codes printed on your business licence. Pick your <b>major division</b>, then your <b>division</b>.</p>
     <div class="search"><input id="q" placeholder="Search all divisions, e.g. ‘hotel’, ‘import’, ‘software’, ‘cement’…" oninput="renderSectors()"></div>
-    <div class="grid" id="sectors"></div>
+    <div class="grid" id="sectors"><div class="sel-info">Loading sectors…</div></div>
     <div id="divBox" hidden>
       <h3 class="div-title" id="divTitle"></h3>
       <div class="div-list" id="divList"></div>
@@ -468,11 +463,11 @@ a.btn{text-decoration:none}
       <div class="field">
         <label class="t">Annual taxable turnover</label>
         <div class="seg">
-          <input type="radio" name="turn" id="t1" value="low"><label for="t1">Less than ETB 2,000,000</label>
-          <input type="radio" name="turn" id="t2" value="high" checked><label for="t2">ETB 2,000,000 or more</label>
+          <input type="radio" name="turn" id="t1" value="low"><label for="t1">Less than ETB <span data-r="vatThreshold" data-fmt="n">2,000,000</span></label>
+          <input type="radio" name="turn" id="t2" value="high" checked><label for="t2">ETB <span data-r="vatThreshold" data-fmt="n">2,000,000</span> or more</label>
           <input type="radio" name="turn" id="t3" value="none"><label for="t3">No sales (non-commercial)</label>
         </div>
-        <div class="hint">Above ETB 2M of taxable supplies in any 12 months, VAT registration is mandatory (Proc. 1341/2024, Art. 12).</div>
+        <div class="hint">Above ETB <span data-r="vatThreshold" data-fmt="n">2,000,000</span> of taxable supplies in any 12 months, VAT registration is mandatory (Proc. 1341/2024, Art. 12).</div>
       </div>
     </div>
     <div class="field" style="margin-top:20px">
@@ -528,7 +523,7 @@ a.btn{text-decoration:none}
     </div>
     <div class="calc">
       <h3>🏢 Business income tax (Schedule C)</h3>
-      <p class="s">30% corporate tax compared with the 2.5% minimum alternative tax</p>
+      <p class="s"><span data-r="cit">30</span>% corporate tax compared with the <span data-r="mat">2.5</span>% minimum alternative tax</p>
       <div class="row2">
         <div><label>Taxpayer</label><select id="bt" onchange="calcC()"><option value="std">Company (turnover basis)</option><option value="bank">Bank (net banking income)</option><option value="ins">Insurer (gross premium)</option></select></div>
         <div><label id="toL">Annual turnover (ETB)</label><input type="number" id="to" value="10000000" oninput="calcC()"></div>
@@ -538,7 +533,7 @@ a.btn{text-decoration:none}
       <div class="out" id="cOut"></div>
     </div>
     <div class="calc">
-      <h3>🧾 VAT payable (monthly)</h3>
+      <h3>🧾 VAT payable (monthly, <span data-r="vat">15</span>%)</h3>
       <p class="s">Output VAT on sales minus creditable input VAT on purchases</p>
       <div class="row2">
         <div><label>Taxable sales excl. VAT</label><input type="number" id="vs" value="1000000" oninput="calcV()"></div>
@@ -552,7 +547,7 @@ a.btn{text-decoration:none}
     </div>
     <div class="calc">
       <h3>🏠 Rental income tax (Schedule B)</h3>
-      <p class="s">Companies: 30% of net rental income (books required)</p>
+      <p class="s">Companies: <span data-r="rental">30</span>% of net rental income (books required)</p>
       <div class="row2">
         <div><label>Annual gross rent (ETB)</label><input type="number" id="rg" value="1200000" oninput="calcR()"></div>
         <div><label>Deductible expenses (ETB)</label><input type="number" id="re" value="300000" oninput="calcR()"></div>
@@ -581,18 +576,7 @@ a.btn{text-decoration:none}
   <h2>Federal tax calendar</h2>
   <p class="lead">The Ethiopian fiscal year runs from <b>Hamle 1 to Sene 30</b> (about 8 July to 7 July). If a due date falls on a public holiday, check the e-Tax portal for the next working day.</p>
   <div class="legend"><span class="chip m">● Monthly</span><span class="chip q">● Quarterly</span><span class="chip a">● Annual</span><span class="chip t">● Per transaction</span></div>
-  <div class="cal">
-    <div class="cal-item m"><div class="when">Monthly · within 30 days</div><h4>Employment income tax (PAYE)</h4><p>Withheld from salaries and paid within 30 days after the end of the month in which salaries were paid. Example: Meskerem payroll is due by Tikimt 30.</p></div>
-    <div class="cal-item m"><div class="when">Monthly · within 30 days</div><h4>Withholding tax on payments</h4><p>The 3% withheld from suppliers is paid with the withholding declaration within 30 days after the month ends (Proc. 979/2016, Art. 97).</p></div>
-    <div class="cal-item m"><div class="when">Monthly · last day of next month</div><h4>VAT return &amp; payment</h4><p>File one VAT return per accounting period (one month) by the last day of the following month, including nil returns (Proc. 1341/2024, Art. 58).</p></div>
-    <div class="cal-item m"><div class="when">Monthly</div><h4>Excise tax (local producers)</h4><p>Declared and paid monthly for excisable goods produced in Ethiopia. On imports it's paid at customs clearance (Proc. 1186/2020).</p></div>
-    <div class="cal-item q"><div class="when">Quarterly</div><h4>Advance (instalment) income tax</h4><p>Companies pay quarterly advances based on the previous year's tax (Proc. 1395/2025). Commentators disagree on the exact timing, so confirm it on the e-Tax portal.</p></div>
-    <div class="cal-item t"><div class="when">Per transaction</div><h4>Schedule D income</h4><p>If tax wasn't withheld at source, declare within 2 months of the transaction (Proc. 979/2016, Art. 83(7)).</p></div>
-    <div class="cal-item a"><div class="when">Annual · with the return</div><h4>Audited financial statements</h4><p>Bodies attach IFRS-based financial statements (audited where required by the Accounting and Auditing Board rules) to the annual return.</p></div>
-    <div class="cal-item a"><div class="when">Annual · by Tikimt 30</div><h4>Annual business income tax return</h4><p>Due within 4 months after the tax year ends (Art. 83(4)(a)), with a balance sheet and profit and loss statement (audited where required).</p></div>
-    <div class="cal-item t"><div class="when">Per document · at signing</div><h4>Stamp duty</h4><p>Paid on employment contracts (1% of salary), leases (0.5%), security deeds (1%), property titles (2%) and company articles (ETB 350/100) before or at signing or registration (Proc. 110/1998).</p></div>
-    <div class="cal-item t"><div class="when">At import</div><h4>Customs taxes</h4><p>Customs duty, excise, VAT, surtax and the 3% advance income tax on CIF value are paid to the Customs Commission before goods are released.</p></div>
-  </div>
+  <div class="cal" id="calGrid"></div>
 </section>
 
 <!-- ================= PENALTIES ================= -->
@@ -610,20 +594,7 @@ a.btn{text-decoration:none}
   <span class="eyebrow">References</span>
   <h2>Legal sources used in this guide</h2>
   <p class="lead">Official Federal Negarit Gazette texts, saved in the <code>resources/laws/</code> folder next to this page.</p>
-  <div class="src">
-    <a href="resources/laws/pr_979_2016.pdf" target="_blank"><span class="ic">📘</span><span><b>Federal Income Tax Proclamation No. 979/2016</b><small>Schedules A–D, categories, declarations (Art. 83), withholding (Arts. 88–97)</small></span></a>
-    <a href="resources/laws/pr_1395_2025.pdf" target="_blank"><span class="ic">📘</span><span><b>Income Tax (Amendment) Proclamation No. 1395/2025</b><small>New brackets, two categories, 2.5% MAT, 3% withholding, turnover tax repealed</small></span></a>
-    <a href="resources/laws/re_410_2017.pdf" target="_blank"><span class="ic">📗</span><span><b>Federal Income Tax Regulation No. 410/2017</b><small>Plus amendments 485/2021 and 597/2026</small></span></a>
-    <a href="resources/laws/pr_1341_2024.pdf" target="_blank"><span class="ic">📙</span><span><b>Value Added Tax Proclamation No. 1341/2024</b><small>15% rate, ETB 2M threshold, returns (Art. 58), exempt and zero-rated schedules</small></span></a>
-    <a href="resources/laws/re_570_2025.pdf" target="_blank"><span class="ic">📙</span><span><b>VAT Regulation No. 570/2025</b><small>Detailed VAT implementation rules</small></span></a>
-    <a href="resources/laws/pr_1186_2020.pdf" target="_blank"><span class="ic">📕</span><span><b>Excise Tax Proclamation No. 1186/2020</b><small>Plus amendment 1287/2023 (vehicles)</small></span></a>
-    <a href="resources/laws/pr_110_1998.pdf" target="_blank"><span class="ic">📜</span><span><b>Stamp Duty Proclamation No. 110/1998</b><small>Plus amendment 612/2008. Rates schedule, time of payment, effects of non-payment</small></span></a>
-    <a href="resources/laws/pr_983_2016.pdf" target="_blank"><span class="ic">⚖️</span><span><b>Federal Tax Administration Proclamation No. 983/2016</b><small>Registration, records, interest, penalties (Amharic copy)</small></span></a>
-    <a href="resources/laws/pr_1434_2026.pdf" target="_blank"><span class="ic">⚖️</span><span><b>Tax Administration (Amendment) Proclamation No. 1434/2026</b><small>Conciliation, ETB 100,000 invoice penalty, renumbering</small></span></a>
-    <a href="resources/classification/ESIC.Rev.12007E.C.pdf" target="_blank"><span class="ic">🗂️</span><span><b>Ethiopian Standard Industrial Classification (ESIC), Rev. 1</b><small>Ministry of Trade business licensing categories (Amharic/English). Legal basis: ESIC Directive No. 17/2019</small></span></a>
-    <a href="https://etax.mor.gov.et" target="_blank" rel="noopener"><span class="ic">🌐</span><span><b>Ministry of Revenues e-Tax portal</b><small>Register, file and pay online</small></span></a>
-    <a href="https://www.mor.gov.et" target="_blank" rel="noopener"><span class="ic">🏛️</span><span><b>Ministry of Revenues</b><small>Directives, notices, branch offices</small></span></a>
-  </div>
+  <div class="src" id="srcGrid"></div>
   <div class="note warn" style="margin-top:18px"><b>Disclaimer:</b> this guide summarizes federal tax laws for general information only. Rates and thresholds can change by directive, and secondary sources disagree on some details of Proc. 1395/2025, such as advance-payment timing. Always confirm with the Ministry of Revenues or a licensed tax advisor before filing.</div>
 </section>
 </main>
@@ -632,474 +603,15 @@ a.btn{text-decoration:none}
   <div class="wrap">
     <div class="foot-grid">
       <div><div class="logo" style="color:#fff;margin-bottom:10px"><span class="logo-mark">ብ</span><span>e-Tax Guide<small style="color:#8fa0b8">Federal Tax Declaration Guide</small></span></div>
-        <p>A plain-language guide to federal tax obligations in Ethiopia, built from the proclamations in force as of November 2026. It covers federal (MoR-administered) taxpayers only.</p></div>
+        <p>A plain-language guide to federal tax obligations in Ethiopia, built from the proclamations in force as of <span class="asOfTxt">November 2026</span>. It covers federal (MoR-administered) taxpayers only.</p></div>
       <div><h4>Guide</h4><a href="#who">Who is federal?</a><a href="#guide">Find my obligations</a><a href="#calculators">Calculators</a><a href="#calendar">Tax calendar</a><a href="#penalties">Penalties</a></div>
       <div><h4>Official</h4><a href="https://etax.mor.gov.et" target="_blank" rel="noopener">MoR e-Tax portal ↗</a><a href="https://www.mor.gov.et" target="_blank" rel="noopener">Ministry of Revenues ↗</a><a href="#sources">Laws &amp; ESIC classification</a></div>
     </div>
-    <div class="foot-bottom"><span>Not an official Ministry of Revenues publication. Always confirm before filing.</span><span>Laws as of Nov 2026</span></div>
+    <div class="foot-bottom"><span>Not an official Ministry of Revenues publication. Always confirm before filing.</span><span>Laws as of <span id="asOf">November 2026</span></span></div>
   </div>
 </footer>
 <button class="totop" id="totop" aria-label="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<script>
-/* ---------------- Common content ---------------- */
-const WHERE = `<ul>
-<li><b>File online</b> on the Ministry of Revenues e-Tax portal (<a href="https://etax.mor.gov.et" target="_blank" rel="noopener">etax.mor.gov.et</a>) with your TIN and e-Tax credentials.</li>
-<li><b>Pay electronically</b> through e-payment: internet or mobile banking at participating banks, or mobile money such as telebirr, using the payment reference created after filing.</li>
-<li><b>In person</b> at the tax branch office where you're registered (Large Taxpayers Office, a Medium Taxpayers branch, or your local branch), or at a bank teller authorized to collect tax.</li>
-<li>Keep the <b>payment receipt / reference</b>. It's your proof of payment.</li></ul>`;
-
-const LATE_GENERIC = `<ul>
-<li><b>Late filing:</b> 5% of the unpaid tax for each period (or part of a period) late, up to 25%. It is never less than the lower of ETB 10,000 or 100% of the tax due. If no tax was due, the penalty is ETB 10,000 per late period. <span class="ref">Art. 104 → 121</span></li>
-<li><b>Late payment:</b> 5% of the unpaid tax for the first month, plus 2% for each further month, up to the amount of the tax itself. <span class="ref">Art. 105 → 122</span></li>
-<li><b>Interest:</b> charged from the due date until payment, at the highest commercial bank lending rate of the previous quarter plus 15%. <span class="ref">Art. 37</span></li>
-<li><b>Understatement:</b> 10% of the shortfall, rising to 30% for a second offence and 40% for a third or later. <span class="ref">Art. 109 → 126</span></li>
-</ul>`;
-
-const DOCS_GENERIC = `<ul>
-<li>Keep records in <b>Amharic or English</b>, <b>in Ethiopia</b>, electronic copies included, for the longer of the Commercial Code period or <b>5 years</b> from filing the return. Keep them longer while a dispute is open. <span class="ref">Art. 17</span></li>
-<li><b>Not keeping records:</b> 20% of the tax for that year (at least ETB 20,000 for income tax, or ETB 2,000 for other taxes). Not keeping records for over 2 years can get your business licence cancelled. <span class="ref">Art. 102 → 119</span></li>
-<li><b>Failing to retain records</b> for the required period (Category A): ETB 50,000.</li>
-<li><b>TIN missing</b> from an invoice, return or document: ETB 3,000 per document. <span class="ref">Art. 103 → 120</span></li>
-<li><b>Not issuing a tax invoice/receipt:</b> <b>ETB 100,000 per invoice</b>, which can't be waived. <span class="ref">Art. 125 as amended by 1434/2026</span></li>
-<li>New evidence held back during an assessment and presented later: <b>10% penalty</b> of the tax concerned. <span class="ref">new Art. 119(7)</span></li>
-</ul>`;
-
-const EIT_BRACKETS = [[2000,0,0],[4000,.15,300],[7000,.20,500],[10000,.25,850],[14000,.30,1350],[Infinity,.35,2050]];
-const ANN_BRACKETS = [[24000,0,0],[48000,.15,3600],[84000,.20,6000],[120000,.25,10200],[168000,.30,16200],[Infinity,.35,24600]];
-const fmt = n => 'ETB ' + (Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const brk = (v,B)=>{for(const [lim,r,d] of B){if(v<=lim) return {tax:Math.max(0,v*r-d),rate:r}}};
-const tblBr = (B,unit)=>`<div class="tbl"><table><tr><th>${unit} income (ETB)</th><th>Rate</th><th>Deduction (ETB)</th></tr>${B.map((b,i)=>`<tr><td>${i?(B[i-1][0]+1).toLocaleString():'0'} – ${b[0]===Infinity?'above':b[0].toLocaleString()}</td><td>${b[1]*100}%</td><td>${b[2].toLocaleString()}</td></tr>`).join('')}</table></div><p style="font-size:13px;color:#5b6478">Tax = income × rate − deduction.</p>`;
-
-/* ---------------- Tax types ---------------- */
-const TAX = {
- BIT:{ic:'🏢',name:'Business Income Tax (Schedule C, Category A)',am:'የንግድ ሥራ ገቢ ግብር',
-  sub:'30% corporate tax on annual profit',
-  period:`<p><b>Tax period:</b> the Ethiopian fiscal year (Hamle 1 – Sene 30). Bodies with approval may use a different 12-month accounting year.</p><p>You pay <b>quarterly advance instalments</b> during the year and settle the balance in the annual return.</p>`,
-  calc:`<ol><li>Taxable income = gross business income − allowable deductions (cost of goods, salaries, depreciation, interest, etc.) based on your books (IFRS for bodies).</li>
-  <li><b>Rate: 30%</b> of taxable income for all bodies (companies, public enterprises, PEs of non-residents).</li><li>Undistributed profits not reinvested within 12 months: an extra 15% (see Schedule D).</li></ol>
-  <p><b>Minimum alternative tax (MAT):</b> if the tax works out below <b>2.5% of turnover</b>, you pay 2.5% of turnover instead. Banks pay 2.5% of net banking income and insurers 2.5% of gross premium. Entities in liquidation are exempt.</p>
-  <p>Deduct from the final liability: quarterly advances, the 3% withheld by your customers, and the 3% advance paid on imports.</p><span class="ref">Proc. 979/2016 Schedule C; Proc. 1395/2025</span>`,
-  when:`<ul><li><b>Annual return &amp; final payment:</b> within <b>4 months</b> after year-end, i.e. by <b>Tikimt 30</b>.</li><li>Attach your <b>balance sheet and profit &amp; loss statement</b>.</li><li><b>Quarterly advances</b> based on the previous year's tax.</li></ul><span class="ref">Proc. 979/2016 Art. 83(4)(a), 83(5)</span>`,
-  late:LATE_GENERIC,docs:DOCS_GENERIC},
- EIT:{ic:'👥',name:'Employment Income Tax (Schedule A – PAYE)',am:'የሥራ ግብር',
-  sub:'Withheld monthly from employee salaries',
-  period:`<p><b>Tax period:</b> one <b>calendar month</b>. The employer withholds the tax from each salary payment and pays it to the authority.</p>`,
-  calc:`${tblBr(EIT_BRACKETS,'Monthly')}<p><b>Also remit:</b> pension contributions (employee 7%, employer 11% for private organizations) to the Private Organization Employees' Pension agency.</p><span class="ref">Proc. 1395/2025 Schedule A</span>`,
-  when:`<ul><li>Pay within <b>30 days after the end of the month</b> in which salaries were paid, with the employment income tax declaration (payroll schedule listing each employee's TIN).</li><li>Employees with <b>more than one employer</b> must file their own declaration.</li></ul><span class="ref">Proc. 979/2016 Arts. 83, 88, 97</span>`,
-  late:`<ul><li><b>Failing to withhold or remit:</b> 10% of the tax concerned. The manager, chief accountant or responsible officer is also personally liable for <b>ETB 2,000 each</b> if the tax wasn't remitted before the authority asked for it. <span class="ref">Art. 106 → 123 (amended)</span></li><li>The employer stays liable for the tax it didn't withhold.</li></ul>${LATE_GENERIC}`,
-  docs:`<ul><li>Payroll registers, employment contracts and pension records.</li><li>Give each employee a <b>withholding receipt</b> for the month.</li></ul>${DOCS_GENERIC}`},
- WHT:{ic:'✂️',name:'Withholding Tax on Domestic Payments',am:'ተቀናሽ ግብር',
-  sub:'3% withheld when paying suppliers',
-  period:`<p><b>Tax period:</b> one <b>calendar month</b>. Withholding agents are bodies, government agencies and NGOs (not micro-enterprises).</p>`,
-  calc:`<ul><li><b>3%</b> of the gross amount for <b>goods over ETB 20,000</b> per transaction or contract.</li><li><b>3%</b> for <b>services over ETB 10,000</b> per contract.</li><li><b>30%</b> if the supplier gives no TIN and holds no business licence.</li></ul><p>Suppliers credit the amount withheld against their annual income tax.</p><span class="ref">Proc. 1395/2025 (in force from 7 Aug 2025)</span>`,
-  when:`<ul><li>Pay within <b>30 days after the end of the month</b> in which you made the payment, with the withholding declaration.</li><li>Give the supplier a <b>withholding receipt</b>.</li></ul><span class="ref">Proc. 979/2016 Arts. 92, 97</span>`,
-  late:`<ul><li><b>Failing to withhold or remit:</b> 10% of the tax, plus ETB 2,000 for each responsible officer of a body. <span class="ref">Art. 106 → 123</span></li><li>Splitting payments to avoid withholding: ETB 20,000 each for both supplier and buyer. A supplier who refuses to sell to avoid withholding: ETB 10,000.</li></ul>${LATE_GENERIC}`,
-  docs:DOCS_GENERIC},
- IMP:{ic:'🚢',name:'Advance Income Tax on Imports (3% of CIF)',am:'በገቢ ዕቃዎች ላይ የቅድሚያ ግብር',
-  sub:'Paid at customs, credited against annual income tax',
-  period:`<p>Paid <b>per import declaration</b>, at clearance.</p>`,
-  calc:`<p>Advance tax = <b>3% × CIF value</b> of goods imported for business. Customs also collects <b>customs duty, excise (if applicable), VAT 15% and surtax</b>, calculated on the CIF value plus earlier taxes.</p><span class="ref">Proc. 979/2016 Art. 85</span>`,
-  when:`<p>At <b>customs clearance</b>, before goods are released.</p>`,
-  where:`<p>Paid to the <b>Ethiopian Customs Commission</b> branch that clears the goods (electronic single window / eSW), then credited in your annual income tax return.</p>`,
-  late:`<p>Goods aren't released until taxes are paid. Under-declaration of value can bring a reassessment, penalties and customs offences.</p>`,
-  docs:`<ul><li>Import declaration, commercial invoice, bill of lading, packing list, certificate of origin, bank permit.</li><li>Keep customs receipts to claim the 3% credit and the import VAT input credit.</li></ul>${DOCS_GENERIC}`},
- VAT:{ic:'🧾',name:'Value Added Tax (VAT)',am:'ተጨማሪ እሴት ታክስ',
-  sub:'15% on taxable supplies and imports',
-  period:`<p><b>Accounting period:</b> one <b>calendar month</b>.</p><p>You <b>must register</b> if taxable supplies exceed <b>ETB 2,000,000</b> in any 12 months. Voluntary registration is possible.</p>`,
-  calc:`<ul><li><b>Output VAT</b> = 15% × taxable sales (exports and other zero-rated supplies are 0%).</li><li><b>Input VAT</b> = VAT on business purchases backed by valid tax invoices.</li><li><b>VAT payable</b> = output − input − VAT withheld by customers. Any excess credit carries forward (Art. 48).</li><li><b>Exempt supplies</b> (no VAT, no input credit), e.g. financial services, residential rent, educational and medical services. See Schedule 2.</li><li>Non-resident digital/remote services: 15%.</li></ul><span class="ref">Proc. 1341/2024 Arts. 8, 12, 47–48, 58</span>`,
-  when:`<ul><li>File the VAT return and pay on or before the <b>last day of the month after</b> the period, even if nothing is due (nil return).</li><li>Issue <b>tax invoices</b> (electronic / QR-coded under the coming e-invoice directive) for every sale.</li></ul><span class="ref">Proc. 1341/2024 Art. 58; Proc. 1434/2026 Art. 93(6)</span>`,
-  late:`<ul><li><b>Not registering when required:</b> ETB 2,000 per month <b>plus 100%</b> of the VAT that should have been charged. <span class="ref">Art. 107 → 124</span></li><li><b>Invalid or incorrect tax invoice</b> issued to reduce VAT: ETB 50,000.</li><li><b>Not issuing an invoice:</b> ETB 100,000 per invoice.</li></ul>${LATE_GENERIC}`,
-  docs:`<ul><li>Sales and purchase registers, copies of all tax invoices, and credit/debit notes.</li><li>Input VAT is only creditable with a valid tax invoice in your name and TIN.</li></ul>${DOCS_GENERIC}`},
- EXC:{ic:'🍺',name:'Excise Tax',am:'ኤክሳይዝ ታክስ',
-  sub:'On locally produced or imported excisable goods',
-  period:`<p>Local producers: a <b>monthly</b> excise period. Importers: <b>per import</b>.</p>`,
-  calc:`<ul><li>Excise = rate × tax base. The base is the <b>production cost</b> for local goods and <b>CIF + customs duty</b> for imports. Some goods carry specific (per-unit) rates.</li><li>Goods covered include alcoholic drinks, tobacco, sugar and sugary drinks, bottled water, perfumes and cosmetics, textiles, electronics, and motor vehicles (rates by engine size and age, amended by 1287/2023).</li><li>Check Schedule 1 of Proc. 1186/2020 for your product's rate.</li></ul><span class="ref">Proc. 1186/2020; Proc. 1287/2023</span>`,
-  when:`<ul><li>Local producers declare and pay <b>monthly</b> by the deadline in the excise directive (normally by the end of the following month).</li><li>Importers pay at customs clearance.</li></ul>`,
-  late:`${LATE_GENERIC}<p>Moving excisable goods without paying the tax, or tampering with stamps or markings, is an offence.</p>`,
-  docs:`<ul><li>Production and stock records, cost records, excise stamps where required.</li></ul>${DOCS_GENERIC}`},
- RENT:{ic:'🏠',name:'Rental Income Tax (Schedule B)',am:'የኪራይ ገቢ ግብር',
-  sub:'Income from renting buildings and other assets',
-  period:`<p><b>Tax period:</b> the fiscal year (Hamle 1 – Sene 30).</p>`,
-  calc:`<ul><li>Taxable rental income = gross rent − actual expenses from your books (repairs, depreciation, interest, insurance, land lease, etc.).</li><li><b>Rate: 30%</b> for bodies.</li><li>Rent of furniture and equipment with a building is included.</li></ul><span class="ref">Proc. 979/2016 Schedule B; Proc. 1395/2025</span>`,
-  when:`<ul><li>Annual declaration with the business income tax return by <b>Tikimt 30</b> (4 months after year-end).</li><li>Commercial rent may also attract <b>15% VAT</b> if you are VAT-registered. Residential rent is VAT-exempt.</li></ul>`,
-  late:LATE_GENERIC,docs:`<ul><li>Lease agreements (registered), rent receipts, expense records.</li></ul>${DOCS_GENERIC}`},
- DIV:{ic:'💰',name:'Schedule D – Dividends, Interest, Royalties & Other',am:'ሰንጠረዥ "መ" ገቢዎች',
-  sub:'Mostly final withholding taxes',
-  period:`<p>Withheld <b>per payment</b> and remitted monthly. Income not taxed at source is declared within 2 months of the transaction.</p>`,
-  calc:`<div class="tbl"><table><tr><th>Income</th><th>Rate (after 1395/2025)</th></tr>
-  <tr><td>Dividends</td><td>15% (exempt for resident companies holding ≥12.5% of voting rights)</td></tr>
-  <tr><td>Undistributed profit (not reinvested within 12 months)</td><td>15%</td></tr>
-  <tr><td>Repatriated profit of a permanent establishment</td><td>15%</td></tr>
-  <tr><td>Royalties</td><td>5% (art &amp; culture) / 10% (other)</td></tr>
-  <tr><td>Games of chance (winnings)</td><td>20%</td></tr>
-  <tr><td>Capital gains: immovable property and shares/bonds</td><td>15%</td></tr>
-  <tr><td>Interest on deposits</td><td>See Proc. 979/2016 Art. 56 as amended</td></tr></table></div><span class="ref">Proc. 979/2016 Schedule D; Proc. 1395/2025</span>`,
-  when:`<ul><li>The payer withholds and remits within <b>30 days after month-end</b>.</li><li>Self-declared Schedule D income: within <b>2 months</b> of the transaction (Art. 83(7)).</li></ul>`,
-  late:`<ul><li>Failing to withhold: 10% penalty plus personal liability of officers. <span class="ref">Art. 123</span></li></ul>${LATE_GENERIC}`,docs:DOCS_GENERIC},
- STAMP:{ic:'📜',name:'Stamp Duty',am:'የቴምብር ቀረጥ',
-  sub:'Paid on documents when they are signed or registered',
-  period:`<p><b>No tax period and no periodic return.</b> Stamp duty is charged <b>per document (instrument)</b> and paid when the document is signed, registered or issued.</p><p>Common triggers for a company: registering or amending the memorandum and articles, every <b>employment contract</b>, office or warehouse <b>leases</b>, <b>loans secured</b> by mortgage or pledge, and <b>registering title</b> to property.</p><span class="ref">Stamp Duty Proc. 110/1998, amended by 612/2008</span>`,
-  calc:`<div class="tbl"><table><tr><th>Document</th><th>Basis</th><th>Rate</th></tr>
-  <tr><td>Memorandum &amp; articles of association (company)</td><td>flat</td><td>ETB 350 first time · ETB 100 each amendment</td></tr>
-  <tr><td>Memorandum &amp; articles (cooperative)</td><td>flat</td><td>ETB 35 · ETB 10</td></tr>
-  <tr><td>Contract of employment</td><td>salary</td><td>1% (paid by the employer)</td></tr>
-  <tr><td>Lease / sub-lease and transfer of a lease</td><td>value</td><td>0.5%</td></tr>
-  <tr><td>Security deed (mortgage, pledge)</td><td>value secured</td><td>1%</td></tr>
-  <tr><td>Bonds, warehouse bonds</td><td>value</td><td>1%</td></tr>
-  <tr><td>Registering title to property</td><td>value</td><td>2%</td></tr>
-  <tr><td>Collective agreement</td><td>flat</td><td>ETB 350 · ETB 100</td></tr>
-  <tr><td>Power of attorney</td><td>flat</td><td>ETB 35</td></tr>
-  <tr><td>Contracts, agreements &amp; memoranda thereof · notarial acts</td><td>flat</td><td>ETB 5</td></tr></table></div>
-  <p style="font-size:13px">Exempt: share certificates, and documents exempted by the Minister (Art. 11).</p><span class="ref">Schedule to Proc. 110/1998</span>`,
-  when:`<ul><li><b>Memorandum &amp; articles:</b> before or at registration.</li><li><b>Contracts, leases, security deeds:</b> before or at signature.</li><li><b>Title to property:</b> before or at issuance of the title.</li><li><b>Notarial acts, powers of attorney:</b> at issuance.</li></ul><span class="ref">Proc. 110/1998 Art. 7</span>`,
-  where:`<ul><li><b>Under ETB 50:</b> buy revenue stamps and affix them to the document, then cancel them so they can't be reused.</li><li><b>ETB 50 or more:</b> pay to the Ministry of Revenues (tax branch office or e-payment) as set by directive, and keep the receipt with the document.</li><li>The <b>Documents Authentication and Registration Service</b>, notaries, banks and land or property offices check that duty is paid before they register or authenticate a document.</li></ul>`,
-  late:`<ul><li><b>The document isn't valid as evidence:</b> an unstamped document can't be used, registered or authenticated by any court, notary or public office (Art. 10).</li><li><b>Stamping late costs double:</b> to have it accepted later you pay <b>2× the duty due, at least ETB 10</b>.</li><li><b>Forging, reusing or tampering with stamps</b> is a crime punishable with fines up to ETB 35,000 and rigorous imprisonment (Art. 12).</li><li>Penalties may be waived wholly or partly under directive (Art. 10 as added by 612/2008).</li></ul>`,
-  docs:`<ul><li>Keep stamped originals or payment receipts with each contract, lease, loan agreement and title deed.</li><li>For employment contracts, keep evidence of duty paid in each personnel file.</li><li>The authority may inspect registers and documents and <b>estimate the duty</b> if records aren't provided (Art. 8).</li></ul>${DOCS_GENERIC}`},
- DIG:{ic:'💻',name:'Digital Services & Content Creator Income',am:'የዲጂታል አገልግሎት ግብር',
-  sub:'New rules from Proc. 1395/2025',
-  period:`<p>Annual for business income. Platforms must report creators' earnings to the authority.</p>`,
-  calc:`<ul><li><b>Digital services tax:</b> up to 5% for resident and non-resident providers. The exact rate is set by regulation.</li><li><b>Platforms and companies</b> paying creators must report their earnings. Individual creators themselves are administered by regional or city bureaus.</li><li>Non-resident providers of remote services also owe <b>15% VAT</b> (Proc. 1341/2024).</li></ul>`,
-  when:`<ul><li>Digital service income is part of the annual business income tax return (Tikimt 30). Non-resident VAT is filed monthly.</li></ul>`,
-  late:LATE_GENERIC,docs:DOCS_GENERIC}
-};
-
-
-/* ---------------- Worked examples ---------------- */
-const ex=(title,story,rows,note)=>`<div class="ex"><div class="ex-h"><span>Example</span>${title}</div><div class="ex-s">${story}</div><div class="tbl" style="border:none;border-radius:0"><table>${rows.map(r=>`<tr class="${r[2]||''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>${note?`<div class="ex-n">${note}</div>`:''}</div>`;
-const EX={
- BIT:ex('Abay Software PLC, fiscal year 2018 E.C.','Turnover ETB 50,000,000. Allowable expenses from audited books ETB 44,000,000.',[
-  ['Gross business income','50,000,000'],['Less: allowable deductions','(44,000,000)'],['Taxable income','6,000,000','sub'],
-  ['Regular tax: 6,000,000 × 30%','1,800,000'],['Minimum tax check: 50,000,000 × 2.5%','1,250,000'],['Tax liability (higher of the two)','1,800,000','sub'],
-  ['Less: quarterly advance payments','(1,000,000)'],['Less: 3% withheld by customers (receipts)','(300,000)'],['Less: 3% advance paid on imports','(150,000)'],
-  ['Balance payable by Tikimt 30','ETB 350,000','tot']],
-  'If taxable income were only ETB 2,000,000, the regular tax would be 600,000. That is below the 2.5% minimum (1,250,000), so the company would pay <b>ETB 1,250,000</b>.'),
- EIT:ex('Monthly payroll, two employees','Hana earns ETB 15,000 a month and Dawit earns ETB 6,000. Both are fully taxable basic salary.',[
-  ['Hana: 15,000 × 35% − 2,050','3,200'],['Dawit: 6,000 × 20% − 500','700'],['Total PAYE to remit','3,900','sub'],
-  ['Employee pension 7% (1,050 + 420)','1,470'],['Employer pension 11% (1,650 + 660)','2,310'],
-  ['Hana net pay: 15,000 − 3,200 − 1,050','10,750'],['Dawit net pay: 6,000 − 700 − 420','4,880'],
-  ['PAYE due within 30 days after month-end','ETB 3,900','tot']],
-  'Meskerem salaries → declare and pay by Tikimt 30, attaching the payroll schedule with each employee\'s TIN.'),
- WHT:ex('Buying furniture and services','Your company buys office furniture for ETB 100,000 + 15% VAT, and pays ETB 8,000 for a one-off cleaning service.',[
-  ['Furniture price (excluding VAT)','100,000'],['VAT 15%','15,000'],['Withholding: 100,000 × 3% (goods over 20,000)','(3,000)'],
-  ['Paid to supplier: 100,000 + 15,000 − 3,000','112,000','sub'],['Cleaning ETB 8,000: services ≤ 10,000, no withholding','0'],
-  ['Withholding tax to remit this month','ETB 3,000','tot']],
-  'Give the supplier a withholding receipt for ETB 3,000, which it deducts from its own income tax. If the supplier had no TIN and no business licence, you would withhold <b>30%</b> (ETB 30,000).'),
- IMP:ex('Importing laptops for resale','CIF value ETB 1,000,000. Illustrative rates: customs duty 10%, no excise, surtax 10%. Check the customs tariff for your goods.',[
-  ['Advance income tax: 1,000,000 × 3%','30,000'],['Customs duty: 1,000,000 × 10%','100,000'],
-  ['VAT: (1,000,000 + 100,000) × 15%','165,000'],['Surtax: (1,000,000 + 100,000 + 165,000) × 10%','126,500'],
-  ['Total paid at customs','ETB 421,500','tot']],
-  'The ETB 30,000 is credited against your annual business income tax, and the ETB 165,000 import VAT is claimed as input VAT in your monthly return.'),
- VAT:ex('VAT return for Meskerem','Local taxable sales ETB 2,000,000 (excl. VAT). Exports ETB 500,000. Purchases with valid tax invoices ETB 1,200,000 (excl. VAT).',[
-  ['Output VAT: 2,000,000 × 15%','300,000'],['Exports: 500,000 × 0% (zero-rated)','0'],['Less: input VAT: 1,200,000 × 15%','(180,000)'],
-  ['VAT payable','ETB 120,000','tot']],
-  'Due by <b>Tikimt 30</b>, the last day of the following month. If input VAT were higher than output VAT, the excess would carry forward as a credit (Art. 48). Exporters may also claim refunds.'),
- EXC:ex('Local beverage factory, one month','Production cost of excisable drinks ETB 1,000,000. Illustrative excise rate 30%. Use the actual rate for your product in Schedule 1 of Proc. 1186/2020.',[
-  ['Tax base (production cost)','1,000,000'],['Excise: 1,000,000 × 30%','300,000','sub'],
-  ['Selling price before VAT (includes excise)','1,600,000'],['VAT on sales: 1,600,000 × 15%','240,000'],
-  ['Excise payable for the month','ETB 300,000','tot']],
-  'Excise is paid at production level and becomes part of the price on which VAT is charged. An importer would pay excise at customs on CIF + duty instead.'),
- RENT:ex('Company renting out an office building','Annual rent received ETB 1,200,000. Expenses: repairs 100,000, depreciation 150,000, land lease 50,000.',[
-  ['Gross rental income','1,200,000'],['Less: repairs, depreciation, land lease','(300,000)'],['Taxable rental income','900,000','sub'],
-  ['Rental income tax: 900,000 × 30%','ETB 270,000','tot'],['Separately: VAT collected from tenant: 1,200,000 × 15%','180,000']],
-  'The rental tax is declared with the annual return (Tikimt 30). VAT on commercial rent is declared monthly in the VAT return. Residential rent would be VAT-exempt.'),
- DIV:ex('Declaring dividends','A PLC distributes ETB 1,000,000 of after-tax profit to individual shareholders and keeps ETB 2,000,000, which it doesn\'t reinvest within 12 months.',[
-  ['Gross dividend declared','1,000,000'],['Withholding: 1,000,000 × 15%','(150,000)'],['Net paid to shareholders','850,000','sub'],
-  ['Undistributed profit tax: 2,000,000 × 15%','300,000'],
-  ['Total Schedule D tax to remit','ETB 450,000','tot']],
-  'Remit the dividend tax within 30 days after the month of payment. A dividend paid to a resident company holding ≥12.5% of voting rights would be exempt.'),
- STAMP:ex('Stamp duty for a growing company','During the year the company amends its articles, leases an office, takes a mortgage-secured loan and hires two staff.',[
-  ['Amendment of articles of association (flat)','100'],['Office lease: ETB 2,400,000 (2 years) × 0.5%','12,000'],
-  ['Mortgage securing a loan: ETB 10,000,000 × 1%','100,000'],['Employment contract: salary ETB 40,000 × 1%','400'],
-  ['Employment contract: salary ETB 15,000 × 1%','150'],['Supply contract with a client (flat)','5'],
-  ['Total stamp duty for the year','ETB 112,655','tot']],
-  'Each amount is paid when that document is signed or registered, not in an annual return. If the lease were left unstamped and needed in court later, the company would pay <b>2× = ETB 24,000</b>.'),
- DIG:ex('Digital service provider','Annual revenue from digital services in Ethiopia ETB 4,000,000. A foreign SaaS provider also sells ETB 1,000,000 of subscriptions to Ethiopian customers.',[
-  ['Digital services tax: 4,000,000 × 5% (maximum rate)','200,000'],['Non-resident VAT on remote services: 1,000,000 × 15%','150,000'],
-  ['Total (illustrative)','ETB 350,000','tot']],
-  'The actual digital services tax rate is set by regulation (up to 5%). Check the latest Ministry of Finance regulation before filing.')
-};
-
-/* ---------------- Sectors ---------------- */
-/* Sector notes (reused by several ESIC divisions) */
-const NOTES={
- agr:['Only <b>agricultural companies</b> (e.g. commercial farms organized as PLCs or share companies) are federal taxpayers. Farmers and individual agricultural income are regional.','Exports such as coffee, flowers and sesame are zero-rated for VAT, so you can claim refunds of input VAT.','Check VAT Schedule 2 for exempt supplies of agricultural inputs.'],
- min:['Special income tax rules for mining and petroleum licensees (exploration, development and rehabilitation expenditure): Proc. 979/2016 Arts. 36–43.','Royalties are payable under mining sector legislation, in addition to income tax.','Large-scale mining and petroleum income is concurrent federal–regional revenue (Constitution Art. 98(3)).'],
- man:['Excise applies if you produce excisable goods (beverages, alcohol, tobacco, sugar, textiles, cosmetics, vehicles, etc.). Excise is due at <b>production level</b>.','Imported raw materials and machinery: 3% advance tax plus customs taxes. Check incentives under the <b>Investment Tax and Customs Incentive Regulation 586/2026</b>.','Input VAT on raw materials is creditable against output VAT.'],
- utl:['Many utilities are <b>federal public enterprises</b>. Pick "Federal public enterprise" in the next step if that applies to you.','Generation and distribution licences come from the energy and water regulators. Income is taxed like any company (30%).','Check VAT Schedule 2 for exempt or zero-rated supplies of electricity and water.'],
- con:['Clients deduct <b>3% withholding</b> on payments over ETB 10,000 (services). Credit it against your annual tax.','Long-term contracts: income is recognized by percentage of completion.','Foreign contractors create a <b>permanent establishment</b> after just <b>91 days</b> (Proc. 1395/2025).'],
- trd:['Issuing a tax invoice for <b>every sale</b> is critical. The penalty is <b>ETB 100,000 per missing invoice</b> and can\'t be waived.','Withhold 3% when buying goods over ETB 20,000 from suppliers. Your customers that are bodies withhold 3% from you.','Cash payments over ETB 50,000 must go through banks or authorized channels.'],
- veh:['Vehicle imports attract high <b>excise</b> based on engine capacity and age (Proc. 1287/2023), plus duty, VAT and surtax.','Fuel retail prices are regulated, so the minimum tax may be computed on the regulated commission (2.5%).','Issue a tax invoice for every sale and service.'],
- hot:['VAT is charged on accommodation, food and service charges. Service charges distributed to staff are employment income.','Tips and service charges paid through payroll are subject to PAYE.','Tour services to non-residents may qualify for zero-rating. Check VAT Schedule 1.'],
- imp:['Every commercial import: <b>3% advance income tax on CIF value</b>, plus duty, excise, 15% VAT and surtax at customs.','Customs taxes are collected by the Ethiopian Customs Commission. Keep receipts to claim credits.','Import licences are issued under ESIC Division 65.'],
- exp:['Exports are <b>zero-rated</b>. File monthly VAT returns to recover input VAT.','Foreign currency proceeds must follow National Bank rules.','Export licences are issued under ESIC Division 66.'],
- trn:['International transport of goods and passengers is generally zero-rated for VAT.','Vehicle and equipment imports attract excise and customs taxes.','A tax clearance certificate is needed for the annual inspection of vehicles and machinery.'],
- tel:['Telecom and postal operators charge 15% VAT. Non-resident digital services are also covered by VAT (Proc. 1341/2024).','The new digital services tax (up to 5%) may apply (Proc. 1395/2025).','Large operators are usually in the Large Taxpayers Office.'],
- fin:['Most <b>financial services are VAT-exempt</b>, so input VAT on them isn\'t creditable.','MAT: banks pay at least <b>2.5% of net banking income</b>, insurers <b>2.5% of gross premium</b>.','Banks must require a <b>tax clearance certificate</b> before foreign investors repatriate profits (Proc. 1434/2026).'],
- rea:['Rental income of companies falls under Schedule B at 30%. Sale of buildings brings a <b>15% capital gains tax</b>.','Residential rent is VAT-exempt. Commercial rent is taxable at 15% for VAT-registered lessors.','Register lease agreements and keep rent receipts.'],
- rnt:['Renting machinery and equipment is business income (Schedule C, 30%), not Schedule B.','Equipment rentals are VAT-able at 15% when you are VAT-registered.','Customers that are bodies withhold 3% on rental payments over ETB 10,000.'],
- ict:['New <b>digital services tax</b> (up to 5%) under Proc. 1395/2025.','Software and IT services exported to foreign clients are generally zero-rated for VAT.','Clients withhold 3% on service fees over ETB 10,000. Credit it against your annual tax.'],
- rd:['Research income is taxed as business income. Grants may be exempt depending on their terms.','Check whether your R&D qualifies for investment incentives (Reg. 586/2026).','Withhold PAYE on researcher salaries.'],
- pro:['Professional firms (audit, law, consulting PLCs) pay 30% on net income and must keep full books.','Clients withhold 3% on fees over ETB 10,000.','Services to non-residents used outside Ethiopia may be zero-rated for VAT.'],
- edu:['Educational services from licensed institutions are generally <b>VAT-exempt</b>.','Private schools and colleges still pay business income tax (30%) and withhold PAYE.','Sales of uniforms, books or transport may be treated separately for VAT.'],
- hlt:['Medical services are generally <b>VAT-exempt</b>. Pharmacies: check VAT Schedule 2 for exempt medicines.','Private hospitals and clinics pay business income tax (30%) and withhold PAYE.','Imported medical equipment may qualify for duty incentives.']
-};
-
-/* Official ESIC major divisions 1–9, divisions 11–93 (Ministry of Trade, ESIC Rev. 1) */
-const MAJORS=[
- {m:1,ic:'🌾',n:'Agriculture, Hunting, Forestry & Fishing',div:[
-  {c:'11',n:'Agriculture, hunting and related services',k:'agr',exp:true},
-  {c:'12',n:'Forestry, logging and related services',k:'agr'},
-  {c:'13',n:'Fishing, fish hatcheries and fish farms',k:'agr'}]},
- {m:2,ic:'⛏️',n:'Mining & Quarrying',div:[
-  {c:'21',n:'Mining of coal and lignite',k:'min',imp:true},
-  {c:'22',n:'Extraction of crude petroleum and natural gas',k:'min',imp:true},
-  {c:'23',n:'Prospecting of minerals (reconnaissance, exploration)',k:'min',imp:true},
-  {c:'24',n:'Mining (precious, metallic, industrial, gold)',k:'min',imp:true,exp:true},
-  {c:'25',n:'Other mining and quarrying (stone, clay, sand)',k:'min'}]},
- {m:3,ic:'🏭',n:'Manufacturing',div:[
-  {c:'30',n:'Food products, beverages and tobacco',k:'man',imp:true,exc:true},
-  {c:'31',n:'Textiles, clothing and leather goods',k:'man',imp:true,exp:true},
-  {c:'32',n:'Wood, paper, publishing and printing',k:'man',imp:true},
-  {c:'33',n:'Petroleum products, chemicals, rubber and plastics',k:'man',imp:true},
-  {c:'34',n:'Other non-metallic mineral products (cement, glass)',k:'man',imp:true},
-  {c:'35',n:'Basic metals, metal products, machinery and computing machinery',k:'man',imp:true},
-  {c:'36',n:'Electrical machinery and apparatus',k:'man',imp:true},
-  {c:'37',n:'Radio, TV, communication, medical and precision instruments',k:'man',imp:true},
-  {c:'38',n:'Transport equipment (vehicle assembly)',k:'man',imp:true,exc:true},
-  {c:'39',n:'Furniture, manufacturing n.e.c. and recycling',k:'man',imp:true}]},
- {m:4,ic:'⚡',n:'Electricity, Gas & Water Supply',div:[
-  {c:'41',n:'Electricity, gas, steam and hot water supply',k:'utl',imp:true},
-  {c:'42',n:'Collection, purification and distribution of water (incl. bottled water)',k:'utl'}]},
- {m:5,ic:'🏗️',n:'Construction',div:[
-  {c:'50',n:'Construction (buildings, civil engineering, installation)',k:'con',imp:true}]},
- {m:6,ic:'🛒',n:'Trade, Hotels & Restaurants, Import & Export',div:[
-  {c:'61',n:'Wholesale and commission trade',k:'trd'},
-  {c:'62',n:'Retail trade; repair of personal and household goods',k:'trd'},
-  {c:'63',n:'Sale and repair of motor vehicles; fuel retail',k:'veh',imp:true,exc:true},
-  {c:'64',n:'Hotels and restaurants',k:'hot'},
-  {c:'65',n:'Import trade',k:'imp',imp:true},
-  {c:'66',n:'Export trade',k:'exp',exp:true}]},
- {m:7,ic:'🚚',n:'Transport, Storage & Communication',div:[
-  {c:'71',n:'Land transport; transport via pipelines',k:'trn',imp:true},
-  {c:'72',n:'Water transport',k:'trn'},
-  {c:'73',n:'Air transport',k:'trn',imp:true},
-  {c:'74',n:'Supporting transport activities; travel agencies; storage',k:'trn'},
-  {c:'75',n:'Post and telecommunication',k:'tel',dig:true}]},
- {m:8,ic:'🏦',n:'Finance, Insurance, Real Estate & Business Services',div:[
-  {c:'81',n:'Financial intermediation (banks, microfinance)',k:'fin',div:true},
-  {c:'82',n:'Insurance and pension funding',k:'fin',div:true},
-  {c:'83',n:'Activities auxiliary to financial intermediation',k:'fin'},
-  {c:'84',n:'Real estate activities',k:'rea',rent:true},
-  {c:'85',n:'Renting of machinery, equipment and household goods',k:'rnt'},
-  {c:'86',n:'Computer and related activities (software, data, hosting)',k:'ict',dig:true,
-   eg:'86100 Network design · <b>86200 Software design, development and implementation</b> · 86300 Data processing · 86400 Network cabling · 86500 Data center/hosting · 86900 Other'},
-  {c:'87',n:'Research and development',k:'rd'},
-  {c:'88',n:'Other business activities (legal, accounting, consulting, advertising, security)',k:'pro',prof:true}]},
- {m:9,ic:'🏥',n:'Community, Social & Personal Services',div:[
-  {c:'92',n:'Education',k:'edu',prof:true},
-  {c:'93',n:'Health and social work',k:'hlt',prof:true}]}
-];
-const ALLDIV=MAJORS.flatMap(M=>M.div.map(d=>({...d,M})));
-
-/* Taxpayer type suggested from the ESIC division.
-   A business licence (and its ESIC code) is issued to commercial businesses, so "Company" is the
-   default. Where the same activity is commonly run by others, we say so and the user can switch. */
-const TT_ALT={
- '41':['pe','state-owned electricity operators such as Ethiopian Electric Power or Ethiopian Electric Utility'],
- '42':['pe','public water supply enterprises'],
- '71':['pe','Ethiopian Railways Corporation and other state-owned transport enterprises'],
- '72':['pe','Ethiopian Shipping & Logistics Services Enterprise'],
- '73':['pe','Ethiopian Airlines'],
- '75':['pe','Ethio Telecom or Ethiopian Postal Service'],
- '81':['pe','state-owned banks such as the Commercial Bank or the Development Bank of Ethiopia'],
- '82':['pe','Ethiopian Insurance Corporation'],
- '87':['ngo','non-profit research institutes'],
- '92':['ngo','schools and colleges run by NGOs, religious or charitable organizations'],
- '93':['ngo','hospitals and clinics run by NGOs or charities']
-};
-const TT_NAME={co:'Company',pe:'Federal public enterprise',gov:'Federal government body / agency',ngo:'NGO / civil society / international organization',nr:'Non-resident'};
-function suggestType(d){
-  const alt=TT_ALT[d.c];
-  let why=`Businesses licensed under <b>ESIC ${d.c}</b> are normally registered as a <b>company</b> (Share Co., PLC, one-person PLC or partnership), so we picked that.`;
-  if(alt) why+=` If you are one of the ${alt[1]}, change it to <b>${TT_NAME[alt[0]]}</b>.`;
-  if(d.dig) why+=` A foreign company selling digital services into Ethiopia without a local branch should choose <b>Non-resident</b>.`;
-  return {tt:'co',why};
-}
-function ttChanged(){document.getElementById('ttAuto').hidden=true}
-
-const FREQ={STAMP:['t','Per document'],BIT:['a','Annual'],EIT:['m','Monthly'],WHT:['m','Monthly'],VAT:['m','Monthly'],IMP:['t','Per import'],EXC:['m','Monthly'],RENT:['a','Annual'],DIV:['t','Per payment'],DIG:['a','Annual']};
-let sel=null, curMajor=null;
-function renderSectors(){
-  const q=document.getElementById('q').value.trim().toLowerCase();
-  const box=document.getElementById('divBox');
-  if(q){ // search across divisions
-    document.getElementById('sectors').innerHTML='';
-    const hits=ALLDIV.filter(d=>(d.c+' '+d.n+' '+d.M.n+' '+(d.eg||'')).toLowerCase().includes(q));
-    box.hidden=false;
-    document.getElementById('divTitle').textContent=hits.length?`${hits.length} matching division${hits.length>1?'s':''}`:'No match. Try a broader word.';
-    document.getElementById('divList').innerHTML=hits.map(divBtn).join('');
-    return;
-  }
-  document.getElementById('sectors').innerHTML=MAJORS.map(M=>
-   `<button class="sector ${curMajor===M.m?'sel':''}" onclick="openMajor(${M.m})"><span class="ic">${M.ic}</span><span class="code">MAJOR DIVISION ${M.m}</span><b>${M.n}</b><span>Division${M.div.length>1?"s":""} ${M.div[0].c}${M.div.length>1?'–'+M.div[M.div.length-1].c:''}</span></button>`).join('');
-  if(curMajor){const M=MAJORS.find(x=>x.m===curMajor);box.hidden=false;
-    document.getElementById('divTitle').textContent=`${M.ic} Major Division ${M.m}: choose your division`;
-    document.getElementById('divList').innerHTML=M.div.map(d=>divBtn({...d,M})).join('');}
-  else box.hidden=true;
-}
-function divBtn(d){return `<button class="div ${sel&&sel.c===d.c?'sel':''}" onclick="pick('${d.c}')"><span class="dc">${d.c}</span><span><b>${d.n}</b><small>${d.M.n}</small>${d.eg?`<small style="display:block;margin-top:4px">${d.eg}</small>`:''}</span></button>`}
-function openMajor(m){curMajor=curMajor===m?null:m;renderSectors();if(curMajor)document.getElementById('divBox').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function pick(c){
-  const d=ALLDIV.find(x=>x.c===c);
-  sel={...d,ic:d.M.ic,notes:NOTES[d.k]};curMajor=d.M.m;
-  document.getElementById('to2').disabled=false;
-  document.getElementById('selInfo').innerHTML=`Selected: <b>ESIC ${d.c}</b> · ${d.n}`;
-  ['exc','imp','rent','div','exp','prof'].forEach(k=>{document.getElementById('c_'+k).checked=!!d[k]});
-  const sg=suggestType(d);
-  document.getElementById('ttype').value=sg.tt;
-  document.getElementById('ttAuto').hidden=false;
-  document.getElementById('ttWhy').innerHTML=sg.why;
-  renderSectors();
-}
-function go(n){
-  if(n===2&&!sel) return;
-  if(n===3) buildResults();
-  [1,2,3].forEach(i=>{document.getElementById('p'+i).hidden=i!==n;const st=document.getElementById('st'+i);st.className='step'+(i===n?' on':i<n?' done':'')});
-  document.getElementById('guide').scrollIntoView({behavior:'smooth'});
-}
-const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
-const ck=id=>document.getElementById('c_'+id).checked;
-
-function buildResults(){
-  const tt=document.getElementById('ttype').value, turn=val('turn');
-  const ttName={co:'Company',pe:'Federal public enterprise',gov:'Federal government body',ngo:'NGO / international org.',nr:'Non-resident'}[tt];
-  const vat = turn==='high'||ck('vatvol');
-  const commercial = turn!=='none' && tt!=='gov';
-  const list=[];
-  if(commercial) list.push('BIT');
-  if(ck('emp')) list.push('EIT');
-  list.push('WHT');
-  if(vat) list.push('VAT');
-  if(ck('imp')) list.push('IMP');
-  if(ck('exc')) list.push('EXC');
-  if(ck('rent')) list.push('RENT');
-  if(ck('div')||tt==='co') list.push('DIV');
-  if(sel.dig||tt==='nr') list.push('DIG');
-  if(commercial||ck('stamp')||ck('emp')) list.push('STAMP');
-  document.getElementById('profile').innerHTML=
-   `<span class="badge">${sel.ic} ESIC ${sel.c} · ${sel.n}</span><span class="badge cat">Federal · ${commercial?'Category A':'Withholding agent'}</span>
-    <span class="badge">${ttName}</span>
-    <span class="badge ${vat?'':'warn'}">${vat?'VAT-registered (15%)':'Not VAT-registered'}</span>
-    <span class="badge">${list.length} tax types</span>`;
-  let notes='';
-  if(ck('inc')) notes+=`<div class="note"><b>🎁 Investment incentive:</b> an income tax holiday exempts business income tax for the approved period, but you must <b>still file annual returns</b>, withhold PAYE and 3% WHT, and charge VAT. MAT (2.5%) applies after incentives (Proc. 1395/2025; Reg. 586/2026).</div>`;
-  if(tt==='gov'||tt==='ngo') notes+=`<div class="note"><b>🏛 Withholding agent:</b> your main federal duties are withholding employees' PAYE and 3% on supplier payments, and remitting both monthly. Any income-generating business activity is taxed like a company.</div>`;
-  notes+=`<div class="note"><b>💡 ESIC ${sel.c}, ${sel.n}: key points</b><ul style="margin:8px 0 0;padding-left:20px">${sel.notes.map(n=>`<li>${n}</li>`).join('')}</ul></div>`;
-  if(turn==='low' && !vat) notes+=`<div class="note warn">Once your turnover passes <b>ETB 2,000,000</b> in any 12 months, you must register for VAT. Register within the time set by the authority to avoid penalties of ETB 2,000 a month plus 100% of the VAT you should have charged.</div>`;
-  notes+=`<div class="note"><b>First step for everyone:</b> get a <b>TIN</b> and register on the e-Tax portal. <b>Failing to register</b> costs 25% of the tax due for the unregistered period, or ETB 1,000 a month if no tax was due (Art. 101 → 118).</div>`;
-  document.getElementById('sectorNotes').innerHTML=notes;
-
-  buildDash(list);
-  const tabs=[['period','📅 Tax period'],['calc','🧮 How to calculate'],['when','⏰ When to pay'],['where','📍 Where to pay'],['late','⚠️ If not paid on time'],['docs','📂 Documentation & other issues']];
-  document.getElementById('taxCount').textContent=`${list.length} tax${list.length===1?'':'es'}`;
-  document.getElementById('taxCountSub').textContent=`${list.length} item${list.length===1?'':'s'} · tap one to open`;
-  document.getElementById('taxList').innerHTML=list.map((k,i)=>{const t=TAX[k];return `
-   <div class="tax ${i===0?'open':''}" id="tx_${k}">
-    <button class="tax-h" onclick="this.parentElement.classList.toggle('open')"><span class="tax-num" aria-label="Tax ${i+1} of ${list.length}">${i+1}</span><span class="ic">${t.ic}</span><span><b>${t.name}</b><small>${t.am} · ${t.sub}</small></span><span class="meta"><span class="chip ${FREQ[k][0]}">${FREQ[k][1]}</span><span class="chev">▾</span></span></button>
-    <div class="tax-b">
-      <div class="tabs">${tabs.map((tb,j)=>`<button class="${j===0?'on':''}" onclick="tab('${k}',${j})">${tb[1]}</button>`).join('')}</div>
-      ${tabs.map((tb,j)=>`<div class="tab-c ${j===0?'on':''}" data-title="${tb[1]}">${(t[tb[0]]||WHERE)+(tb[0]==='calc'&&EX[k]?EX[k]:'')}</div>`).join('')}
-    </div></div>`}).join('');
-}
-
-function buildDash(list){
-  const short={STAMP:'Stamp duty',BIT:'Business income tax',EIT:'Employment income tax',WHT:'Withholding tax',VAT:'VAT',IMP:'Import advance tax',EXC:'Excise',RENT:'Rental income tax',DIV:'Dividends / Schedule D',DIG:'Digital services'};
-  const monthly=list.filter(k=>FREQ[k][0]==='m'), annual=list.filter(k=>FREQ[k][0]==='a');
-  const mItems=[];
-  if(list.includes('EIT')) mItems.push(['PAYE: declare & pay','within 30 days after month-end']);
-  if(list.includes('WHT')) mItems.push(['3% withholding: declare & pay','within 30 days after month-end']);
-  if(list.includes('DIV')) mItems.push(['Dividend / Schedule D withholding','within 30 days after the month of payment']);
-  if(list.includes('VAT')) mItems.push(['VAT return (even if nil)','by the last day of the following month']);
-  if(list.includes('EXC')) mItems.push(['Excise declaration','monthly, per the excise directive']);
-  const qItems=list.includes('BIT')?[['Advance income tax instalment','each quarter, based on last year\'s tax']]:[];
-  if(list.includes('IMP')) qItems.push(['3% advance tax on each import','at customs clearance']);
-  if(list.includes('STAMP')) qItems.push(['Stamp duty on contracts, leases, loans','when each document is signed or registered']);
-  const aItems=[];
-  if(list.includes('BIT')) aItems.push(['Annual income tax return + financial statements','by Tikimt 30']);
-  if(list.includes('RENT')) aItems.push(['Rental income (Schedule B) with annual return','by Tikimt 30']);
-  if(list.includes('DIG')) aItems.push(['Digital services income','with the annual return']);
-  aItems.push(['Keep records for at least 5 years','Art. 17']);
-  const col=(t,items)=>`<div class="tl-col"><h4>${t}</h4>${items.length?items.map(i=>`<div class="tl-item"><i></i><span>${i[0]}<small>${i[1]}</small></span></div>`).join(''):'<div class="tl-item"><span style="color:#5b6478">Nothing here</span></div>'}</div>`;
-  document.getElementById('dash').innerHTML=`
-   <div class="dash">
-     <div class="tile"><b>${list.length}</b><span>Federal tax types</span></div>
-     <div class="tile m"><b>${monthly.length}</b><span>Monthly obligations</span></div>
-     <div class="tile q"><b>${list.includes('BIT')?4:0}</b><span>Quarterly advances / year</span></div>
-     <div class="tile a"><b>${list.includes('BIT')?'Tikimt 30':'–'}</b><span>Annual return deadline</span></div>
-   </div>
-   <div class="check-card"><h3>🗓️ Your filing deadlines at a glance</h3>
-     <div class="tl">${col('Every month',mItems)}${col('Quarterly / per transaction',qItems)}${col('Every year',aItems)}</div></div>
-   <div class="toolbar"><div class="jump">${list.map(k=>`<button onclick="openTax('${k}')">${TAX[k].ic} ${short[k]}</button>`).join('')}</div>
-     <div><button class="linkbtn" onclick="allTax(true)">Expand all</button><button class="linkbtn" onclick="allTax(false)">Collapse all</button></div></div>`;
-}
-function openTax(k){const el=document.getElementById('tx_'+k);el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'start'})}
-function allTax(o){document.querySelectorAll('.tax').forEach(t=>t.classList.toggle('open',o))}
-function ctab(i){document.querySelectorAll('.calc-tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));document.querySelectorAll('.calc').forEach((c,j)=>c.classList.toggle('on',i===j))}
-function tab(k,j){
-  const el=document.getElementById('tx_'+k);
-  el.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===j));
-  el.querySelectorAll('.tab-c').forEach((c,i)=>c.classList.toggle('on',i===j));
-}
-
-/* ---------------- Penalties ---------------- */
-const PEN=[
- ['Failure to register','25% of tax payable for the unregistered period, or ETB 1,000 per month if no tax is due.','Art. 101 → 118'],
- ['Failure to keep records','20% of tax for the year. Minimum ETB 20,000 (income tax) or ETB 2,000 (other taxes). Licence can be cancelled after 2+ years.','Art. 102 → 119'],
- ['TIN misuse','TIN missing on a document: ETB 3,000 each. Lending or using someone else\'s TIN: ETB 10,000, or the benefit gained if higher.','Art. 103 → 120'],
- ['Late filing','5% of unpaid tax per period late, up to 25%. Never less than the lower of ETB 10,000 or 100% of the tax. Nil returns: ETB 10,000 per period.','Art. 104 → 121'],
- ['Late payment','5% for the first month plus 2% for each further month, up to the amount of the tax.','Art. 105 → 122'],
- ['Late payment interest','Highest commercial bank lending rate of the previous quarter plus 15%, from the due date until payment.','Art. 37'],
- ['Withholding failures','10% of tax not withheld or remitted, plus ETB 2,000 each for the manager, chief accountant and responsible staff.','Art. 106 → 123 (amended 2026)'],
- ['VAT registration failure','ETB 2,000 per month, plus 100% of the VAT that should have been charged. Invalid invoice issued to cut VAT: ETB 50,000.','Art. 107 → 124'],
- ['Not issuing a tax invoice','ETB 100,000 per invoice, which can\'t be waived (was ETB 50,000). Criminal liability after two administrative penalties in one tax period.','Art. 125 (Proc. 1434/2026)'],
- ['Understating tax','10% of the shortfall, then 30% for a second offence and 40% for a third or later. Not applied where the position was reasonable on an unclear law.','Art. 109 → 126'],
- ['Late new evidence','10% of the tax that would have been due had the evidence been presented at assessment.','New Art. 119(7) (2026)'],
- ['Unstamped documents','Not admissible as evidence and can\'t be registered. Late stamping costs 2× the duty (at least ETB 10). Forging stamps is a crime.','Stamp Duty Proc. 110/1998 Arts. 10, 12'],
- ['Reassessment window','The authority can amend an assessment within 5 years, or within 10 years where tax fraud is proven.','Art. 28 (amended 2026)']
-];
-document.getElementById('penGrid').innerHTML=PEN.map(p=>`<div class="pen"><h4>${p[0]}</h4><p>${p[1]}</p><div class="art">${p[2]}</div></div>`).join('');
-
-/* ---------------- Calculators ---------------- */
-const g=id=>Math.max(0,parseFloat(document.getElementById(id).value)||0);
-const ln=(a,b)=>`<div class="ln"><span>${a}</span><b>${b}</b></div>`;
-function calcSal(){const s=g('sal');const r=brk(s,EIT_BRACKETS);
- document.getElementById('salOut').innerHTML=`<div class="ln"><span>Monthly income tax</span></div><div class="big">${fmt(r.tax)}</div>${ln('Marginal rate',r.rate*100+'%')}${ln('Effective rate',s?(r.tax/s*100).toFixed(2)+'%':'0%')}${ln('Employee pension (7%)',fmt(s*.07))}${ln('Net pay (approx.)',fmt(s-r.tax-s*.07))}`}
-function calcC(){const t=document.getElementById('bt').value,to=g('to'),p=g('tp');document.getElementById('toL').textContent={std:'Annual turnover (ETB)',bank:'Net banking income (ETB)',ins:'Gross premium income (ETB)'}[t];const reg=p*.3;const mat=to*.025;const pay=Math.max(reg,mat);
- document.getElementById('cOut').innerHTML=`<div class="ln"><span>Tax payable</span></div><div class="big">${fmt(pay)}</div>${ln('Regular tax (30%)',fmt(reg))}${ln('Minimum tax (2.5%)',fmt(mat))}${ln('Applies',reg>=mat?'Regular tax':'Minimum alternative tax')}`}
-function calcV(){const s=g('vs'),z=g('vz'),p=g('vp'),c=g('vc');const o=s*.15,i=p*.15,n=o-i-c;
- document.getElementById('vOut').innerHTML=`<div class="ln"><span>${n>=0?'VAT payable this month':'Credit carried forward'}</span></div><div class="big">${fmt(Math.abs(n))}</div>${ln('Output VAT (15%)',fmt(o))}${ln('Zero-rated output',fmt(0)+' on '+fmt(z))}${ln('Input VAT',fmt(i))}${ln('Credit b/f',fmt(c))}`}
-function calcR(){const gr=g('rg'),net=Math.max(0,gr-g('re')),tax=net*.3;
- document.getElementById('rOut').innerHTML=`<div class="ln"><span>Annual rental income tax</span></div><div class="big">${fmt(tax)}</div>${ln('Taxable rental income',fmt(net))}${ln('Effective rate on gross',gr?(tax/gr*100).toFixed(2)+'%':'0%')}`}
-function calcL(){const t=g('lt'),m=g('lm'),filed=document.getElementById('lf').value==='yes',ir=g('li');
- let lf=0;if(!filed&&m>0){lf=Math.min(t*.05*Math.ceil(m),t*.25);lf=Math.max(lf,Math.min(10000,t));if(t===0)lf=10000*Math.ceil(m)}
- let lp=0;if(m>0&&t>0){lp=Math.min(t*.05+t*.02*Math.max(0,Math.ceil(m)-1),t)}
- const it=t*ir/100*m/12;const tot=t+lf+lp+it;
- document.getElementById('lOut').innerHTML=`<div class="ln"><span>Total amount due (estimate)</span></div><div class="big">${fmt(tot)}</div>${ln('Original tax',fmt(t))}${ln('Late filing penalty',fmt(lf))}${ln('Late payment penalty',fmt(lp))}${ln('Interest ('+ir+'% p.a.)',fmt(it))}<div class="ln" style="font-size:12px;margin-top:6px"><span>The interest rate is set each quarter: the highest commercial lending rate + 15%. Check the rate published by MoR.</span></div>`}
-
-/* Nav highlight */
-const links=[...document.querySelectorAll('.nav a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('main section').forEach(s=>io.observe(s));
-links.forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('show')));
-
-renderSectors();calcSal();calcC();
-/* Scroll effects */
-const pb=document.getElementById('progress'),tt=document.getElementById('totop');
-addEventListener('scroll',()=>{const h=document.documentElement;pb.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';tt.classList.toggle('show',h.scrollTop>700)},{passive:true});
-const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.08});
-document.querySelectorAll('main section, .cal-item, .pen, .src a').forEach(el=>{el.classList.add('reveal');rv.observe(el)});
-calcV();calcR();calcL();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

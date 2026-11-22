@@ -1,0 +1,1871 @@
+{
+  "meta": {
+    "schema": 1,
+    "updatedAt": "2026-11-22T08:12:17.936Z",
+    "asOf": "November 2026"
+  },
+  "site": {
+    "heroPill": "🇪🇹 For taxpayers registered with the Ministry of Revenues · Laws in force as of November 2026",
+    "heroTitle": "Your step-by-step guide to federal tax declarations",
+    "heroText": "For <b>federal taxpayers</b>: companies, federal public enterprises, federal bodies, NGOs and international organizations. Pick your sector and answer a few questions. The guide then shows which taxes apply, the tax period, how to calculate each one, when and where to pay, and what happens if you're late.",
+    "heroAmharic": "የፌደራል ግብር ከፋዮች የታክስ ማስታወቂያ እና ክፍያ መመሪያ",
+    "stats": [
+      {
+        "value": "15%",
+        "label": "VAT standard rate"
+      },
+      {
+        "value": "ETB 2M",
+        "label": "VAT registration threshold"
+      },
+      {
+        "value": "30%",
+        "label": "Corporate income tax"
+      },
+      {
+        "value": "Hamle&nbsp;1&nbsp;– Sene&nbsp;30",
+        "label": "Ethiopian fiscal year"
+      }
+    ],
+    "annualDeadline": "Tikimt 30"
+  },
+  "rates": {
+    "vat": 15,
+    "vatThreshold": 2000000,
+    "cit": 30,
+    "mat": 2.5,
+    "rental": 30,
+    "pensionEmployee": 7,
+    "pensionEmployer": 11,
+    "interestDefault": 30,
+    "payeBrackets": [
+      {
+        "upTo": 2000,
+        "rate": 0,
+        "deduction": 0
+      },
+      {
+        "upTo": 4000,
+        "rate": 15,
+        "deduction": 300
+      },
+      {
+        "upTo": 7000,
+        "rate": 20,
+        "deduction": 500
+      },
+      {
+        "upTo": 10000,
+        "rate": 25,
+        "deduction": 850
+      },
+      {
+        "upTo": 14000,
+        "rate": 30,
+        "deduction": 1350
+      },
+      {
+        "upTo": null,
+        "rate": 35,
+        "deduction": 2050
+      }
+    ]
+  },
+  "snippets": {
+    "WHERE": "<ul>\n<li><b>File online</b> on the Ministry of Revenues e-Tax portal (<a href=\"https://etax.mor.gov.et\" target=\"_blank\" rel=\"noopener\">etax.mor.gov.et</a>) with your TIN and e-Tax credentials.</li>\n<li><b>Pay electronically</b> through e-payment: internet or mobile banking at participating banks, or mobile money such as telebirr, using the payment reference created after filing.</li>\n<li><b>In person</b> at the tax branch office where you're registered (Large Taxpayers Office, a Medium Taxpayers branch, or your local branch), or at a bank teller authorized to collect tax.</li>\n<li>Keep the <b>payment receipt / reference</b>. It's your proof of payment.</li></ul>",
+    "LATE": "<ul>\n<li><b>Late filing:</b> 5% of the unpaid tax for each period (or part of a period) late, up to 25%. It is never less than the lower of ETB 10,000 or 100% of the tax due. If no tax was due, the penalty is ETB 10,000 per late period. <span class=\"ref\">Art. 104 → 121</span></li>\n<li><b>Late payment:</b> 5% of the unpaid tax for the first month, plus 2% for each further month, up to the amount of the tax itself. <span class=\"ref\">Art. 105 → 122</span></li>\n<li><b>Interest:</b> charged from the due date until payment, at the highest commercial bank lending rate of the previous quarter plus 15%. <span class=\"ref\">Art. 37</span></li>\n<li><b>Understatement:</b> 10% of the shortfall, rising to 30% for a second offence and 40% for a third or later. <span class=\"ref\">Art. 109 → 126</span></li>\n</ul>",
+    "DOCS": "<ul>\n<li>Keep records in <b>Amharic or English</b>, <b>in Ethiopia</b>, electronic copies included, for the longer of the Commercial Code period or <b>5 years</b> from filing the return. Keep them longer while a dispute is open. <span class=\"ref\">Art. 17</span></li>\n<li><b>Not keeping records:</b> 20% of the tax for that year (at least ETB 20,000 for income tax, or ETB 2,000 for other taxes). Not keeping records for over 2 years can get your business licence cancelled. <span class=\"ref\">Art. 102 → 119</span></li>\n<li><b>Failing to retain records</b> for the required period (Category A): ETB 50,000.</li>\n<li><b>TIN missing</b> from an invoice, return or document: ETB 3,000 per document. <span class=\"ref\">Art. 103 → 120</span></li>\n<li><b>Not issuing a tax invoice/receipt:</b> <b>ETB 100,000 per invoice</b>, which can't be waived. <span class=\"ref\">Art. 125 as amended by 1434/2026</span></li>\n<li>New evidence held back during an assessment and presented later: <b>10% penalty</b> of the tax concerned. <span class=\"ref\">new Art. 119(7)</span></li>\n</ul>"
+  },
+  "taxes": [
+    {
+      "id": "BIT",
+      "enabled": true,
+      "ic": "🏢",
+      "name": "Business Income Tax (Schedule C, Category A)",
+      "am": "የንግድ ሥራ ገቢ ግብር",
+      "sub": "30% corporate tax on annual profit",
+      "short": "Business income tax",
+      "freq": "a",
+      "freqLabel": "Annual",
+      "rule": "commercial",
+      "deadlines": [
+        {
+          "col": "q",
+          "label": "Advance income tax instalment",
+          "when": "each quarter, based on last year's tax"
+        },
+        {
+          "col": "a",
+          "label": "Annual income tax return + financial statements",
+          "when": "by Tikimt 30"
+        }
+      ],
+      "content": {
+        "period": "<p><b>Tax period:</b> the Ethiopian fiscal year (Hamle 1 – Sene 30). Bodies with approval may use a different 12-month accounting year.</p><p>You pay <b>quarterly advance instalments</b> during the year and settle the balance in the annual return.</p>",
+        "calc": "<ol><li>Taxable income = gross business income − allowable deductions (cost of goods, salaries, depreciation, interest, etc.) based on your books (IFRS for bodies).</li>\n  <li><b>Rate: 30%</b> of taxable income for all bodies (companies, public enterprises, PEs of non-residents).</li><li>Undistributed profits not reinvested within 12 months: an extra 15% (see Schedule D).</li></ol>\n  <p><b>Minimum alternative tax (MAT):</b> if the tax works out below <b>2.5% of turnover</b>, you pay 2.5% of turnover instead. Banks pay 2.5% of net banking income and insurers 2.5% of gross premium. Entities in liquidation are exempt.</p>\n  <p>Deduct from the final liability: quarterly advances, the 3% withheld by your customers, and the 3% advance paid on imports.</p><span class=\"ref\">Proc. 979/2016 Schedule C; Proc. 1395/2025</span>",
+        "when": "<ul><li><b>Annual return &amp; final payment:</b> within <b>4 months</b> after year-end, i.e. by <b>Tikimt 30</b>.</li><li>Attach your <b>balance sheet and profit &amp; loss statement</b>.</li><li><b>Quarterly advances</b> based on the previous year's tax.</li></ul><span class=\"ref\">Proc. 979/2016 Art. 83(4)(a), 83(5)</span>",
+        "where": "",
+        "late": "{{LATE}}",
+        "docs": "{{DOCS}}"
+      },
+      "example": {
+        "title": "Abay Software PLC, fiscal year 2018 E.C.",
+        "story": "Turnover ETB 50,000,000. Allowable expenses from audited books ETB 44,000,000.",
+        "rows": [
+          {
+            "label": "Gross business income",
+            "amount": "50,000,000",
+            "style": ""
+          },
+          {
+            "label": "Less: allowable deductions",
+            "amount": "(44,000,000)",
+            "style": ""
+          },
+          {
+            "label": "Taxable income",
+            "amount": "6,000,000",
+            "style": "sub"
+          },
+          {
+            "label": "Regular tax: 6,000,000 × 30%",
+            "amount": "1,800,000",
+            "style": ""
+          },
+          {
+            "label": "Minimum tax check: 50,000,000 × 2.5%",
+            "amount": "1,250,000",
+            "style": ""
+          },
+          {
+            "label": "Tax liability (higher of the two)",
+            "amount": "1,800,000",
+            "style": "sub"
+          },
+          {
+            "label": "Less: quarterly advance payments",
+            "amount": "(1,000,000)",
+            "style": ""
+          },
+          {
+            "label": "Less: 3% withheld by customers (receipts)",
+            "amount": "(300,000)",
+            "style": ""
+          },
+          {
+            "label": "Less: 3% advance paid on imports",
+            "amount": "(150,000)",
+            "style": ""
+          },
+          {
+            "label": "Balance payable by Tikimt 30",
+            "amount": "ETB 350,000",
+            "style": "tot"
+          }
+        ],
+        "note": "If taxable income were only ETB 2,000,000, the regular tax would be 600,000. That is below the 2.5% minimum (1,250,000), so the company would pay <b>ETB 1,250,000</b>."
+      }
+    },
+    {
+      "id": "EIT",
+      "enabled": true,
+      "ic": "👥",
+      "name": "Employment Income Tax (Schedule A – PAYE)",
+      "am": "የሥራ ግብር",
+      "sub": "Withheld monthly from employee salaries",
+      "short": "Employment income tax",
+      "freq": "m",
+      "freqLabel": "Monthly",
+      "rule": "emp",
+      "deadlines": [
+        {
+          "col": "m",
+          "label": "PAYE: declare & pay",
+          "when": "within 30 days after month-end"
+        }
+      ],
+      "content": {
+        "period": "<p><b>Tax period:</b> one <b>calendar month</b>. The employer withholds the tax from each salary payment and pays it to the authority.</p>",
+        "calc": "{{PAYE_TABLE}}<p><b>Also remit:</b> pension contributions (employee 7%, employer 11% for private organizations) to the Private Organization Employees' Pension agency.</p><span class=\"ref\">Proc. 1395/2025 Schedule A</span>",
+        "when": "<ul><li>Pay within <b>30 days after the end of the month</b> in which salaries were paid, with the employment income tax declaration (payroll schedule listing each employee's TIN).</li><li>Employees with <b>more than one employer</b> must file their own declaration.</li></ul><span class=\"ref\">Proc. 979/2016 Arts. 83, 88, 97</span>",
+        "where": "",
+        "late": "<ul><li><b>Failing to withhold or remit:</b> 10% of the tax concerned. The manager, chief accountant or responsible officer is also personally liable for <b>ETB 2,000 each</b> if the tax wasn't remitted before the authority asked for it. <span class=\"ref\">Art. 106 → 123 (amended)</span></li><li>The employer stays liable for the tax it didn't withhold.</li></ul>{{LATE}}",
+        "docs": "<ul><li>Payroll registers, employment contracts and pension records.</li><li>Give each employee a <b>withholding receipt</b> for the month.</li></ul>{{DOCS}}"
+      },
+      "example": {
+        "title": "Monthly payroll, two employees",
+        "story": "Hana earns ETB 15,000 a month and Dawit earns ETB 6,000. Both are fully taxable basic salary.",
+        "rows": [
+          {
+            "label": "Hana: 15,000 × 35% − 2,050",
+            "amount": "3,200",
+            "style": ""
+          },
+          {
+            "label": "Dawit: 6,000 × 20% − 500",
+            "amount": "700",
+            "style": ""
+          },
+          {
+            "label": "Total PAYE to remit",
+            "amount": "3,900",
+            "style": "sub"
+          },
+          {
+            "label": "Employee pension 7% (1,050 + 420)",
+            "amount": "1,470",
+            "style": ""
+          },
+          {
+            "label": "Employer pension 11% (1,650 + 660)",
+            "amount": "2,310",
+            "style": ""
+          },
+          {
+            "label": "Hana net pay: 15,000 − 3,200 − 1,050",
+            "amount": "10,750",
+            "style": ""
+          },
+          {
+            "label": "Dawit net pay: 6,000 − 700 − 420",
+            "amount": "4,880",
+            "style": ""
+          },
+          {
+            "label": "PAYE due within 30 days after month-end",
+            "amount": "ETB 3,900",
+            "style": "tot"
+          }
+        ],
+        "note": "Meskerem salaries → declare and pay by Tikimt 30, attaching the payroll schedule with each employee's TIN."
+      }
+    },
+    {
+      "id": "WHT",
+      "enabled": true,
+      "ic": "✂️",
+      "name": "Withholding Tax on Domestic Payments",
+      "am": "ተቀናሽ ግብር",
+      "sub": "3% withheld when paying suppliers",
+      "short": "Withholding tax",
+      "freq": "m",
+      "freqLabel": "Monthly",
+      "rule": "always",
+      "deadlines": [
+        {
+          "col": "m",
+          "label": "3% withholding: declare & pay",
+          "when": "within 30 days after month-end"
+        }
+      ],
+      "content": {
+        "period": "<p><b>Tax period:</b> one <b>calendar month</b>. Withholding agents are bodies, government agencies and NGOs (not micro-enterprises).</p>",
+        "calc": "<ul><li><b>3%</b> of the gross amount for <b>goods over ETB 20,000</b> per transaction or contract.</li><li><b>3%</b> for <b>services over ETB 10,000</b> per contract.</li><li><b>30%</b> if the supplier gives no TIN and holds no business licence.</li></ul><p>Suppliers credit the amount withheld against their annual income tax.</p><span class=\"ref\">Proc. 1395/2025 (in force from 7 Aug 2025)</span>",
+        "when": "<ul><li>Pay within <b>30 days after the end of the month</b> in which you made the payment, with the withholding declaration.</li><li>Give the supplier a <b>withholding receipt</b>.</li></ul><span class=\"ref\">Proc. 979/2016 Arts. 92, 97</span>",
+        "where": "",
+        "late": "<ul><li><b>Failing to withhold or remit:</b> 10% of the tax, plus ETB 2,000 for each responsible officer of a body. <span class=\"ref\">Art. 106 → 123</span></li><li>Splitting payments to avoid withholding: ETB 20,000 each for both supplier and buyer. A supplier who refuses to sell to avoid withholding: ETB 10,000.</li></ul>{{LATE}}",
+        "docs": "{{DOCS}}"
+      },
+      "example": {
+        "title": "Buying furniture and services",
+        "story": "Your company buys office furniture for ETB 100,000 + 15% VAT, and pays ETB 8,000 for a one-off cleaning service.",
+        "rows": [
+          {
+            "label": "Furniture price (excluding VAT)",
+            "amount": "100,000",
+            "style": ""
+          },
+          {
+            "label": "VAT 15%",
+            "amount": "15,000",
+            "style": ""
+          },
+          {
+            "label": "Withholding: 100,000 × 3% (goods over 20,000)",
+            "amount": "(3,000)",
+            "style": ""
+          },
+          {
+            "label": "Paid to supplier: 100,000 + 15,000 − 3,000",
+            "amount": "112,000",
+            "style": "sub"
+          },
+          {
+            "label": "Cleaning ETB 8,000: services ≤ 10,000, no withholding",
+            "amount": "0",
+            "style": ""
+          },
+          {
+            "label": "Withholding tax to remit this month",
+            "amount": "ETB 3,000",
+            "style": "tot"
+          }
+        ],
+        "note": "Give the supplier a withholding receipt for ETB 3,000, which it deducts from its own income tax. If the supplier had no TIN and no business licence, you would withhold <b>30%</b> (ETB 30,000)."
+      }
+    },
+    {
+      "id": "VAT",
+      "enabled": true,
+      "ic": "🧾",
+      "name": "Value Added Tax (VAT)",
+      "am": "ተጨማሪ እሴት ታክስ",
+      "sub": "15% on taxable supplies and imports",
+      "short": "VAT",
+      "freq": "m",
+      "freqLabel": "Monthly",
+      "rule": "vat",
+      "deadlines": [
+        {
+          "col": "m",
+          "label": "VAT return (even if nil)",
+          "when": "by the last day of the following month"
+        }
+      ],
+      "content": {
+        "period": "<p><b>Accounting period:</b> one <b>calendar month</b>.</p><p>You <b>must register</b> if taxable supplies exceed <b>ETB 2,000,000</b> in any 12 months. Voluntary registration is possible.</p>",
+        "calc": "<ul><li><b>Output VAT</b> = 15% × taxable sales (exports and other zero-rated supplies are 0%).</li><li><b>Input VAT</b> = VAT on business purchases backed by valid tax invoices.</li><li><b>VAT payable</b> = output − input − VAT withheld by customers. Any excess credit carries forward (Art. 48).</li><li><b>Exempt supplies</b> (no VAT, no input credit), e.g. financial services, residential rent, educational and medical services. See Schedule 2.</li><li>Non-resident digital/remote services: 15%.</li></ul><span class=\"ref\">Proc. 1341/2024 Arts. 8, 12, 47–48, 58</span>",
+        "when": "<ul><li>File the VAT return and pay on or before the <b>last day of the month after</b> the period, even if nothing is due (nil return).</li><li>Issue <b>tax invoices</b> (electronic / QR-coded under the coming e-invoice directive) for every sale.</li></ul><span class=\"ref\">Proc. 1341/2024 Art. 58; Proc. 1434/2026 Art. 93(6)</span>",
+        "where": "",
+        "late": "<ul><li><b>Not registering when required:</b> ETB 2,000 per month <b>plus 100%</b> of the VAT that should have been charged. <span class=\"ref\">Art. 107 → 124</span></li><li><b>Invalid or incorrect tax invoice</b> issued to reduce VAT: ETB 50,000.</li><li><b>Not issuing an invoice:</b> ETB 100,000 per invoice.</li></ul>{{LATE}}",
+        "docs": "<ul><li>Sales and purchase registers, copies of all tax invoices, and credit/debit notes.</li><li>Input VAT is only creditable with a valid tax invoice in your name and TIN.</li></ul>{{DOCS}}"
+      },
+      "example": {
+        "title": "VAT return for Meskerem",
+        "story": "Local taxable sales ETB 2,000,000 (excl. VAT). Exports ETB 500,000. Purchases with valid tax invoices ETB 1,200,000 (excl. VAT).",
+        "rows": [
+          {
+            "label": "Output VAT: 2,000,000 × 15%",
+            "amount": "300,000",
+            "style": ""
+          },
+          {
+            "label": "Exports: 500,000 × 0% (zero-rated)",
+            "amount": "0",
+            "style": ""
+          },
+          {
+            "label": "Less: input VAT: 1,200,000 × 15%",
+            "amount": "(180,000)",
+            "style": ""
+          },
+          {
+            "label": "VAT payable",
+            "amount": "ETB 120,000",
+            "style": "tot"
+          }
+        ],
+        "note": "Due by <b>Tikimt 30</b>, the last day of the following month. If input VAT were higher than output VAT, the excess would carry forward as a credit (Art. 48). Exporters may also claim refunds."
+      }
+    },
+    {
+      "id": "IMP",
+      "enabled": true,
+      "ic": "🚢",
+      "name": "Advance Income Tax on Imports (3% of CIF)",
+      "am": "በገቢ ዕቃዎች ላይ የቅድሚያ ግብር",
+      "sub": "Paid at customs, credited against annual income tax",
+      "short": "Import advance tax",
+      "freq": "t",
+      "freqLabel": "Per import",
+      "rule": "imp",
+      "deadlines": [
+        {
+          "col": "q",
+          "label": "3% advance tax on each import",
+          "when": "at customs clearance"
+        }
+      ],
+      "content": {
+        "period": "<p>Paid <b>per import declaration</b>, at clearance.</p>",
+        "calc": "<p>Advance tax = <b>3% × CIF value</b> of goods imported for business. Customs also collects <b>customs duty, excise (if applicable), VAT 15% and surtax</b>, calculated on the CIF value plus earlier taxes.</p><span class=\"ref\">Proc. 979/2016 Art. 85</span>",
+        "when": "<p>At <b>customs clearance</b>, before goods are released.</p>",
+        "where": "<p>Paid to the <b>Ethiopian Customs Commission</b> branch that clears the goods (electronic single window / eSW), then credited in your annual income tax return.</p>",
+        "late": "<p>Goods aren't released until taxes are paid. Under-declaration of value can bring a reassessment, penalties and customs offences.</p>",
+        "docs": "<ul><li>Import declaration, commercial invoice, bill of lading, packing list, certificate of origin, bank permit.</li><li>Keep customs receipts to claim the 3% credit and the import VAT input credit.</li></ul>{{DOCS}}"
+      },
+      "example": {
+        "title": "Importing laptops for resale",
+        "story": "CIF value ETB 1,000,000. Illustrative rates: customs duty 10%, no excise, surtax 10%. Check the customs tariff for your goods.",
+        "rows": [
+          {
+            "label": "Advance income tax: 1,000,000 × 3%",
+            "amount": "30,000",
+            "style": ""
+          },
+          {
+            "label": "Customs duty: 1,000,000 × 10%",
+            "amount": "100,000",
+            "style": ""
+          },
+          {
+            "label": "VAT: (1,000,000 + 100,000) × 15%",
+            "amount": "165,000",
+            "style": ""
+          },
+          {
+            "label": "Surtax: (1,000,000 + 100,000 + 165,000) × 10%",
+            "amount": "126,500",
+            "style": ""
+          },
+          {
+            "label": "Total paid at customs",
+            "amount": "ETB 421,500",
+            "style": "tot"
+          }
+        ],
+        "note": "The ETB 30,000 is credited against your annual business income tax, and the ETB 165,000 import VAT is claimed as input VAT in your monthly return."
+      }
+    },
+    {
+      "id": "EXC",
+      "enabled": true,
+      "ic": "🍺",
+      "name": "Excise Tax",
+      "am": "ኤክሳይዝ ታክስ",
+      "sub": "On locally produced or imported excisable goods",
+      "short": "Excise",
+      "freq": "m",
+      "freqLabel": "Monthly",
+      "rule": "exc",
+      "deadlines": [
+        {
+          "col": "m",
+          "label": "Excise declaration",
+          "when": "monthly, per the excise directive"
+        }
+      ],
+      "content": {
+        "period": "<p>Local producers: a <b>monthly</b> excise period. Importers: <b>per import</b>.</p>",
+        "calc": "<ul><li>Excise = rate × tax base. The base is the <b>production cost</b> for local goods and <b>CIF + customs duty</b> for imports. Some goods carry specific (per-unit) rates.</li><li>Goods covered include alcoholic drinks, tobacco, sugar and sugary drinks, bottled water, perfumes and cosmetics, textiles, electronics, and motor vehicles (rates by engine size and age, amended by 1287/2023).</li><li>Check Schedule 1 of Proc. 1186/2020 for your product's rate.</li></ul><span class=\"ref\">Proc. 1186/2020; Proc. 1287/2023</span>",
+        "when": "<ul><li>Local producers declare and pay <b>monthly</b> by the deadline in the excise directive (normally by the end of the following month).</li><li>Importers pay at customs clearance.</li></ul>",
+        "where": "",
+        "late": "{{LATE}}<p>Moving excisable goods without paying the tax, or tampering with stamps or markings, is an offence.</p>",
+        "docs": "<ul><li>Production and stock records, cost records, excise stamps where required.</li></ul>{{DOCS}}"
+      },
+      "example": {
+        "title": "Local beverage factory, one month",
+        "story": "Production cost of excisable drinks ETB 1,000,000. Illustrative excise rate 30%. Use the actual rate for your product in Schedule 1 of Proc. 1186/2020.",
+        "rows": [
+          {
+            "label": "Tax base (production cost)",
+            "amount": "1,000,000",
+            "style": ""
+          },
+          {
+            "label": "Excise: 1,000,000 × 30%",
+            "amount": "300,000",
+            "style": "sub"
+          },
+          {
+            "label": "Selling price before VAT (includes excise)",
+            "amount": "1,600,000",
+            "style": ""
+          },
+          {
+            "label": "VAT on sales: 1,600,000 × 15%",
+            "amount": "240,000",
+            "style": ""
+          },
+          {
+            "label": "Excise payable for the month",
+            "amount": "ETB 300,000",
+            "style": "tot"
+          }
+        ],
+        "note": "Excise is paid at production level and becomes part of the price on which VAT is charged. An importer would pay excise at customs on CIF + duty instead."
+      }
+    },
+    {
+      "id": "RENT",
+      "enabled": true,
+      "ic": "🏠",
+      "name": "Rental Income Tax (Schedule B)",
+      "am": "የኪራይ ገቢ ግብር",
+      "sub": "Income from renting buildings and other assets",
+      "short": "Rental income tax",
+      "freq": "a",
+      "freqLabel": "Annual",
+      "rule": "rent",
+      "deadlines": [
+        {
+          "col": "a",
+          "label": "Rental income (Schedule B) with annual return",
+          "when": "by Tikimt 30"
+        }
+      ],
+      "content": {
+        "period": "<p><b>Tax period:</b> the fiscal year (Hamle 1 – Sene 30).</p>",
+        "calc": "<ul><li>Taxable rental income = gross rent − actual expenses from your books (repairs, depreciation, interest, insurance, land lease, etc.).</li><li><b>Rate: 30%</b> for bodies.</li><li>Rent of furniture and equipment with a building is included.</li></ul><span class=\"ref\">Proc. 979/2016 Schedule B; Proc. 1395/2025</span>",
+        "when": "<ul><li>Annual declaration with the business income tax return by <b>Tikimt 30</b> (4 months after year-end).</li><li>Commercial rent may also attract <b>15% VAT</b> if you are VAT-registered. Residential rent is VAT-exempt.</li></ul>",
+        "where": "",
+        "late": "{{LATE}}",
+        "docs": "<ul><li>Lease agreements (registered), rent receipts, expense records.</li></ul>{{DOCS}}"
+      },
+      "example": {
+        "title": "Company renting out an office building",
+        "story": "Annual rent received ETB 1,200,000. Expenses: repairs 100,000, depreciation 150,000, land lease 50,000.",
+        "rows": [
+          {
+            "label": "Gross rental income",
+            "amount": "1,200,000",
+            "style": ""
+          },
+          {
+            "label": "Less: repairs, depreciation, land lease",
+            "amount": "(300,000)",
+            "style": ""
+          },
+          {
+            "label": "Taxable rental income",
+            "amount": "900,000",
+            "style": "sub"
+          },
+          {
+            "label": "Rental income tax: 900,000 × 30%",
+            "amount": "ETB 270,000",
+            "style": "tot"
+          },
+          {
+            "label": "Separately: VAT collected from tenant: 1,200,000 × 15%",
+            "amount": "180,000",
+            "style": ""
+          }
+        ],
+        "note": "The rental tax is declared with the annual return (Tikimt 30). VAT on commercial rent is declared monthly in the VAT return. Residential rent would be VAT-exempt."
+      }
+    },
+    {
+      "id": "DIV",
+      "enabled": true,
+      "ic": "💰",
+      "name": "Schedule D – Dividends, Interest, Royalties & Other",
+      "am": "ሰንጠረዥ \"መ\" ገቢዎች",
+      "sub": "Mostly final withholding taxes",
+      "short": "Dividends / Schedule D",
+      "freq": "t",
+      "freqLabel": "Per payment",
+      "rule": "div",
+      "deadlines": [
+        {
+          "col": "m",
+          "label": "Dividend / Schedule D withholding",
+          "when": "within 30 days after the month of payment"
+        }
+      ],
+      "content": {
+        "period": "<p>Withheld <b>per payment</b> and remitted monthly. Income not taxed at source is declared within 2 months of the transaction.</p>",
+        "calc": "<div class=\"tbl\"><table><tr><th>Income</th><th>Rate (after 1395/2025)</th></tr>\n  <tr><td>Dividends</td><td>15% (exempt for resident companies holding ≥12.5% of voting rights)</td></tr>\n  <tr><td>Undistributed profit (not reinvested within 12 months)</td><td>15%</td></tr>\n  <tr><td>Repatriated profit of a permanent establishment</td><td>15%</td></tr>\n  <tr><td>Royalties</td><td>5% (art &amp; culture) / 10% (other)</td></tr>\n  <tr><td>Games of chance (winnings)</td><td>20%</td></tr>\n  <tr><td>Capital gains: immovable property and shares/bonds</td><td>15%</td></tr>\n  <tr><td>Interest on deposits</td><td>See Proc. 979/2016 Art. 56 as amended</td></tr></table></div><span class=\"ref\">Proc. 979/2016 Schedule D; Proc. 1395/2025</span>",
+        "when": "<ul><li>The payer withholds and remits within <b>30 days after month-end</b>.</li><li>Self-declared Schedule D income: within <b>2 months</b> of the transaction (Art. 83(7)).</li></ul>",
+        "where": "",
+        "late": "<ul><li>Failing to withhold: 10% penalty plus personal liability of officers. <span class=\"ref\">Art. 123</span></li></ul>{{LATE}}",
+        "docs": "{{DOCS}}"
+      },
+      "example": {
+        "title": "Declaring dividends",
+        "story": "A PLC distributes ETB 1,000,000 of after-tax profit to individual shareholders and keeps ETB 2,000,000, which it doesn't reinvest within 12 months.",
+        "rows": [
+          {
+            "label": "Gross dividend declared",
+            "amount": "1,000,000",
+            "style": ""
+          },
+          {
+            "label": "Withholding: 1,000,000 × 15%",
+            "amount": "(150,000)",
+            "style": ""
+          },
+          {
+            "label": "Net paid to shareholders",
+            "amount": "850,000",
+            "style": "sub"
+          },
+          {
+            "label": "Undistributed profit tax: 2,000,000 × 15%",
+            "amount": "300,000",
+            "style": ""
+          },
+          {
+            "label": "Total Schedule D tax to remit",
+            "amount": "ETB 450,000",
+            "style": "tot"
+          }
+        ],
+        "note": "Remit the dividend tax within 30 days after the month of payment. A dividend paid to a resident company holding ≥12.5% of voting rights would be exempt."
+      }
+    },
+    {
+      "id": "DIG",
+      "enabled": true,
+      "ic": "💻",
+      "name": "Digital Services & Content Creator Income",
+      "am": "የዲጂታል አገልግሎት ግብር",
+      "sub": "New rules from Proc. 1395/2025",
+      "short": "Digital services",
+      "freq": "a",
+      "freqLabel": "Annual",
+      "rule": "dig",
+      "deadlines": [
+        {
+          "col": "a",
+          "label": "Digital services income",
+          "when": "with the annual return"
+        }
+      ],
+      "content": {
+        "period": "<p>Annual for business income. Platforms must report creators' earnings to the authority.</p>",
+        "calc": "<ul><li><b>Digital services tax:</b> up to 5% for resident and non-resident providers. The exact rate is set by regulation.</li><li><b>Platforms and companies</b> paying creators must report their earnings. Individual creators themselves are administered by regional or city bureaus.</li><li>Non-resident providers of remote services also owe <b>15% VAT</b> (Proc. 1341/2024).</li></ul>",
+        "when": "<ul><li>Digital service income is part of the annual business income tax return (Tikimt 30). Non-resident VAT is filed monthly.</li></ul>",
+        "where": "",
+        "late": "{{LATE}}",
+        "docs": "{{DOCS}}"
+      },
+      "example": {
+        "title": "Digital service provider",
+        "story": "Annual revenue from digital services in Ethiopia ETB 4,000,000. A foreign SaaS provider also sells ETB 1,000,000 of subscriptions to Ethiopian customers.",
+        "rows": [
+          {
+            "label": "Digital services tax: 4,000,000 × 5% (maximum rate)",
+            "amount": "200,000",
+            "style": ""
+          },
+          {
+            "label": "Non-resident VAT on remote services: 1,000,000 × 15%",
+            "amount": "150,000",
+            "style": ""
+          },
+          {
+            "label": "Total (illustrative)",
+            "amount": "ETB 350,000",
+            "style": "tot"
+          }
+        ],
+        "note": "The actual digital services tax rate is set by regulation (up to 5%). Check the latest Ministry of Finance regulation before filing."
+      }
+    },
+    {
+      "id": "STAMP",
+      "enabled": true,
+      "ic": "📜",
+      "name": "Stamp Duty",
+      "am": "የቴምብር ቀረጥ",
+      "sub": "Paid on documents when they are signed or registered",
+      "short": "Stamp duty",
+      "freq": "t",
+      "freqLabel": "Per document",
+      "rule": "stamp",
+      "deadlines": [
+        {
+          "col": "q",
+          "label": "Stamp duty on contracts, leases, loans",
+          "when": "when each document is signed or registered"
+        }
+      ],
+      "content": {
+        "period": "<p><b>No tax period and no periodic return.</b> Stamp duty is charged <b>per document (instrument)</b> and paid when the document is signed, registered or issued.</p><p>Common triggers for a company: registering or amending the memorandum and articles, every <b>employment contract</b>, office or warehouse <b>leases</b>, <b>loans secured</b> by mortgage or pledge, and <b>registering title</b> to property.</p><span class=\"ref\">Stamp Duty Proc. 110/1998, amended by 612/2008</span>",
+        "calc": "<div class=\"tbl\"><table><tr><th>Document</th><th>Basis</th><th>Rate</th></tr>\n  <tr><td>Memorandum &amp; articles of association (company)</td><td>flat</td><td>ETB 350 first time · ETB 100 each amendment</td></tr>\n  <tr><td>Memorandum &amp; articles (cooperative)</td><td>flat</td><td>ETB 35 · ETB 10</td></tr>\n  <tr><td>Contract of employment</td><td>salary</td><td>1% (paid by the employer)</td></tr>\n  <tr><td>Lease / sub-lease and transfer of a lease</td><td>value</td><td>0.5%</td></tr>\n  <tr><td>Security deed (mortgage, pledge)</td><td>value secured</td><td>1%</td></tr>\n  <tr><td>Bonds, warehouse bonds</td><td>value</td><td>1%</td></tr>\n  <tr><td>Registering title to property</td><td>value</td><td>2%</td></tr>\n  <tr><td>Collective agreement</td><td>flat</td><td>ETB 350 · ETB 100</td></tr>\n  <tr><td>Power of attorney</td><td>flat</td><td>ETB 35</td></tr>\n  <tr><td>Contracts, agreements &amp; memoranda thereof · notarial acts</td><td>flat</td><td>ETB 5</td></tr></table></div>\n  <p style=\"font-size:13px\">Exempt: share certificates, and documents exempted by the Minister (Art. 11).</p><span class=\"ref\">Schedule to Proc. 110/1998</span>",
+        "when": "<ul><li><b>Memorandum &amp; articles:</b> before or at registration.</li><li><b>Contracts, leases, security deeds:</b> before or at signature.</li><li><b>Title to property:</b> before or at issuance of the title.</li><li><b>Notarial acts, powers of attorney:</b> at issuance.</li></ul><span class=\"ref\">Proc. 110/1998 Art. 7</span>",
+        "where": "<ul><li><b>Under ETB 50:</b> buy revenue stamps and affix them to the document, then cancel them so they can't be reused.</li><li><b>ETB 50 or more:</b> pay to the Ministry of Revenues (tax branch office or e-payment) as set by directive, and keep the receipt with the document.</li><li>The <b>Documents Authentication and Registration Service</b>, notaries, banks and land or property offices check that duty is paid before they register or authenticate a document.</li></ul>",
+        "late": "<ul><li><b>The document isn't valid as evidence:</b> an unstamped document can't be used, registered or authenticated by any court, notary or public office (Art. 10).</li><li><b>Stamping late costs double:</b> to have it accepted later you pay <b>2× the duty due, at least ETB 10</b>.</li><li><b>Forging, reusing or tampering with stamps</b> is a crime punishable with fines up to ETB 35,000 and rigorous imprisonment (Art. 12).</li><li>Penalties may be waived wholly or partly under directive (Art. 10 as added by 612/2008).</li></ul>",
+        "docs": "<ul><li>Keep stamped originals or payment receipts with each contract, lease, loan agreement and title deed.</li><li>For employment contracts, keep evidence of duty paid in each personnel file.</li><li>The authority may inspect registers and documents and <b>estimate the duty</b> if records aren't provided (Art. 8).</li></ul>{{DOCS}}"
+      },
+      "example": {
+        "title": "Stamp duty for a growing company",
+        "story": "During the year the company amends its articles, leases an office, takes a mortgage-secured loan and hires two staff.",
+        "rows": [
+          {
+            "label": "Amendment of articles of association (flat)",
+            "amount": "100",
+            "style": ""
+          },
+          {
+            "label": "Office lease: ETB 2,400,000 (2 years) × 0.5%",
+            "amount": "12,000",
+            "style": ""
+          },
+          {
+            "label": "Mortgage securing a loan: ETB 10,000,000 × 1%",
+            "amount": "100,000",
+            "style": ""
+          },
+          {
+            "label": "Employment contract: salary ETB 40,000 × 1%",
+            "amount": "400",
+            "style": ""
+          },
+          {
+            "label": "Employment contract: salary ETB 15,000 × 1%",
+            "amount": "150",
+            "style": ""
+          },
+          {
+            "label": "Supply contract with a client (flat)",
+            "amount": "5",
+            "style": ""
+          },
+          {
+            "label": "Total stamp duty for the year",
+            "amount": "ETB 112,655",
+            "style": "tot"
+          }
+        ],
+        "note": "Each amount is paid when that document is signed or registered, not in an annual return. If the lease were left unstamped and needed in court later, the company would pay <b>2× = ETB 24,000</b>."
+      }
+    }
+  ],
+  "noteGroups": [
+    {
+      "id": "agr",
+      "name": "Agriculture",
+      "notes": [
+        "Only <b>agricultural companies</b> (e.g. commercial farms organized as PLCs or share companies) are federal taxpayers. Farmers and individual agricultural income are regional.",
+        "Exports such as coffee, flowers and sesame are zero-rated for VAT, so you can claim refunds of input VAT.",
+        "Check VAT Schedule 2 for exempt supplies of agricultural inputs."
+      ]
+    },
+    {
+      "id": "min",
+      "name": "Mining & petroleum",
+      "notes": [
+        "Special income tax rules for mining and petroleum licensees (exploration, development and rehabilitation expenditure): Proc. 979/2016 Arts. 36–43.",
+        "Royalties are payable under mining sector legislation, in addition to income tax.",
+        "Large-scale mining and petroleum income is concurrent federal–regional revenue (Constitution Art. 98(3))."
+      ]
+    },
+    {
+      "id": "man",
+      "name": "Manufacturing",
+      "notes": [
+        "Excise applies if you produce excisable goods (beverages, alcohol, tobacco, sugar, textiles, cosmetics, vehicles, etc.). Excise is due at <b>production level</b>.",
+        "Imported raw materials and machinery: 3% advance tax plus customs taxes. Check incentives under the <b>Investment Tax and Customs Incentive Regulation 586/2026</b>.",
+        "Input VAT on raw materials is creditable against output VAT."
+      ]
+    },
+    {
+      "id": "utl",
+      "name": "Utilities",
+      "notes": [
+        "Many utilities are <b>federal public enterprises</b>. Pick \"Federal public enterprise\" in the next step if that applies to you.",
+        "Generation and distribution licences come from the energy and water regulators. Income is taxed like any company (30%).",
+        "Check VAT Schedule 2 for exempt or zero-rated supplies of electricity and water."
+      ]
+    },
+    {
+      "id": "con",
+      "name": "Construction",
+      "notes": [
+        "Clients deduct <b>3% withholding</b> on payments over ETB 10,000 (services). Credit it against your annual tax.",
+        "Long-term contracts: income is recognized by percentage of completion.",
+        "Foreign contractors create a <b>permanent establishment</b> after just <b>91 days</b> (Proc. 1395/2025)."
+      ]
+    },
+    {
+      "id": "trd",
+      "name": "Wholesale & retail trade",
+      "notes": [
+        "Issuing a tax invoice for <b>every sale</b> is critical. The penalty is <b>ETB 100,000 per missing invoice</b> and can't be waived.",
+        "Withhold 3% when buying goods over ETB 20,000 from suppliers. Your customers that are bodies withhold 3% from you.",
+        "Cash payments over ETB 50,000 must go through banks or authorized channels."
+      ]
+    },
+    {
+      "id": "veh",
+      "name": "Motor vehicles & fuel",
+      "notes": [
+        "Vehicle imports attract high <b>excise</b> based on engine capacity and age (Proc. 1287/2023), plus duty, VAT and surtax.",
+        "Fuel retail prices are regulated, so the minimum tax may be computed on the regulated commission (2.5%).",
+        "Issue a tax invoice for every sale and service."
+      ]
+    },
+    {
+      "id": "hot",
+      "name": "Hotels & restaurants",
+      "notes": [
+        "VAT is charged on accommodation, food and service charges. Service charges distributed to staff are employment income.",
+        "Tips and service charges paid through payroll are subject to PAYE.",
+        "Tour services to non-residents may qualify for zero-rating. Check VAT Schedule 1."
+      ]
+    },
+    {
+      "id": "imp",
+      "name": "Import trade",
+      "notes": [
+        "Every commercial import: <b>3% advance income tax on CIF value</b>, plus duty, excise, 15% VAT and surtax at customs.",
+        "Customs taxes are collected by the Ethiopian Customs Commission. Keep receipts to claim credits.",
+        "Import licences are issued under ESIC Division 65."
+      ]
+    },
+    {
+      "id": "exp",
+      "name": "Export trade",
+      "notes": [
+        "Exports are <b>zero-rated</b>. File monthly VAT returns to recover input VAT.",
+        "Foreign currency proceeds must follow National Bank rules.",
+        "Export licences are issued under ESIC Division 66."
+      ]
+    },
+    {
+      "id": "trn",
+      "name": "Transport",
+      "notes": [
+        "International transport of goods and passengers is generally zero-rated for VAT.",
+        "Vehicle and equipment imports attract excise and customs taxes.",
+        "A tax clearance certificate is needed for the annual inspection of vehicles and machinery."
+      ]
+    },
+    {
+      "id": "tel",
+      "name": "Telecom & post",
+      "notes": [
+        "Telecom and postal operators charge 15% VAT. Non-resident digital services are also covered by VAT (Proc. 1341/2024).",
+        "The new digital services tax (up to 5%) may apply (Proc. 1395/2025).",
+        "Large operators are usually in the Large Taxpayers Office."
+      ]
+    },
+    {
+      "id": "fin",
+      "name": "Finance & insurance",
+      "notes": [
+        "Most <b>financial services are VAT-exempt</b>, so input VAT on them isn't creditable.",
+        "MAT: banks pay at least <b>2.5% of net banking income</b>, insurers <b>2.5% of gross premium</b>.",
+        "Banks must require a <b>tax clearance certificate</b> before foreign investors repatriate profits (Proc. 1434/2026)."
+      ]
+    },
+    {
+      "id": "rea",
+      "name": "Real estate",
+      "notes": [
+        "Rental income of companies falls under Schedule B at 30%. Sale of buildings brings a <b>15% capital gains tax</b>.",
+        "Residential rent is VAT-exempt. Commercial rent is taxable at 15% for VAT-registered lessors.",
+        "Register lease agreements and keep rent receipts."
+      ]
+    },
+    {
+      "id": "rnt",
+      "name": "Equipment rental",
+      "notes": [
+        "Renting machinery and equipment is business income (Schedule C, 30%), not Schedule B.",
+        "Equipment rentals are VAT-able at 15% when you are VAT-registered.",
+        "Customers that are bodies withhold 3% on rental payments over ETB 10,000."
+      ]
+    },
+    {
+      "id": "ict",
+      "name": "ICT & software",
+      "notes": [
+        "New <b>digital services tax</b> (up to 5%) under Proc. 1395/2025.",
+        "Software and IT services exported to foreign clients are generally zero-rated for VAT.",
+        "Clients withhold 3% on service fees over ETB 10,000. Credit it against your annual tax."
+      ]
+    },
+    {
+      "id": "rd",
+      "name": "Research & development",
+      "notes": [
+        "Research income is taxed as business income. Grants may be exempt depending on their terms.",
+        "Check whether your R&D qualifies for investment incentives (Reg. 586/2026).",
+        "Withhold PAYE on researcher salaries."
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Professional services",
+      "notes": [
+        "Professional firms (audit, law, consulting PLCs) pay 30% on net income and must keep full books.",
+        "Clients withhold 3% on fees over ETB 10,000.",
+        "Services to non-residents used outside Ethiopia may be zero-rated for VAT."
+      ]
+    },
+    {
+      "id": "edu",
+      "name": "Education",
+      "notes": [
+        "Educational services from licensed institutions are generally <b>VAT-exempt</b>.",
+        "Private schools and colleges still pay business income tax (30%) and withhold PAYE.",
+        "Sales of uniforms, books or transport may be treated separately for VAT."
+      ]
+    },
+    {
+      "id": "hlt",
+      "name": "Health",
+      "notes": [
+        "Medical services are generally <b>VAT-exempt</b>. Pharmacies: check VAT Schedule 2 for exempt medicines.",
+        "Private hospitals and clinics pay business income tax (30%) and withhold PAYE.",
+        "Imported medical equipment may qualify for duty incentives."
+      ]
+    }
+  ],
+  "majors": [
+    {
+      "m": 1,
+      "ic": "🌾",
+      "n": "Agriculture, Hunting, Forestry & Fishing",
+      "divisions": [
+        {
+          "c": "11",
+          "n": "Agriculture, hunting and related services",
+          "notes": "agr",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": true,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "12",
+          "n": "Forestry, logging and related services",
+          "notes": "agr",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "13",
+          "n": "Fishing, fish hatcheries and fish farms",
+          "notes": "agr",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        }
+      ]
+    },
+    {
+      "m": 2,
+      "ic": "⛏️",
+      "n": "Mining & Quarrying",
+      "divisions": [
+        {
+          "c": "21",
+          "n": "Mining of coal and lignite",
+          "notes": "min",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "22",
+          "n": "Extraction of crude petroleum and natural gas",
+          "notes": "min",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "23",
+          "n": "Prospecting of minerals (reconnaissance, exploration)",
+          "notes": "min",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "24",
+          "n": "Mining (precious, metallic, industrial, gold)",
+          "notes": "min",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": true,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "25",
+          "n": "Other mining and quarrying (stone, clay, sand)",
+          "notes": "min",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        }
+      ]
+    },
+    {
+      "m": 3,
+      "ic": "🏭",
+      "n": "Manufacturing",
+      "divisions": [
+        {
+          "c": "30",
+          "n": "Food products, beverages and tobacco",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": true,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "31",
+          "n": "Textiles, clothing and leather goods",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": true,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "32",
+          "n": "Wood, paper, publishing and printing",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "33",
+          "n": "Petroleum products, chemicals, rubber and plastics",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "34",
+          "n": "Other non-metallic mineral products (cement, glass)",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "35",
+          "n": "Basic metals, metal products, machinery and computing machinery",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "36",
+          "n": "Electrical machinery and apparatus",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "37",
+          "n": "Radio, TV, communication, medical and precision instruments",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "38",
+          "n": "Transport equipment (vehicle assembly)",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": true,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "39",
+          "n": "Furniture, manufacturing n.e.c. and recycling",
+          "notes": "man",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        }
+      ]
+    },
+    {
+      "m": 4,
+      "ic": "⚡",
+      "n": "Electricity, Gas & Water Supply",
+      "divisions": [
+        {
+          "c": "41",
+          "n": "Electricity, gas, steam and hot water supply",
+          "notes": "utl",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "pe",
+            "who": "state-owned electricity operators such as Ethiopian Electric Power or Ethiopian Electric Utility"
+          }
+        },
+        {
+          "c": "42",
+          "n": "Collection, purification and distribution of water (incl. bottled water)",
+          "notes": "utl",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "pe",
+            "who": "public water supply enterprises"
+          }
+        }
+      ]
+    },
+    {
+      "m": 5,
+      "ic": "🏗️",
+      "n": "Construction",
+      "divisions": [
+        {
+          "c": "50",
+          "n": "Construction (buildings, civil engineering, installation)",
+          "notes": "con",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        }
+      ]
+    },
+    {
+      "m": 6,
+      "ic": "🛒",
+      "n": "Trade, Hotels & Restaurants, Import & Export",
+      "divisions": [
+        {
+          "c": "61",
+          "n": "Wholesale and commission trade",
+          "notes": "trd",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "62",
+          "n": "Retail trade; repair of personal and household goods",
+          "notes": "trd",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "63",
+          "n": "Sale and repair of motor vehicles; fuel retail",
+          "notes": "veh",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": true,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "64",
+          "n": "Hotels and restaurants",
+          "notes": "hot",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "65",
+          "n": "Import trade",
+          "notes": "imp",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "66",
+          "n": "Export trade",
+          "notes": "exp",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": true,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        }
+      ]
+    },
+    {
+      "m": 7,
+      "ic": "🚚",
+      "n": "Transport, Storage & Communication",
+      "divisions": [
+        {
+          "c": "71",
+          "n": "Land transport; transport via pipelines",
+          "notes": "trn",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "pe",
+            "who": "Ethiopian Railways Corporation and other state-owned transport enterprises"
+          }
+        },
+        {
+          "c": "72",
+          "n": "Water transport",
+          "notes": "trn",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "pe",
+            "who": "Ethiopian Shipping & Logistics Services Enterprise"
+          }
+        },
+        {
+          "c": "73",
+          "n": "Air transport",
+          "notes": "trn",
+          "eg": "",
+          "flags": {
+            "imp": true,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "pe",
+            "who": "Ethiopian Airlines"
+          }
+        },
+        {
+          "c": "74",
+          "n": "Supporting transport activities; travel agencies; storage",
+          "notes": "trn",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "75",
+          "n": "Post and telecommunication",
+          "notes": "tel",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": true
+          },
+          "alt": {
+            "type": "pe",
+            "who": "Ethio Telecom or Ethiopian Postal Service"
+          }
+        }
+      ]
+    },
+    {
+      "m": 8,
+      "ic": "🏦",
+      "n": "Finance, Insurance, Real Estate & Business Services",
+      "divisions": [
+        {
+          "c": "81",
+          "n": "Financial intermediation (banks, microfinance)",
+          "notes": "fin",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": true,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "pe",
+            "who": "state-owned banks such as the Commercial Bank or the Development Bank of Ethiopia"
+          }
+        },
+        {
+          "c": "82",
+          "n": "Insurance and pension funding",
+          "notes": "fin",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": true,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "pe",
+            "who": "Ethiopian Insurance Corporation"
+          }
+        },
+        {
+          "c": "83",
+          "n": "Activities auxiliary to financial intermediation",
+          "notes": "fin",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "84",
+          "n": "Real estate activities",
+          "notes": "rea",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": true,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "85",
+          "n": "Renting of machinery, equipment and household goods",
+          "notes": "rnt",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": null
+        },
+        {
+          "c": "86",
+          "n": "Computer and related activities (software, data, hosting)",
+          "notes": "ict",
+          "eg": "86100 Network design · <b>86200 Software design, development and implementation</b> · 86300 Data processing · 86400 Network cabling · 86500 Data center/hosting · 86900 Other",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": true
+          },
+          "alt": null
+        },
+        {
+          "c": "87",
+          "n": "Research and development",
+          "notes": "rd",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": false,
+            "dig": false
+          },
+          "alt": {
+            "type": "ngo",
+            "who": "non-profit research institutes"
+          }
+        },
+        {
+          "c": "88",
+          "n": "Other business activities (legal, accounting, consulting, advertising, security)",
+          "notes": "pro",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": true,
+            "dig": false
+          },
+          "alt": null
+        }
+      ]
+    },
+    {
+      "m": 9,
+      "ic": "🏥",
+      "n": "Community, Social & Personal Services",
+      "divisions": [
+        {
+          "c": "92",
+          "n": "Education",
+          "notes": "edu",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": true,
+            "dig": false
+          },
+          "alt": {
+            "type": "ngo",
+            "who": "schools and colleges run by NGOs, religious or charitable organizations"
+          }
+        },
+        {
+          "c": "93",
+          "n": "Health and social work",
+          "notes": "hlt",
+          "eg": "",
+          "flags": {
+            "imp": false,
+            "exp": false,
+            "exc": false,
+            "rent": false,
+            "div": false,
+            "prof": true,
+            "dig": false
+          },
+          "alt": {
+            "type": "ngo",
+            "who": "hospitals and clinics run by NGOs or charities"
+          }
+        }
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "kind": "m",
+      "when": "Monthly · within 30 days",
+      "title": "Employment income tax (PAYE)",
+      "text": "Withheld from salaries and paid within 30 days after the end of the month in which salaries were paid. Example: Meskerem payroll is due by Tikimt 30."
+    },
+    {
+      "kind": "m",
+      "when": "Monthly · within 30 days",
+      "title": "Withholding tax on payments",
+      "text": "The 3% withheld from suppliers is paid with the withholding declaration within 30 days after the month ends (Proc. 979/2016, Art. 97)."
+    },
+    {
+      "kind": "m",
+      "when": "Monthly · last day of next month",
+      "title": "VAT return &amp; payment",
+      "text": "File one VAT return per accounting period (one month) by the last day of the following month, including nil returns (Proc. 1341/2024, Art. 58)."
+    },
+    {
+      "kind": "m",
+      "when": "Monthly",
+      "title": "Excise tax (local producers)",
+      "text": "Declared and paid monthly for excisable goods produced in Ethiopia. On imports it's paid at customs clearance (Proc. 1186/2020)."
+    },
+    {
+      "kind": "q",
+      "when": "Quarterly",
+      "title": "Advance (instalment) income tax",
+      "text": "Companies pay quarterly advances based on the previous year's tax (Proc. 1395/2025). Commentators disagree on the exact timing, so confirm it on the e-Tax portal."
+    },
+    {
+      "kind": "t",
+      "when": "Per transaction",
+      "title": "Schedule D income",
+      "text": "If tax wasn't withheld at source, declare within 2 months of the transaction (Proc. 979/2016, Art. 83(7))."
+    },
+    {
+      "kind": "a",
+      "when": "Annual · with the return",
+      "title": "Audited financial statements",
+      "text": "Bodies attach IFRS-based financial statements (audited where required by the Accounting and Auditing Board rules) to the annual return."
+    },
+    {
+      "kind": "a",
+      "when": "Annual · by Tikimt 30",
+      "title": "Annual business income tax return",
+      "text": "Due within 4 months after the tax year ends (Art. 83(4)(a)), with a balance sheet and profit and loss statement (audited where required)."
+    },
+    {
+      "kind": "t",
+      "when": "Per document · at signing",
+      "title": "Stamp duty",
+      "text": "Paid on employment contracts (1% of salary), leases (0.5%), security deeds (1%), property titles (2%) and company articles (ETB 350/100) before or at signing or registration (Proc. 110/1998)."
+    },
+    {
+      "kind": "t",
+      "when": "At import",
+      "title": "Customs taxes",
+      "text": "Customs duty, excise, VAT, surtax and the 3% advance income tax on CIF value are paid to the Customs Commission before goods are released."
+    }
+  ],
+  "penalties": [
+    {
+      "title": "Failure to register",
+      "text": "25% of tax payable for the unregistered period, or ETB 1,000 per month if no tax is due.",
+      "ref": "Art. 101 → 118"
+    },
+    {
+      "title": "Failure to keep records",
+      "text": "20% of tax for the year. Minimum ETB 20,000 (income tax) or ETB 2,000 (other taxes). Licence can be cancelled after 2+ years.",
+      "ref": "Art. 102 → 119"
+    },
+    {
+      "title": "TIN misuse",
+      "text": "TIN missing on a document: ETB 3,000 each. Lending or using someone else's TIN: ETB 10,000, or the benefit gained if higher.",
+      "ref": "Art. 103 → 120"
+    },
+    {
+      "title": "Late filing",
+      "text": "5% of unpaid tax per period late, up to 25%. Never less than the lower of ETB 10,000 or 100% of the tax. Nil returns: ETB 10,000 per period.",
+      "ref": "Art. 104 → 121"
+    },
+    {
+      "title": "Late payment",
+      "text": "5% for the first month plus 2% for each further month, up to the amount of the tax.",
+      "ref": "Art. 105 → 122"
+    },
+    {
+      "title": "Late payment interest",
+      "text": "Highest commercial bank lending rate of the previous quarter plus 15%, from the due date until payment.",
+      "ref": "Art. 37"
+    },
+    {
+      "title": "Withholding failures",
+      "text": "10% of tax not withheld or remitted, plus ETB 2,000 each for the manager, chief accountant and responsible staff.",
+      "ref": "Art. 106 → 123 (amended 2026)"
+    },
+    {
+      "title": "VAT registration failure",
+      "text": "ETB 2,000 per month, plus 100% of the VAT that should have been charged. Invalid invoice issued to cut VAT: ETB 50,000.",
+      "ref": "Art. 107 → 124"
+    },
+    {
+      "title": "Not issuing a tax invoice",
+      "text": "ETB 100,000 per invoice, which can't be waived (was ETB 50,000). Criminal liability after two administrative penalties in one tax period.",
+      "ref": "Art. 125 (Proc. 1434/2026)"
+    },
+    {
+      "title": "Understating tax",
+      "text": "10% of the shortfall, then 30% for a second offence and 40% for a third or later. Not applied where the position was reasonable on an unclear law.",
+      "ref": "Art. 109 → 126"
+    },
+    {
+      "title": "Late new evidence",
+      "text": "10% of the tax that would have been due had the evidence been presented at assessment.",
+      "ref": "New Art. 119(7) (2026)"
+    },
+    {
+      "title": "Unstamped documents",
+      "text": "Not admissible as evidence and can't be registered. Late stamping costs 2× the duty (at least ETB 10). Forging stamps is a crime.",
+      "ref": "Stamp Duty Proc. 110/1998 Arts. 10, 12"
+    },
+    {
+      "title": "Reassessment window",
+      "text": "The authority can amend an assessment within 5 years, or within 10 years where tax fraud is proven.",
+      "ref": "Art. 28 (amended 2026)"
+    }
+  ],
+  "sources": [
+    {
+      "ic": "📘",
+      "title": "Federal Income Tax Proclamation No. 979/2016",
+      "desc": "Schedules A–D, categories, declarations (Art. 83), withholding (Arts. 88–97)",
+      "url": "resources/laws/pr_979_2016.pdf"
+    },
+    {
+      "ic": "📘",
+      "title": "Income Tax (Amendment) Proclamation No. 1395/2025",
+      "desc": "New brackets, two categories, 2.5% MAT, 3% withholding, turnover tax repealed",
+      "url": "resources/laws/pr_1395_2025.pdf"
+    },
+    {
+      "ic": "📗",
+      "title": "Federal Income Tax Regulation No. 410/2017",
+      "desc": "Plus amendments 485/2021 and 597/2026",
+      "url": "resources/laws/re_410_2017.pdf"
+    },
+    {
+      "ic": "📙",
+      "title": "Value Added Tax Proclamation No. 1341/2024",
+      "desc": "15% rate, ETB 2M threshold, returns (Art. 58), exempt and zero-rated schedules",
+      "url": "resources/laws/pr_1341_2024.pdf"
+    },
+    {
+      "ic": "📙",
+      "title": "VAT Regulation No. 570/2025",
+      "desc": "Detailed VAT implementation rules",
+      "url": "resources/laws/re_570_2025.pdf"
+    },
+    {
+      "ic": "📕",
+      "title": "Excise Tax Proclamation No. 1186/2020",
+      "desc": "Plus amendment 1287/2023 (vehicles)",
+      "url": "resources/laws/pr_1186_2020.pdf"
+    },
+    {
+      "ic": "📜",
+      "title": "Stamp Duty Proclamation No. 110/1998",
+      "desc": "Plus amendment 612/2008. Rates schedule, time of payment, effects of non-payment",
+      "url": "resources/laws/pr_110_1998.pdf"
+    },
+    {
+      "ic": "⚖️",
+      "title": "Federal Tax Administration Proclamation No. 983/2016",
+      "desc": "Registration, records, interest, penalties (Amharic copy)",
+      "url": "resources/laws/pr_983_2016.pdf"
+    },
+    {
+      "ic": "⚖️",
+      "title": "Tax Administration (Amendment) Proclamation No. 1434/2026",
+      "desc": "Conciliation, ETB 100,000 invoice penalty, renumbering",
+      "url": "resources/laws/pr_1434_2026.pdf"
+    },
+    {
+      "ic": "🗂️",
+      "title": "Ethiopian Standard Industrial Classification (ESIC), Rev. 1",
+      "desc": "Ministry of Trade business licensing categories (Amharic/English). Legal basis: ESIC Directive No. 17/2019",
+      "url": "resources/classification/ESIC.Rev.12007E.C.pdf"
+    },
+    {
+      "ic": "🌐",
+      "title": "Ministry of Revenues e-Tax portal",
+      "desc": "Register, file and pay online",
+      "url": "https://etax.mor.gov.et"
+    },
+    {
+      "ic": "🏛️",
+      "title": "Ministry of Revenues",
+      "desc": "Directives, notices, branch offices",
+      "url": "https://www.mor.gov.et"
+    }
+  ]
+}
