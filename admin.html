@@ -556,6 +556,7 @@ const PAGES = [
   { g: 'General' },
   { id: 'overview', ic: '📊', t: 'Overview' },
   { id: 'site', ic: '🏠', t: 'Homepage & hero', d: 'Headline, intro text and the key numbers shown at the top of the site.' },
+  { id: 'procedures', ic: '🧭', t: 'Procedures (13)', c: () => (S.procedures || []).length, d: 'The 13 federal tax administration procedures shown at the top of the site. Build a page for each one from reusable sections, keep it as a draft while you work, then make it live.' },
   { g: 'Taxpayer content' },
   { id: 'taxes', ic: '🧾', t: 'Tax types', c: () => S.taxes.length, d: 'Each tax shown in a taxpayer’s results: when it applies, its six info tabs, the worked example and deadlines.' },
   { id: 'sectors', ic: '🗂️', t: 'Sectors (ESIC)', c: divCount, d: 'Major divisions and divisions taxpayers pick in step 1, and what each one pre-selects.' },
@@ -593,7 +594,7 @@ function render(top) {
   const p = PAGES.find(x => x.id === route.page);
   $('#title').textContent = p.t;
   $('#crumb').textContent = PAGES.slice(0, PAGES.indexOf(p)).filter(x => x.g).pop()?.g || 'Admin';
-  $('#searchWrap').style.visibility = ['taxes', 'sectors', 'notes', 'calendar', 'penalties', 'sources'].includes(p.id) ? 'visible' : 'hidden';
+  $('#searchWrap').style.visibility = ['procedures', 'taxes', 'sectors', 'notes', 'calendar', 'penalties', 'sources'].includes(p.id) ? 'visible' : 'hidden';
   const y = scrollY;
   $('#page').innerHTML = VIEWS[p.id](p);
   initDnD();
@@ -737,13 +738,13 @@ function initDnD() {
 }
 
 /* Collapsible card */
-function card({ list, i, key, ic, title, sub, mirror, mirrorSub, body, extra = '', name, obj, noDup }) {
+function card({ list, i, key, ic, title, sub, mirror, mirrorSub, body, extra = '', name, obj, noDup, fixed }) {
   const open = OPEN.has(key);
   const len = getP(list).length;
   return `<div class="card ${open ? 'open' : ''}" data-list="${list}" data-i="${i}" ${sAttr(obj)}>
-    <div class="ch"><span class="grip" title="Drag to reorder">⠿</span>
+    <div class="ch">${fixed ? '' : '<span class="grip" title="Drag to reorder">⠿</span>'}
       <button class="tog" data-tog="${key}">${ic !== undefined ? `<span class="ico">${ic}</span>` : ''}<span class="tt"><b ${mirror ? `data-mirror="${mirror}"` : ''}>${title || '—'}</b>${sub !== undefined ? `<small ${mirrorSub ? `data-mirror="${mirrorSub}"` : ''}>${sub || '—'}</small>` : ''}</span></button>
-      <span class="acts">${extra}<button class="ib mv" data-act="up" data-list="${list}" data-i="${i}" title="Move up" ${i ? '' : 'disabled'}>↑</button><button class="ib mv" data-act="down" data-list="${list}" data-i="${i}" title="Move down" ${i < len - 1 ? '' : 'disabled'}>↓</button>${noDup ? '' : `<button class="ib" data-act="dup" data-list="${list}" data-i="${i}" title="Duplicate">⧉</button>`}<button class="ib del" data-act="del" data-list="${list}" data-i="${i}" data-name="${esc(strip(name || title))}" title="Delete">🗑</button><span class="chev">▼</span></span>
+      <span class="acts">${extra}${fixed ? '' : `<button class="ib mv" data-act="up" data-list="${list}" data-i="${i}" title="Move up" ${i ? '' : 'disabled'}>↑</button><button class="ib mv" data-act="down" data-list="${list}" data-i="${i}" title="Move down" ${i < len - 1 ? '' : 'disabled'}>↓</button>${noDup ? '' : `<button class="ib" data-act="dup" data-list="${list}" data-i="${i}" title="Duplicate">⧉</button>`}<button class="ib del" data-act="del" data-list="${list}" data-i="${i}" data-name="${esc(strip(name || title))}" title="Delete">🗑</button>`}<span class="chev">▼</span></span>
     </div>
     <div class="cb">${open ? body() : ''}</div></div>`;
 }
@@ -803,6 +804,146 @@ VIEWS.overview = () => {
         </div></div>
     </div>
   </div>`;
+};
+
+/* ---------- Procedures ---------- */
+const PSTAT = { soon: '⏳ Coming soon', draft: '📝 Draft (preview only)', live: '● Live' };
+const PSTAT_PILL = x => x.module === 'declaration' || x.status === 'live' ? '<span class="pill ok">● Live</span>' : x.status === 'draft' ? '<span class="pill a">📝 Draft</span>' : '<span class="pill">Coming soon</span>';
+VIEWS.procedures = p => {
+  livePreview = () => { };
+  if (!S.procedures) S.procedures = [];
+  if (route.id) return procPageEditor(p, +route.id);
+  return head(p) + `<div class="hint-box" style="margin-bottom:16px">🔢 The numbers and order are fixed (1–13). <b>Build page</b> creates a procedure page from reusable sections. Keep it as <b>Draft</b> while you work (preview link on the editor), then switch it to <b>Live</b>.</div>
+  <div class="list">${S.procedures.map((x, i) => card({
+    list: 'procedures', i, key: 'proc' + i, ic: x.ic, title: `${x.n} · ${esc(x.name)}`, sub: esc(x.desc), mirrorSub: `procedures.${i}.desc`, obj: x, fixed: true,
+    extra: PSTAT_PILL(x) + (x.module === 'declaration' ? '' : x.page ? `<button class="btn btn-g btn-sm" data-go="#/procedures/${x.n}">✏️ Edit page</button>` : `<button class="btn btn-p btn-sm" data-act="buildPage" data-n="${x.n}">＋ Build page</button>`),
+    body: () => `<div class="grid3">${F('Icon', `procedures.${i}.ic`, { type: 'emoji' })}${F('Name', `procedures.${i}.name`, { cls: 'span2' })}
+      ${F('What it covers', `procedures.${i}.desc`, { type: 'textarea', rows: 2, cls: 'span2', mirror: 1 })}
+      ${x.module === 'declaration' ? '<div class="fld"><label>Status</label><span class="pill ok" style="align-self:flex-start">● Live: the custom declaration guide</span><small>Its content is edited under Tax types, Sectors, Rates…</small></div>' : F('“Coming soon” note', `procedures.${i}.soonNote`, { type: 'textarea', rows: 2, hint: 'Shown while the procedure is not live.' })}</div>`
+  })).join('')}</div>`;
+};
+ACTIONS.buildPage = b => {
+  const x = S.procedures.find(q => q.n === +b.dataset.n);
+  const tmpl = S.procedures.find(q => q.page && q.page.audiences && q.page.audiences.length);
+  x.page = { lead: x.desc, audiences: tmpl ? clone(tmpl.page.audiences) : [], sections: [] };
+  x.status = 'draft'; dirty(); UI.sec = 'settings';
+  location.hash = '#/procedures/' + x.n;
+  toast('Page created as a draft. Add sections, save, then preview.');
+};
+
+/* ---------- Procedure page editor ---------- */
+const STYPES = {
+  facts: ['🔢', 'Key facts', 'Big numbers with a short label, e.g. “21 days”.'],
+  steps: ['🪜', 'Steps', 'Numbered timeline with where / how long for each step.'],
+  checklist: ['☑️', 'Checklist', 'Documents or tasks taxpayers can tick off (saved on their device).'],
+  cards: ['🃏', 'Cards', 'Grid of short cards; colour them green / red / yellow / blue.'],
+  faq: ['❓', 'FAQ', 'Questions that open to show the answer.'],
+  penalties: ['⚖️', 'Penalties', 'Penalty cards with the legal reference.'],
+  sources: ['📚', 'Legal sources', 'Links to laws in resources/ or websites.'],
+  rich: ['📝', 'Text', 'Free text with formatting, lists and tables.'],
+  callout: ['💬', 'Callout', 'A highlighted note: info, warning or alert.']
+};
+const ITEM_TPL = {
+  facts: () => ({ value: '', label: '', ref: '' }),
+  steps: () => ({ title: 'New step', text: '', where: '', time: '', ref: '' }),
+  checklist: () => ({ title: 'New item', text: '', ref: '' }),
+  cards: () => ({ ic: '📌', tone: '', title: 'New card', text: '', ref: '' }),
+  faq: () => ({ q: 'New question?', a: '' }),
+  penalties: () => ({ title: 'New penalty', text: '', ref: '' }),
+  sources: () => ({ ic: '📘', title: 'New source', desc: '', url: 'resources/laws/' })
+};
+const TONES = { '': 'Plain', yes: '🟢 Green (yes / allowed)', no: '🔴 Red (no / not allowed)', warn: '🟡 Yellow (warning)', info: '🔵 Blue (info)' };
+const itemTitle = (t, x) => strip(t === 'faq' ? x.q : t === 'facts' ? `${x.value} ${x.label}` : x.title) || '—';
+const itemPath = (sp, j, k) => `${sp}.items.${j}.${k}`;
+function audChips(path, auds) {
+  if (!auds.length) return '<small>Add audiences in Page settings to target content.</small>';
+  const cur = getP(path) || [];
+  return `<div class="chips" data-aud-path="${path}">${auds.map(a => `<label class="chk"><input type="checkbox" value="${esc(a.id)}" ${cur.includes(a.id) ? 'checked' : ''}>${a.ic || ''} ${esc(a.label)}</label>`).join('')}</div><small>None ticked = shown to everyone.</small>`;
+}
+document.addEventListener('change', e => {
+  const box = e.target.closest('[data-aud-path]'); if (!box) return;
+  const v = $$('input:checked', box).map(i => i.value);
+  setP(box.dataset.audPath, v.length ? v : undefined); dirty();
+});
+function itemFields(t, sp, j, auds) {
+  const P = k => itemPath(sp, j, k), m = { mirror: 1 };
+  let f = '';
+  if (t === 'facts') f = `<div class="grid3">${F('Big value', P('value'), { ...m, ph: 'e.g. 21 days' })}${F('Label', P('label'), { cls: 'span2' })}${F('Legal reference', P('ref'), { cls: 'span2' })}</div>`;
+  if (t === 'steps') f = `<div class="grid2">${F('Step title', P('title'), { ...m, cls: 'span2' })}${F('Explanation', P('text'), { type: 'rich', mini: true, cls: 'span2' })}${F('Where', P('where'), { ph: 'e.g. MoR branch office' })}${F('When / how long', P('time'), { ph: 'e.g. Within 21 days' })}${F('Legal reference', P('ref'), { cls: 'span2' })}</div>`;
+  if (t === 'checklist') f = `<div class="grid2">${F('Item', P('title'), { ...m, cls: 'span2' })}${F('Detail (optional)', P('text'), { type: 'textarea', rows: 2 })}${F('Legal reference', P('ref'))}</div>`;
+  if (t === 'cards') f = `<div class="grid3">${F('Icon', P('ic'), { type: 'emoji' })}${F('Colour', P('tone'), { type: 'select', options: TONES })}${F('Legal reference', P('ref'))}${F('Title', P('title'), { ...m, cls: 'span2' })}<div></div>${F('Text', P('text'), { type: 'rich', mini: true, cls: 'span2' })}</div>`;
+  if (t === 'faq') f = `<div class="grid2">${F('Question', P('q'), { ...m, cls: 'span2' })}${F('Answer', P('a'), { type: 'rich', mini: true, cls: 'span2' })}</div>`;
+  if (t === 'penalties') f = `<div class="grid2">${F('Offence', P('title'), m)}${F('Legal reference', P('ref'))}${F('Penalty', P('text'), { type: 'textarea', rows: 2, cls: 'span2' })}</div>`;
+  if (t === 'sources') f = `<div class="grid3">${F('Icon', P('ic'), { type: 'emoji' })}${F('Title', P('title'), { ...m, cls: 'span2' })}${F('Description', P('desc'), { cls: 'span2' })}${F('Link or file', P('url'), { hint: 'https://… or resources/laws/…' })}</div>`;
+  return f + `<div class="fld" style="margin-top:12px"><label>Show to</label>${audChips(P('for'), auds)}</div>`;
+}
+function procPageEditor(p, n) {
+  const pi = S.procedures.findIndex(x => x.n === n), x = S.procedures[pi];
+  if (!x || !x.page) { location.hash = '#/procedures'; return ''; }
+  const pp = `procedures.${pi}.page`, pg = x.page, auds = pg.audiences || [];
+  if (UI.secProc !== n) { UI.secProc = n; UI.sec = 'settings'; }
+  const si = UI.sec === 'settings' ? -1 : pg.sections.findIndex(s => s.id === UI.sec);
+  if (si < 0) UI.sec = 'settings';
+  const master = `<div class="master">
+    <div class="mi ${UI.sec === 'settings' ? 'on' : ''}" data-act="selSec" data-k="settings"><span class="ico">⚙️</span><span class="tt"><b>Page settings</b><small>Intro, Amharic name, audiences</small></span></div>
+    <div style="padding:10px 8px 6px;font-size:12px;font-weight:700;color:var(--muted)">${pg.sections.length} SECTIONS · drag to reorder</div>
+    <div class="list" style="gap:2px">${pg.sections.map((s, j) => `<div class="mi ${s.id === UI.sec ? 'on' : ''}" data-list="${pp}.sections" data-i="${j}" data-act="selSec" data-k="${esc(s.id)}" ${sAttr(s)}>
+      <span class="grip" title="Drag to reorder">⠿</span><span class="ico">${STYPES[s.type]?.[0] || '❔'}</span>
+      <span class="tt"><b data-mirror="${pp}.sections.${j}.title">${esc(strip(s.title)) || '<i>(no title)</i>'}</b><small><span class="pill">${STYPES[s.type]?.[1] || s.type}</span>${s.items ? `<span>${s.items.length} items</span>` : ''}${s.for?.length ? '<span>🎯</span>' : ''}</small></span></div>`).join('')}</div>
+    <button class="add" style="margin-top:8px" data-act="pickSec">＋ Add section</button></div>`;
+  let body;
+  if (si < 0) body = `<div class="box"><h3>Page settings</h3><p class="sub">Shown in the blue banner at the top of the procedure page.</p>
+      <div class="grid2">${F('Intro text', pp + '.lead', { type: 'rich', mini: true, cls: 'span2' })}${F('Amharic name', `procedures.${pi}.am`, { cls: 'span2', ph: 'e.g. የግብር ከፋይ ምዝገባ' })}</div></div>
+    <div class="box"><h3>🎯 Audiences (“I am a…”)</h3><p class="sub">Taxpayers pick one at the top of the page; items targeted to other audiences are hidden. Leave empty to show everything to everyone.</p>
+      <div class="rows"><div class="row br-row hd"><span></span><span>Icon</span><span>Label</span><span>Id</span><span></span></div>
+      ${auds.map((a, j) => `<div class="row br-row" data-list="${pp}.audiences" data-i="${j}"><span class="n grip">⠿</span>
+        <input data-path="${pp}.audiences.${j}.ic" value="${esc(a.ic)}" style="text-align:center"><input data-path="${pp}.audiences.${j}.label" value="${esc(a.label)}"><input data-path="${pp}.audiences.${j}.id" value="${esc(a.id)}" title="Short unique id; items link to it">
+        <span class="ra"><button class="ib mv" data-act="up" data-list="${pp}.audiences" data-i="${j}">↑</button><button class="ib mv" data-act="down" data-list="${pp}.audiences" data-i="${j}">↓</button><button class="ib del" data-act="del" data-list="${pp}.audiences" data-i="${j}" data-name="this audience">🗑</button></span></div>`).join('')}
+      </div><button class="add" style="margin-top:8px" data-act="addAud">＋ Add audience</button></div>`;
+  else {
+    const s = pg.sections[si], sp = `${pp}.sections.${si}`, t = s.type;
+    const common = `<div class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h3>${STYPES[t]?.[0]} ${STYPES[t]?.[1]} section</h3><p class="sub">${STYPES[t]?.[2] || ''}</p></div>
+        <span style="display:flex;gap:4px"><button class="ib" data-act="dupSec" title="Duplicate">⧉</button><button class="ib del" data-act="delSec" title="Delete">🗑</button></span></div>
+      <div class="grid3">${F('Title', sp + '.title', { mirror: 1, cls: 'span2', hint: t === 'callout' ? 'Optional for callouts' : '' })}${F('Small label above title', sp + '.eyebrow', { ph: 'e.g. Step by step' })}
+        ${F('Menu label', sp + '.nav', { hint: 'Short name in the section menu' })}${['rich', 'callout'].includes(t) ? '' : F('Intro (optional)', sp + '.intro', { type: 'rich', mini: true, cls: 'span2' })}</div>
+      <div class="fld" style="margin-top:12px"><label>Show whole section to</label>${audChips(sp + '.for', auds)}</div></div>`;
+    let spec = '';
+    if (t === 'rich') spec = `<div class="box">${F('Content', sp + '.html', { type: 'rich' })}</div>`;
+    else if (t === 'callout') spec = `<div class="box"><div class="grid3">${F('Style', sp + '.tone', { type: 'select', options: { info: '🔵 Info', warn: '🟡 Warning', red: '🔴 Alert' } })}</div>${F('Text', sp + '.html', { type: 'rich', mini: true })}</div>`;
+    else spec = `<div class="box"><h3>Items</h3><p class="sub">${(s.items || []).length} item(s). Drag ⠿ to reorder.</p><div class="list">${(s.items || []).map((it, j) => card({
+        list: sp + '.items', i: j, key: `it_${n}_${s.id}_${j}`, ic: t === 'cards' || t === 'sources' ? it.ic : t === 'facts' ? '🔢' : String(j + 1), title: esc(itemTitle(t, it)), sub: it.for?.length ? '🎯 ' + it.for.map(id => auds.find(a => a.id === id)?.label || id).join(', ') : (it.ref ? esc(it.ref) : ''), mirror: itemPath(sp, j, t === 'faq' ? 'q' : t === 'facts' ? 'value' : 'title'), obj: it, name: itemTitle(t, it),
+        body: () => itemFields(t, sp, j, auds) })).join('')}</div>
+      <button class="add" style="margin-top:8px" data-act="addItem">＋ Add ${STYPES[t]?.[1].toLowerCase().replace(/s$/, '')} item</button></div>`;
+    body = common + spec;
+  }
+  return head(p) + `<div class="md detail">${master}<div class="detail-pane">
+    <a class="btn btn-g btn-sm back" href="#/procedures">← All procedures</a>
+    <div class="box" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 18px">
+      <span style="font-size:28px">${x.ic}</span>
+      <div style="flex:1;min-width:200px"><small style="color:var(--muted);font-weight:700">PROCEDURE ${x.n}</small><b style="font-size:17px;display:block">${esc(x.name)}</b></div>
+      <div class="fld" style="min-width:200px"><label>Status</label><select data-path="procedures.${pi}.status" data-rerender="1">${Object.entries(PSTAT).map(([k, l]) => `<option value="${k}" ${x.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <a class="btn btn-g" href="/?procedure=${x.n}${x.status === 'live' ? '' : '&preview=1'}" target="_blank" rel="noopener" title="Shows the last saved version">👁 Preview on site ↗</a>
+      <a class="btn btn-g btn-sm" href="#/procedures">All procedures</a></div>
+    ${isDirty() ? '<div class="hint-box" style="margin:-6px 0 14px">💾 The site preview shows the last <b>saved</b> version. Save first to preview your latest edits.</div>' : ''}
+    ${body}</div></div>`;
+}
+ACTIONS.selSec = b => { UI.sec = b.dataset.k; render(); };
+ACTIONS.pickSec = () => {
+  modal(`<div class="mh"><h3>Add a section</h3><button class="ib" data-close>✕</button></div><div class="mb"><div class="quick" style="margin-bottom:6px">${Object.entries(STYPES).map(([k, [ic, l, d]]) => `<a href="javascript:void 0" data-act="addSec" data-k="${k}" style="align-items:flex-start"><span>${ic}</span><span><b style="display:block">${l}</b><small style="color:var(--muted);font-weight:500">${d}</small></span></a>`).join('')}</div></div>`, true);
+};
+const curPage = () => S.procedures.find(x => x.n === +route.id).page;
+ACTIONS.addSec = b => {
+  const t = b.dataset.k, s = { id: 's' + Date.now().toString(36), type: t, title: STYPES[t][1], eyebrow: '', nav: '' };
+  if (ITEM_TPL[t]) s.items = [ITEM_TPL[t]()]; else { s.html = ''; if (t === 'callout') { s.tone = 'info'; s.title = ''; } }
+  curPage().sections.push(s); UI.sec = s.id; closeModal(); dirty(); render();
+};
+ACTIONS.addItem = () => { const s = curPage().sections.find(x => x.id === UI.sec); s.items.push(ITEM_TPL[s.type]()); OPEN.add(`it_${route.id}_${s.id}_${s.items.length - 1}`); dirty(); render(); };
+ACTIONS.addAud = () => { curPage().audiences.push({ id: 'a' + (curPage().audiences.length + 1), label: 'New audience', ic: '👤' }); dirty(); render(); };
+ACTIONS.dupSec = () => { const pg = curPage(), j = pg.sections.findIndex(x => x.id === UI.sec), c = clone(pg.sections[j]); c.id = 's' + Date.now().toString(36); pg.sections.splice(j + 1, 0, c); UI.sec = c.id; dirty(); render(); toast('Section duplicated'); };
+ACTIONS.delSec = async () => {
+  const pg = curPage(), j = pg.sections.findIndex(x => x.id === UI.sec);
+  if (!await confirmBox('Delete this section?', `“${esc(strip(pg.sections[j].title) || STYPES[pg.sections[j].type][1])}” and all its items will be removed. Nothing changes on the site until you save.`)) return;
+  pg.sections.splice(j, 1); UI.sec = 'settings'; dirty(); render(); toast('Section deleted. Save to publish.', 'warn');
 };
 
 /* ---------- Site & hero ---------- */

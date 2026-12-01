@@ -43,6 +43,8 @@ function init(c) {
 
   renderSectors(); calcSal(); calcC(); calcV(); calcR(); calcL();
   initEffects();
+  renderProcs();
+  showProc(procFromUrl(), false);
 }
 
 /* ---------------- Taxpayer type suggestion ---------------- */
@@ -134,6 +136,7 @@ function buildResults() {
   if (tt === 'gov' || tt === 'ngo') notes += `<div class="note"><b>🏛 Withholding agent:</b> your main federal duties are withholding employees' PAYE and 3% on supplier payments, and remitting both monthly. Any income-generating business activity is taxed like a company.</div>`;
   if (sel.notes.length) notes += `<div class="note"><b>💡 ESIC ${sel.c}, ${sel.n}: key points</b><ul style="margin:8px 0 0;padding-left:20px">${sel.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>`;
   if (turn === 'low' && !vat) notes += `<div class="note warn">Once your turnover passes <b>ETB ${thr}</b> in any 12 months, you must register for VAT. Register within the time set by the authority to avoid penalties of ETB 2,000 a month plus 100% of the VAT you should have charged.</div>`;
+  if (!vat && ['co', 'pe', 'nr'].includes(tt)) notes += `<div class="note warn"><b>⚠️ VAT registration may be required anyway:</b> VAT Registration Directive No. 1104/2025 requires Category A taxpayers, which include every company and other body, and anyone who must keep books, to register for VAT whatever their turnover. Confirm your position with MoR (see procedure 1, VAT registration).</div>`;
   notes += `<div class="note"><b>First step for everyone:</b> get a <b>TIN</b> and register on the e-Tax portal. <b>Failing to register</b> costs 25% of the tax due for the unregistered period, or ETB 1,000 a month if no tax was due (Art. 101 → 118).</div>`;
   $('sectorNotes').innerHTML = notes;
 
@@ -209,6 +212,73 @@ function calcL() {
   const it = t * ir / 100 * m / 12; const tot = t + lf + lp + it;
   $('lOut').innerHTML = `<div class="ln"><span>Total amount due (estimate)</span></div><div class="big">${fmt(tot)}</div>${ln('Original tax', fmt(t))}${ln('Late filing penalty', fmt(lf))}${ln('Late payment penalty', fmt(lp))}${ln('Interest (' + ir + '% p.a.)', fmt(it))}<div class="ln" style="font-size:12px;margin-top:6px"><span>The interest rate is set each quarter: the highest commercial lending rate + 15%. Check the rate published by MoR.</span></div>`;
 }
+
+/* ---------------- 13 tax administration procedures ---------------- */
+/* #4 (module "declaration") is the custom guide on this page; others are generic pages
+   (assets/procedure.js) once their status is "live", otherwise "coming soon". */
+const procs = () => C.procedures || [];
+const declProc = () => procs().find(p => p.module === 'declaration') || { n: 4 };
+const isLive = p => !!p && (p.module === 'declaration' || (p.status === 'live' && !!p.page));
+const preview = () => new URLSearchParams(location.search).get('preview') === '1';
+let curProc = 4;
+const procFromUrl = () => { const n = +new URLSearchParams(location.search).get('procedure'); return procs().some(p => p.n === n) ? n : declProc().n; };
+function renderProcs() {
+  const P = procs();
+  if (!P.length) { $('procs').hidden = true; return; }
+  const live = P.filter(isLive).length;
+  $('procsProg').innerHTML = `${live} of ${P.length} live <span class="bar"><i style="width:${live / P.length * 100}%"></i></span>`;
+  $('procTrack').innerHTML = P.map(p => `<button type="button" role="tab" class="proc ${isLive(p) ? 'live' : ''} ${p.n === curProc ? 'sel' : ''}" aria-selected="${p.n === curProc}" onclick="showProc(${p.n})" title="${p.name}">
+    <span class="top"><span class="no">${p.n}</span><span class="pic">${p.ic}</span><span class="st">${isLive(p) ? '● Live' : 'Soon'}</span></span><b>${p.name}</b></button>`).join('');
+}
+function showProc(n, push = true) {
+  const P = procs(), p = P.find(x => x.n === n) || declProc();
+  curProc = p.n;
+  if (push) { const u = new URL(location.href); if (curProc === declProc().n) u.searchParams.delete('procedure'); else u.searchParams.set('procedure', curProc); u.hash = ''; history.pushState({ p: curProc }, '', u); }
+  const mode = p.module === 'declaration' ? 'decl' : p.page && (p.status === 'live' || (p.status === 'draft' && preview())) ? 'page' : 'soon';
+  $('modDecl').hidden = mode !== 'decl';
+  $('modProc').hidden = mode !== 'page';
+  $('soon').hidden = mode !== 'soon';
+  if (mode === 'page') renderProcPage(p, p.status !== 'live');
+  if (mode === 'soon') renderSoon(p);
+  renderProcs();
+  /* Centre the selected card inside the strip only (don't move the page) */
+  requestAnimationFrame(() => { const el = document.querySelector('.proc.sel'), t = $('procTrack'); if (el && t) t.scrollTo({ left: el.offsetLeft - t.offsetLeft - (t.clientWidth - el.clientWidth) / 2, behavior: push ? 'smooth' : 'auto' }); });
+  document.title = p.name + ' · Ethiopian Federal e-Tax Guide';
+  if (push) scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderSoon(p) {
+  const P = procs(), i = P.indexOf(p), prev = P[i - 1], next = P[i + 1], live = declProc();
+  const stepBtn = (q, dir) => q ? `<button type="button" onclick="showProc(${q.n})"><span style="font-size:20px">${dir < 0 ? '←' : ''}</span><span><small>${dir < 0 ? 'Previous' : 'Next'} · Procedure ${q.n}</small><b>${q.ic} ${q.name}</b></span><span style="font-size:20px">${dir > 0 ? '→' : ''}</span></button>` : '<span></span>';
+  $('soon').innerHTML = `
+   <div class="soon-card" data-n="${String(p.n).padStart(2, '0')}">
+     <div class="soon-ic">${p.ic}</div>
+     <span class="pill">Procedure ${p.n} of ${P.length}</span>
+     <h2>${p.name}</h2>
+     <p>${p.desc}</p>
+     <div class="soon-badge"><i></i>Coming soon</div>
+     <div class="soon-actions">
+       ${live ? `<button type="button" class="btn btn-light" onclick="showProc(${live.n})">${live.ic} Go to ${live.name} (live) →</button>` : ''}
+       <a class="btn btn-outline" href="https://etax.mor.gov.et" target="_blank" rel="noopener">🌐 MoR e-Tax portal ↗</a>
+     </div>
+   </div>
+   <div class="soon-grid">
+     <div class="soon-tile">🛠️<b>Being digitized</b><span>${p.soonNote || 'We are digitizing this procedure. It will be available here soon.'}</span></div>
+     <div class="soon-tile">🏢<b>Until then</b><span>Contact your Ministry of Revenues tax branch office, or use the e-Tax portal where the service is available.</span></div>
+     <div class="soon-tile">✅<b>Already available</b><span>${P.filter(isLive).map(q => `<a href="?procedure=${q.n}" onclick="event.preventDefault();showProc(${q.n})">${q.n}. ${q.name}</a>`).join(' · ')}</span></div>
+   </div>
+   <div class="soon-step">${stepBtn(prev, -1)}${stepBtn(next, 1)}</div>`;
+}
+function scrollProcs(d) { const t = $('procTrack'); t.scrollBy({ left: d * t.clientWidth * .8, behavior: 'smooth' }); }
+addEventListener('popstate', () => C && showProc(procFromUrl(), false));
+/* Menu and footer links point into procedure 4: switch to it first (unless the target is on the current page) */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || !C || curProc === declProc().n) return;
+  const id = a.getAttribute('href').slice(1), tgt = document.getElementById(id);
+  if (tgt && !tgt.closest('[hidden]')) return;
+  e.preventDefault(); showProc(declProc().n);
+  setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60);
+});
 
 /* ---------------- Nav, scroll effects ---------------- */
 const links = [...document.querySelectorAll('.nav a')];

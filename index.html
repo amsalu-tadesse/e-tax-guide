@@ -351,6 +351,163 @@ a.btn{text-decoration:none}
  .calc-tabs button{flex:0 0 auto}
 }
 @media print{#progress,.totop,.foot,.dash,.check-card,.toolbar{display:none!important}.reveal{opacity:1;transform:none}}
+/* ===== Procedures (13 federal tax administration procedures) ===== */
+.procs{width:calc(100% - 40px);margin:20px auto 0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px}
+.procs-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 4px 12px}
+.procs-h h2{margin:0;font-size:17px;letter-spacing:-.01em}
+.procs-h p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.procs-meta{display:flex;align-items:center;gap:10px}
+.procs-prog{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.procs-prog .bar{width:110px;height:7px;border-radius:999px;background:#eef2f7;overflow:hidden}
+.procs-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));border-radius:inherit}
+.procs-nav{display:flex;gap:6px}
+.procs-nav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;transition:.15s}
+.procs-nav button:hover{border-color:#9fd8bb;background:var(--brand-soft)}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;scrollbar-width:thin;counter-reset:p}
+.proc{position:relative;flex:0 0 196px;scroll-snap-align:start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 13px 13px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s,box-shadow .2s,background .15s}
+.proc:hover{transform:translateY(-2px);border-color:#c9d6e6;box-shadow:var(--shadow)}
+.proc:not(:last-child)::after{content:"";position:absolute;right:-11px;top:27px;width:10px;height:2px;background:var(--line)}
+.proc .top{display:flex;align-items:center;gap:8px}
+.proc .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:#eef2f7;color:#475569;flex-shrink:0;font-variant-numeric:tabular-nums}
+.proc .pic{font-size:19px}
+.proc .st{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#f1f4f9;color:#64748b}
+.proc.live .st{background:var(--brand-soft);color:var(--brand)}
+.proc.live .no{background:var(--brand-2);color:#fff}
+.proc b{font-size:13.5px;line-height:1.3}
+.proc.sel{border-color:var(--brand);background:linear-gradient(180deg,#f2fbf6,#fff);box-shadow:0 0 0 3px rgba(10,125,79,.14)}
+.proc.sel .no{background:var(--brand);color:#fff}
+.proc:not(.live) b{color:#3b4456}
+.soon{width:calc(100% - 40px);margin:20px auto 0;min-height:60vh}
+.soon-card{position:relative;overflow:hidden;border-radius:24px;padding:clamp(28px,5vw,56px);color:#fff;background:radial-gradient(900px 400px at 0% 0%,rgba(144,190,240,.25),transparent 60%),radial-gradient(700px 400px at 100% 100%,rgba(242,183,5,.18),transparent 60%),linear-gradient(135deg,#1f3f6b,#2a5b94 55%,#3a6fae);box-shadow:0 18px 40px rgba(42,91,148,.2)}
+.soon-card::after{content:attr(data-n);position:absolute;right:clamp(10px,4vw,50px);bottom:-.18em;font-size:clamp(160px,26vw,300px);font-weight:900;line-height:1;color:rgba(255,255,255,.07);letter-spacing:-.05em;pointer-events:none}
+.soon-ic{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:36px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);animation:float 6s ease-in-out infinite}
+.soon-card .pill{margin:22px 0 12px}
+.soon-card h2{margin:0 0 10px;font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.02em;max-width:760px}
+.soon-card p{margin:0;max-width:680px;color:#dfe9f6;font-size:clamp(15px,1.7vw,17px)}
+.soon-badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:999px;background:rgba(242,183,5,.18);border:1px solid rgba(242,183,5,.45);color:#ffe7a3;font-weight:800;font-size:13px}
+.soon-badge i{width:8px;height:8px;border-radius:50%;background:#f2b705;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.soon-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+.soon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.soon-tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.soon-tile b{display:block;margin:6px 0 2px;font-size:14.5px}
+.soon-tile span{font-size:13px;color:var(--muted)}
+.soon-step{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.soon-step button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);max-width:48%;transition:.15s}
+.soon-step button:hover{border-color:#9fd8bb}
+.soon-step small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.soon-step b{font-size:14px}
+@media (max-width:760px){
+ .procs,.soon{width:calc(100% - 32px);margin-top:12px}
+ .procs{padding:14px 12px 10px;border-radius:18px}
+ .procs-nav{display:none}
+ .proc{flex-basis:170px}
+ .soon-grid{grid-template-columns:1fr}
+ .soon-step button{max-width:100%;flex:1}
+}
+@media print{.procs,.soon{display:none!important}}
+/* ===== Generic procedure pages ===== */
+.pdraft{width:calc(100% - 40px);margin:16px auto 0;padding:12px 16px;border-radius:14px;background:var(--gold-soft);border:1px solid #f3dc8a;color:#7a5b00;font-size:14px}
+.phero{padding:44px 0 46px}
+.phero h1{font-size:clamp(28px,4.2vw,44px)}
+.phero .pam{font-size:16px;opacity:.9;margin:-4px 0 10px}
+.paud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
+.paud>span{font-weight:700;font-size:13px;color:#dde7f3;margin-right:4px}
+.paud button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13.5px;transition:.15s}
+.paud button:hover{background:rgba(255,255,255,.2)}
+.paud button.on{background:#fff;color:var(--brand);border-color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.pmain{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;margin-top:28px;counter-reset:pn}
+.pnav{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);max-height:calc(100vh - 104px);overflow:auto}
+.pnav a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;transition:.15s;counter-increment:pn}
+.pnav a:hover{background:#f4f7fb;color:var(--ink)}
+.pnav a span{width:22px;height:22px;border-radius:50%;background:#eef2f7;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0;color:#475569}
+.pnav a span::before{content:counter(pn)}
+.pnav a.on{background:var(--brand-soft);color:var(--brand)}
+.pnav a.on span{background:var(--brand);color:#fff}
+.pnav .btn{margin-top:8px;justify-content:center;font-size:13.5px;padding:10px}
+.pbody>.psec{margin-bottom:22px}
+.pbare{scroll-margin-top:80px}
+.prich{font-size:14.5px}.prich ul,.prich ol{padding-left:20px}
+.dash.pfacts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:0}
+.pfacts .tile span{display:block}
+.pfacts .ref,.pcard .ref,.pst-m .ref{margin-top:8px}
+.psteps{list-style:none;margin:0;padding:0;counter-reset:st}
+.psteps li{display:flex;gap:16px;position:relative;padding-bottom:16px;counter-increment:st}
+.psteps li:not(:last-child)::before{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:linear-gradient(var(--brand-2),var(--line))}
+.pst-n{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;flex-shrink:0;box-shadow:0 0 0 5px var(--brand-soft)}
+.pst-n::before{content:counter(st)}
+.pst-b{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:#fff;transition:border-color .15s,box-shadow .2s}
+.pst-b:hover{border-color:#cfe5d8;box-shadow:var(--shadow)}
+.pst-b h4{margin:0 0 4px;font-size:15.5px}
+.pst-t{font-size:14px;color:#3b4456}
+.pst-m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pst-m span:not(.ref){font-size:12px;font-weight:600;background:#f1f4f9;border-radius:8px;padding:3px 9px;color:#475569}
+.pst-m .ref{margin-top:0}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;transition:transform .15s,box-shadow .2s}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.pcard.yes{background:var(--brand-soft);border-color:#bfe6d2}.pcard.no{background:var(--red-soft);border-color:#f6c6c2}.pcard.warn{background:var(--gold-soft);border-color:#f3dc8a}.pcard.info{background:var(--blue-soft);border-color:#c9dafc}
+.pc-ic{font-size:24px;line-height:1}
+.pcard h4{margin:8px 0 4px;font-size:15px}
+.pc-t{font-size:13.5px;color:#3b4456}
+.pchk-h{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 10px}
+.pchk-c{font-weight:700;font-size:13.5px;color:var(--brand)}
+.check .pref{color:var(--brand);font-weight:600;margin-top:2px}
+.pfaq details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;transition:border-color .15s}
+.pfaq details[open]{border-color:#cfe5d8;box-shadow:var(--shadow)}
+.pfaq summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.pfaq summary::-webkit-details-marker{display:none}
+.pfaq summary::after{content:"＋";color:var(--brand);font-weight:800}
+.pfaq details[open] summary::after{content:"−"}
+.pfaq details>div{padding:0 16px 14px;font-size:14px;color:#3b4456}
+#modProc [hidden]{display:none!important}
+@media (max-width:900px){
+ .pmain{grid-template-columns:1fr;gap:14px}
+ .pnav{position:sticky;top:64px;z-index:20;flex-direction:row;overflow-x:auto;border-radius:14px;padding:6px;max-height:none;scrollbar-width:none}
+ .pnav a{white-space:nowrap;flex-shrink:0}
+ .pnav .btn{display:none}
+ #modProc .psec{scroll-margin-top:128px}
+}
+@media (max-width:760px){.pdraft{width:calc(100% - 32px)}.phero{padding:30px 0 32px}.paud button{padding:7px 12px;font-size:13px}}
+@media print{.pnav,.paud,.pdraft,.pchk-h .linkbtn{display:none!important}.pmain{display:block}.psec{break-inside:avoid}.pfaq details>div{display:block}}
+/* ===== Context nav, search, cross-links ===== */
+.navset{display:contents}
+.navset[hidden]{display:none}
+.search-btn{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#f7f9fc;color:var(--muted);font-weight:600;font-size:14px;transition:.15s;white-space:nowrap}
+.search-btn:hover{border-color:#9fd8bb;background:var(--brand-soft);color:var(--brand)}
+.search-btn kbd{font:600 11px/1 "Inter",sans-serif;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(13,27,42,.45);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:9vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:100%;max-width:720px;background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(13,27,42,.35);overflow:hidden;display:flex;flex-direction:column;max-height:80vh;animation:fade .18s}
+.srch-in{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;border:none;outline:none;font:inherit;font-size:17px;background:transparent;color:var(--ink)}
+.srch-in button{border:1px solid var(--line);background:#f7f9fc;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;color:var(--muted)}
+.srch-res{overflow:auto;padding:8px}
+.srch-res .sr{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:10px 12px;color:var(--ink)}
+.srch-res .sr:hover,.srch-res .sr.on{background:var(--brand-soft);border-color:#cfe5d8}
+.sr .sr-n{flex-shrink:0;min-width:30px;height:30px;border-radius:9px;background:#eef2f7;display:grid;place-items:center;font-size:12px;font-weight:800;color:#475569}
+.sr.on .sr-n,.sr:hover .sr-n{background:var(--brand);color:#fff}
+.sr b{display:block;font-size:14.5px}
+.sr small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sr .sr-s{display:block;font-size:13px;color:#3b4456;margin-top:4px;line-height:1.45}
+.sr mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
+.srch-empty{padding:28px 18px;text-align:center;color:var(--muted);font-size:14px}
+.srch-hint{display:flex;flex-wrap:wrap;gap:8px;padding:6px 10px 12px}
+.srch-hint button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+.srch-hint button:hover{border-color:#9fd8bb;background:var(--brand-soft)}
+.srch-foot{padding:8px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+a.plink{font-weight:700;text-decoration:none;border-bottom:1.5px dotted currentColor}
+a.plink:hover{border-bottom-style:solid}
+.flash{animation:flash 2.2s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px rgba(242,183,5,.55)}100%{box-shadow:none}}
+@media (max-width:760px){
+ .search-btn{margin-left:auto;padding:8px 10px}
+ .search-btn .sb-l,.search-btn kbd{display:none}
+ .menu-btn{margin-left:8px}
+ .srch{padding:0}
+ .srch-box{max-width:none;max-height:100vh;height:100%;border-radius:0}
+}
+@media print{.search-btn,.srch{display:none!important}}
 </style>
 </head>
 <body>
@@ -358,19 +515,49 @@ a.btn{text-decoration:none}
 
 <header class="topbar">
   <div class="wrap">
-    <a class="logo" href="#top"><span class="logo-mark">ብ</span><span>e-Tax Guide<small>Federal Tax Declaration Guide</small></span></a>
-    <nav class="nav" id="nav">
-      <a href="#who" class="active">Who is federal?</a>
-      <a href="#guide">Guide</a>
-      <a href="#calculators">Calculators</a>
-      <a href="#calendar">Tax Calendar</a>
-      <a href="#penalties">Penalties</a>
-      <a href="#sources">Legal Sources</a>
+    <a class="logo" href="#top"><span class="logo-mark">ብ</span><span>e-Tax Guide<small>Federal Tax Administration Guide</small></span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <span class="navset" id="navDecl">
+        <a href="#who" class="active">Who is federal?</a>
+        <a href="#guide">Guide</a>
+        <a href="#calculators">Calculators</a>
+        <a href="#calendar">Tax Calendar</a>
+        <a href="#penalties">Penalties</a>
+        <a href="#sources">Legal Sources</a>
+      </span>
+      <span class="navset" id="navProc" hidden>
+        <a href="#procs" data-nav="all">🧭 All procedures</a>
+        <a href="#" data-nav="prev" id="navPrev">‹ Previous</a>
+        <a href="#" data-nav="next" id="navNext">Next ›</a>
+        <a href="#" data-nav="print">🖨 Print</a>
+      </span>
     </nav>
+    <button class="search-btn" type="button" aria-label="Search the guide" onclick="openSearch()"><span aria-hidden="true">🔎</span><span class="sb-l">Search</span><kbd>Ctrl K</kbd></button>
     <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
   </div>
 </header>
 
+<section class="procs" id="procs" aria-label="Federal tax administration procedures">
+  <div class="procs-h">
+    <div><h2>The 13 federal tax administration procedures</h2><p>Follow them in order, or jump to the one you need.</p></div>
+    <div class="procs-meta"><span class="procs-prog" id="procsProg"></span><span class="procs-nav"><button type="button" aria-label="Scroll left" onclick="scrollProcs(-1)">‹</button><button type="button" aria-label="Scroll right" onclick="scrollProcs(1)">›</button></span></div>
+  </div>
+  <div class="track" id="procTrack" role="tablist"></div>
+</section>
+
+<div class="soon" id="soon" hidden></div>
+
+<div id="modProc" hidden></div>
+
+<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="Search the guide" onclick="if(event.target===this)closeSearch()">
+  <div class="srch-box">
+    <div class="srch-in"><span aria-hidden="true">🔎</span><input id="srchQ" type="search" placeholder="Search all 13 procedures: e.g. refund, 21 days, TIN, objection…" autocomplete="off" aria-label="Search"><button type="button" onclick="closeSearch()">Esc</button></div>
+    <div class="srch-res" id="srchRes" role="listbox"></div>
+    <div class="srch-foot"><span>↑ ↓ to move</span><span>Enter to open</span><span>Esc to close</span></div>
+  </div>
+</div>
+
+<div id="modDecl">
 <div class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
@@ -598,6 +785,7 @@ a.btn{text-decoration:none}
   <div class="note warn" style="margin-top:18px"><b>Disclaimer:</b> this guide summarizes federal tax laws for general information only. Rates and thresholds can change by directive, and secondary sources disagree on some details of Proc. 1395/2025, such as advance-payment timing. Always confirm with the Ministry of Revenues or a licensed tax advisor before filing.</div>
 </section>
 </main>
+</div><!-- /modDecl -->
 
 <footer class="foot">
   <div class="wrap">
@@ -612,6 +800,8 @@ a.btn{text-decoration:none}
 </footer>
 <button class="totop" id="totop" aria-label="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<script src="assets/site.js"></script>
+<script src="assets/procedure.js?v=1"></script>
+<script src="assets/site.js?v=5"></script>
+<script src="assets/search.js?v=3"></script>
 </body>
 </html>

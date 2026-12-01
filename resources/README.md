@@ -16,3 +16,19 @@
 Sources: metaappz.com federal law collection (Federal Negarit Gazette scans) and lawethiopia.com.
 .txt files are pdftotext extractions for searching.
 | laws/pr_110_1998.pdf, pr_612_2008.pdf | Stamp Duty Proclamation and amendment | Rates schedule, payment timing (Art. 7), non-payment effects (Art. 10) |
+| laws/re_407_2017.pdf | Federal Tax Administration Regulation No. 407/2017 | Identity documents for registration (Art. 4), biometrics (Art. 5), tax agents |
+| laws/pr_980_2016.pdf | Commercial Registration and Business Licensing Proclamation No. 980/2016 | Commercial registration before starting business (Art. 6), TIN assigned during registration (Art. 9) |
+| laws/pr_1150_2019.pdf | Commercial Registration and Business Licensing (Amendment) Proclamation No. 1150/2019 | Amends 980/2016 |
+| laws/re_392_2016.pdf | Commercial Registration and Licensing Council of Ministers Regulation No. 392/2016 | Implements 980/2016 (scan; text layer is poor OCR) |
+| notes/procedure-01-registration.md | Source notes for procedure 1 | Article-by-article summary with citations used for the Registration and TIN page |
+| notes/procedure-02-representation.md | Source notes for procedure 2 | Tax representatives, managers' and receivers' liability, tax agent licensing, with citations |
+| notes/procedure-03-record-keeping.md | Source notes for procedure 3 | Records, retention, receipts, VAT invoices, sales register machines, penalties, with citations |
+| notes/procedure-05-assessment.md | Source notes for procedure 5 | Self, default, jeopardy and amended assessments, limitation periods, revision, evidence rules, with citations |
+| notes/procedure-06-payment.md | Source notes for procedure 6 | Payment, extension/instalments, interest, withheld tax, set-off, hardship, tax clearance, collection overview, with citations |
+| notes/procedure-07-refunds.md | Source notes for procedure 7 | Overpaid tax, excess credits, VAT carry-forward and fast refunds, exempt bodies, with citations |
+| notes/procedure-08-audits.md | Source notes for procedure 8 | Audit powers, information notices, entry and search, taxpayer rights, reporting duties, obstruction offences, with citations |
+| notes/procedure-09-objections.md | Source notes for procedure 9 | Objectable decisions, objection procedure and deadlines, objection decisions, conciliation (Proc. 1434/2026), with citations |
+| notes/procedure-10-enforcement.md | Source notes for procedure 10 | Finality, preferential claim, seizure and auction, bank freezing, third-party orders, departure bans, sealing, transferred debts, crimes, with citations |
+| notes/procedure-11-rulings.md | Source notes for procedure 11 | Public and private rulings (Ministry of Finance), refusals, effect, publication, non-binding guidance, with citations |
+| notes/procedure-12-appeals.md | Source notes for procedure 12 | Appealable decisions, Tax Appeal Commission procedure, deposits, court appeals, implementation, with citations |
+| notes/procedure-13-penalties.md | Source notes for procedure 13 | All administrative penalties and crimes (old → new numbers), waiver, managers, publication, rewards, with citations |

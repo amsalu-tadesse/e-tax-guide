@@ -104,6 +104,19 @@ function validate(c) {
     if (d.notes && !groups.has(d.notes)) errs.push(`Division ${d.c}: sector note group "${d.notes}" doesn't exist`);
   }));
   if (!Array.isArray(c.rates.payeBrackets) || !c.rates.payeBrackets.length) errs.push('PAYE brackets are required');
+  const TYPES = ['rich', 'facts', 'steps', 'checklist', 'cards', 'callout', 'faq', 'penalties', 'sources'];
+  (c.procedures || []).forEach(p => {
+    if (p.status && !['soon', 'draft', 'live'].includes(p.status)) errs.push(`Procedure ${p.n}: unknown status "${p.status}"`);
+    if (!p.page) { if (p.status === 'live' && p.module !== 'declaration') errs.push(`Procedure ${p.n} can't be live without a page`); return; }
+    if (!Array.isArray(p.page.sections)) return errs.push(`Procedure ${p.n}: sections must be a list`);
+    const sids = new Set();
+    p.page.sections.forEach((s, i) => {
+      if (!TYPES.includes(s.type)) errs.push(`Procedure ${p.n}, section ${i + 1}: unknown type "${s.type}"`);
+      if (!s.id || sids.has(s.id)) errs.push(`Procedure ${p.n}, section ${i + 1}: id missing or duplicated`);
+      sids.add(s.id);
+      if (s.items && !Array.isArray(s.items)) errs.push(`Procedure ${p.n}, section "${s.title || i + 1}": items must be a list`);
+    });
+  });
   return errs;
 }
 
@@ -127,7 +140,7 @@ async function serveStatic(req, res, pathname) {
   try {
     const st = await fsp.stat(file);
     if (!st.isFile()) throw 0;
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': pathname.endsWith('.html') || pathname.endsWith('.json') ? 'no-cache' : 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' });
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': /\.(html|json|js|css)$/.test(pathname) ? 'no-cache' : 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' });
     fs.createReadStream(file).pipe(res);
   } catch { send(res, 404, 'Not found'); }
 }
