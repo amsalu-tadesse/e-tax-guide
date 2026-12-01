@@ -228,7 +228,7 @@ function renderProcs() {
   const live = P.filter(isLive).length;
   $('procsProg').innerHTML = `${live} of ${P.length} live <span class="bar"><i style="width:${live / P.length * 100}%"></i></span>`;
   $('procTrack').innerHTML = P.map(p => `<button type="button" role="tab" class="proc ${isLive(p) ? 'live' : ''} ${p.n === curProc ? 'sel' : ''}" aria-selected="${p.n === curProc}" onclick="showProc(${p.n})" title="${p.name}">
-    <span class="top"><span class="no">${p.n}</span><span class="pic">${p.ic}</span><span class="st">${isLive(p) ? '● Live' : 'Soon'}</span></span><b>${p.name}</b></button>`).join('');
+    <span class="top"><span class="no">${p.n}</span><span class="pic">${p.ic}</span>${isLive(p) ? '' : '<span class="st">Soon</span>'}</span><b>${p.name}</b></button>`).join('');
 }
 function showProc(n, push = true) {
   const P = procs(), p = P.find(x => x.n === n) || declProc();
