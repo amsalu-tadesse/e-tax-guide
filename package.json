@@ -1,0 +1,14 @@
+{
+  "name": "etax-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ethiopian Federal e-Tax Declaration Guide with content admin",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch-path=server.js server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.11"
+  }
+}
